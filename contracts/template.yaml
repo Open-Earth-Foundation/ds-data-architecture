@@ -1,0 +1,82 @@
+# Template for a contract file, such as ghgi-to-report.csv.
+# A contract is the agreement at the handover between two apps: what one gives the other, in what shape, and why.
+# One CSV per pair of apps, named <provider>-to-<consumer>.csv, one row per value handed over,
+# with the columns below in this order.
+
+# ---------------------------------------------------------------------------
+# A row, column by column
+# ---------------------------------------------------------------------------
+row:
+  id:           # <provider>-to-<consumer>-<number>, given once when the row is added: the next free number.
+                # Never renumbered or reused (see conventions.md): ghgi-to-report-001
+  provider:     # the app that gives the value: ghgi
+  consumer:     # the app that receives it: report
+  consumer_ref: # optional. The consumer's own id for what it needs, where it has one: GHG-104
+  need:         # what the consumer needs, in plain words: Inventory scope: latest year covered by main inventory
+  concepts:     # the provider's concept ids the value comes from, separated by "; ": inventory
+  unit:         # the unit of the value, if it has one: year
+  rule:         # optional. How the value is worked out, as a short formula (see rule below): year(inventory.period_end)
+  required:     # optional. See required below
+  purpose:      # optional. What the consumer does with it, in one phrase
+  status:       # see status below
+
+# Open points are not kept here. They live in the sheet the contract comes from.
+
+# ---------------------------------------------------------------------------
+# Allowed values
+# ---------------------------------------------------------------------------
+allowed_values:
+  required:
+  - value: required
+    meaning: The consumer cannot work without it.
+  - value: optional
+    meaning: The consumer can work without it, with less.
+  - value: ''
+    meaning: Not said. For Report, it depends on the network and level, which the contract leaves out.
+
+  status:
+  - value: draft
+    meaning: Written down, not yet reviewed.
+  - value: open
+    meaning: The rule behind it is not settled. The sheet says what is missing.
+
+  # The rule column is a short formula. These are the forms used so far.
+  rule:
+  - form: sum(emission | gpc=I.1.1, gas=CO2, carbon=fossil)
+    means: Add up the emissions on GPC line I.1.1 for fossil CO2.
+  - form: gpc in (I.1.1, I.1.2)
+    means: Any of these lines. A sub-sector such as I.3 means all its lines.
+  - form: crf_row=electricity-only, building_type=commercial
+    means: Only the activities in that CRF breakdown row, or of that building type.
+  - form: items(activity_data | ...)
+    means: Hand over each activity (dimension values, amount, unit), not one number.
+  - form: items(emission_factor | ...)
+    means: Hand over each activity's emission factor.
+  - form: inventory.population
+    means: Read one property of the inventory.
+  - form: reporting_total(territorial)
+    means: Read a GHGI reporting total.
+  - form: join(inventory_line.notation_key_reason | ..., key in (NE, IE))
+    means: Join the reasons given for NE or IE on those lines.
+
+# ---------------------------------------------------------------------------
+# Example: two rows of a CRVA to HIAP contract
+# An example of the structure, not an agreed contract. The required values are placeholders.
+# ---------------------------------------------------------------------------
+example:
+- id: crva-to-hiap-001
+  provider: crva
+  consumer: hiap
+  need: The hazard behind the risk
+  concepts: hazard
+  required: required
+  purpose: Tells HIAP what causes the issue the action responds to
+  status: draft
+- id: crva-to-hiap-002
+  provider: crva
+  consumer: hiap
+  need: What the hazard affects (the receptor)
+  concepts: key-sector
+  required: required
+  purpose: "Tells HIAP where to focus the action: for health, people and institutions; for farming, land"
+  status: draft

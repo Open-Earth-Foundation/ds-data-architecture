@@ -1,0 +1,42 @@
+# Template for a taxonomy: a shared list of values that fields pick from.
+# Each taxonomy is one row in dimensions.csv, plus its own file of values, <id>.csv.
+
+# ---------------------------------------------------------------------------
+# A row of dimensions.csv
+# ---------------------------------------------------------------------------
+dimension:
+  id:           # lowercase, hyphens, singular. Also the name of its values file: fuel-type
+  name:         # singular, capital first letter only: Fuel type
+  domain:       # the concept model that defines it: GHGI
+  description:  # what it is and where it is used: The fuel an activity burns or uses
+  publisher:    # who publishes the list: IPCC 2006 Guidelines. OEF for a list we made
+  version:      # the publisher's version, such as v1.1 for the GPC. For a list we made, a number
+                # that goes up by one whenever a value is added or a meaning changes: 1
+  file:         # its values file: fuel-type.csv
+
+# ---------------------------------------------------------------------------
+# A row of a values file, such as fuel-type.csv
+# ---------------------------------------------------------------------------
+value:
+  id:           # the value in lowercase, words joined by hyphens: crude-oil, i-1-1
+  value:        # the value as its source writes it: Crude oil
+  meaning:      # optional. What it means, where the source says: Unrefined petroleum
+  # A taxonomy whose values carry properties adds a column for each, after meaning.
+  # ghgi-method.csv adds kind (methodology, or direct-measure when the city enters the emissions itself)
+  # and gpc_reference_number (the GPC lines the method applies to, as taxonomy ids, separated by "; ").
+
+# ---------------------------------------------------------------------------
+# A row of a mapping, such as gpc-to-crf.csv
+# A mapping links the values of two taxonomies. It is named <from>-to-<to>.csv, and is not listed in dimensions.csv.
+# ---------------------------------------------------------------------------
+mapping:
+  <from>:       # a value id of the first taxonomy: gpc_reference_number: i-1-1
+  <to>:         # the value id it maps to in the second: crf_category: residential-buildings
+  note:         # optional. Anything a reader needs to apply the row
+  status:       # draft, or open where the mapping is not settled
+  # A mapping can add a column that narrows a row, such as building_type in gpc-to-crf.csv,
+  # where the CRF splits a line by building type. Empty when the whole line goes to one category.
+
+# Values come from the Values tab of the concept model sheets, or from the taxonomy's publisher.
+# In the schema, dimensions.csv becomes reference.dimension, and the values files stack into
+# reference.dimension_value, each value taking its dimension id from its file name.

@@ -1,0 +1,13 @@
+# Dependencies and generated site
+node_modules/
+_site/
+site/dist/
+
+# Local files
+.DS_Store
+*.log
+.env
+.env.*
+!.env.example
+.ipynb_checkpoints/
+archive/
