@@ -1,7 +1,12 @@
-# Dependencies and generated site
-node_modules/
-_site/
+# Built site and its dependencies, in site/
 site/dist/
+node_modules/
+
+# Old drafts kept for reference
+archive/
+
+# Our own notes while reviewing: thinking, decisions, plans. Not shared
+notes/
 
 # Local files
 .DS_Store
@@ -10,4 +15,3 @@ site/dist/
 .env.*
 !.env.example
 .ipynb_checkpoints/
-archive/

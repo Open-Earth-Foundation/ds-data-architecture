@@ -1,0 +1,307 @@
+# Audit: where every value comes from, and what happened to it. Shared by every domain.
+# Source: GCoM DS Concept Model Audit (Read me, Concepts, Relations and Attributes tabs, 14 Dec 2026),
+# and the review of 15 Dec 2026. Written out as columns in schema/audit-versioning.sql and schema/audit-sourcing.sql.
+#
+# Audit is a pattern, not a domain. It has two parts, matching the two audit types in template.yaml:
+#   sources   where a value came from (sourced)
+#   history   how a city's work changed (versioned)
+# These concepts are what those types bring to the other domains' concepts, so they carry no audit
+# field of their own. A value's origin and review state are attributes every versioned value carries,
+# picked from the Origin and Review state taxonomies.
+
+groups:
+- id: sources
+  name: Sources
+  description: Where a value comes from, and how it was made.
+- id: history
+  name: History
+  description: How a city's work changed over time.
+
+concepts:
+- id: publisher
+  name: Publisher
+  description: A publisher is the organisation that issues a dataset or a list.
+  purpose: Lets every value name who stands behind it, so users can judge it and credit it. A city is the publisher of data it produces itself.
+  example: Climate TRACE.
+  status: draft
+  phase: mvp
+  group: sources
+  stored_in: [reference.publisher]
+  attributes:
+  - id: name
+    name: Name
+    description: The name of the publisher.
+    example: Climate TRACE
+    key: true
+    type: text
+    cardinality: one
+    phase: mvp
+  - id: url
+    name: URL
+    description: The publisher's website.
+    example: The Climate TRACE website
+    type: text
+    cardinality: at most one
+    phase: mvp
+
+- id: dataset
+  name: Dataset
+  description: A dataset is one series of data from one publisher, released over time.
+  purpose: Groups the releases of one series of data under its publisher. It holds only what never changes; what can change, such as its licence or who may see it, is on each release. A city's own data is a dataset too.
+  example: Climate TRACE on-road transport emissions.
+  status: draft
+  phase: mvp
+  group: sources
+  stored_in: [reference.dataset]
+  attributes:
+  - id: name
+    name: Name
+    description: The name of the dataset.
+    example: On-road transport emissions
+    key: true
+    type: text
+    cardinality: one
+    phase: mvp
+  - id: url
+    name: URL
+    description: The dataset's home page at the publisher.
+    example: The Climate TRACE on-road transport page
+    type: text
+    cardinality: at most one
+    phase: mvp
+  relationships:
+  - id: publisher
+    target: publisher
+    relationship: references
+    cardinality: one
+    key: true
+    description: The publisher that issues the dataset.
+
+- id: dataset-release
+  name: Dataset release
+  description: A dataset release is one release of a dataset, as the DS received it, never changed once loaded.
+  purpose: Lets every sourced value point to exactly where it came from and what was true of it then, such as its licence and who may see it, and lets a new release add values without overwriting the old ones, so a value an app used stays available.
+  example: Climate TRACE on-road transport emissions, release 2024, retrieved on 1 October 2026.
+  status: draft
+  phase: mvp
+  group: sources
+  stored_in: [reference.dataset_release]
+  attributes:
+  - id: version-label
+    name: Version label
+    description: The release as the publisher names it.
+    example: "2024"
+    key: true
+    type: text
+    cardinality: one
+    phase: mvp
+  - id: released-on
+    name: Released on
+    description: The date the publisher released it.
+    example: The day Climate TRACE published its 2024 release
+    type: date
+    cardinality: at most one
+    phase: mvp
+  - id: retrieved-on
+    name: Retrieved on
+    description: The date the DS retrieved it.
+    example: 2026-10-01
+    type: date
+    cardinality: one
+    phase: mvp
+  - id: link
+    name: Link
+    description: Where the release is at the publisher.
+    example: The release's download page
+    type: text
+    cardinality: at most one
+    phase: mvp
+  - id: release-notes
+    name: Release notes
+    description: What changed since the last release of the same dataset.
+    example: The publisher's release notes page
+    type: text
+    cardinality: at most one
+    phase: mvp
+  - id: source-type
+    name: Source type
+    description: What kind of data the release holds.
+    example: Modelled estimate
+    type: taxonomy
+    taxonomy: source-type
+    cardinality: one
+    phase: mvp
+  - id: spatial-granularity
+    name: Spatial granularity
+    description: The level the release publishes at.
+    example: City
+    type: taxonomy
+    taxonomy: spatial-granularity
+    cardinality: one
+    phase: mvp
+  - id: data-classification
+    name: Data classification
+    description: Who may see the release's values, as its publisher sets it.
+    example: Public
+    type: taxonomy
+    taxonomy: data-classification
+    cardinality: one
+    phase: mvp
+  - id: national-classification
+    name: National classification
+    description: Where the publisher's country rules let the data be kept.
+    example: Open
+    type: taxonomy
+    taxonomy: national-classification
+    cardinality: at most one
+    phase: mvp
+  - id: methodology-link
+    name: Methodology link
+    description: A link to the documentation of the methodology that built a release OEF builds, at the exact version used.
+    example: The tagged page for version 2 of the on-road transport methodology
+    type: text
+    cardinality: at most one
+    phase: mvp
+  relationships:
+  - id: dataset
+    target: dataset
+    relationship: part of
+    cardinality: one
+    key: true
+    description: The dataset the release belongs to.
+  - id: licence
+    target: licence
+    relationship: references
+    cardinality: at most one
+    description: The terms the release can be used under.
+  - id: built-from
+    target: dataset-release
+    relationship: calculation input
+    cardinality: at most one
+    description: The other publisher's release a release OEF builds was made from.
+
+- id: licence
+  name: Licence
+  description: A licence is the terms a publisher sets on how a dataset can be used.
+  purpose: Says what a value may be used and shown for, so the DS only uses data as its publisher allows.
+  example: CC-BY-4.0, Creative Commons Attribution 4.0.
+  status: draft
+  phase: mvp
+  group: sources
+  stored_in: [reference.dataset_release]
+  attributes:
+  - id: name
+    name: Name
+    description: The name of the licence.
+    example: Creative Commons Attribution 4.0
+    type: text
+    cardinality: one
+    phase: mvp
+  - id: spdx-identifier
+    name: SPDX identifier
+    description: The licence's identifier in the SPDX licence list, where it has one.
+    example: CC-BY-4.0
+    key: true
+    type: text
+    cardinality: at most one
+    phase: mvp
+
+- id: version
+  name: Version
+  description: A version is a dated state of a city's work in one app, such as an inventory, a CRVA or a CAP, that belongs to the whole of that work.
+  purpose: Keeps every earlier state of a city's work so any of them can be rebuilt, says why each one was made, and locks the version marked Ready to Report, which is the one Report copies. Every edit makes a version. Every versioned thing uses the same structure; only whether versions can be locked differs.
+  example: São Paulo's 2022 inventory, saved on 3 November 2026 when the city marked it Ready to Report.
+  status: draft
+  phase: mvp
+  group: history
+  stored_in: [audit_template.version]
+  attributes:
+  - id: version-number
+    name: Version number
+    description: The order of the version among those of the city's work.
+    example: 3
+    key: true
+    type: number
+    cardinality: one
+    phase: mvp
+  - id: version-reason
+    name: Version reason
+    description: Why the version was made.
+    example: Handover
+    key: true
+    type: taxonomy
+    taxonomy: version-reason
+    cardinality: one
+    phase: mvp
+  - id: locked
+    name: Locked
+    description: Whether the version can change.
+    example: "yes"
+    type: yes/no
+    cardinality: one
+    phase: mvp
+  - id: made-on
+    name: Made on
+    description: When the version was saved.
+    example: 2026-11-03
+    type: date
+    cardinality: one
+    phase: mvp
+  relationships:
+  - id: user-account
+    target: user-account
+    relationship: references
+    cardinality: at most one
+    description: The person who made the version, when a person did.
+
+- id: change
+  name: Change
+  description: A change is one value that differs between a version and the one before it, worked out by comparing the two and not stored.
+  purpose: Shows who changed what and when, so edits can be traced and checked. Because every edit makes a version and old versions are kept, the change log comes from the versions and needs no store of its own.
+  example: São Paulo 2022, line II.1.1, fossil CO2 changed from 1,350,000 to 1,200,000 tonnes by a city user on 3 November 2026.
+  status: draft
+  phase: mvp
+  group: history
+  derived: true
+  stored_in: [audit_template.view_change]
+  attributes:
+  - id: field
+    name: Field
+    description: The value that was edited.
+    example: Fossil CO2 on line II.1.1
+    key: true
+    type: text
+    cardinality: one
+    phase: mvp
+  - id: previous-value
+    name: Previous value
+    description: What the value was before the edit. Not kept for personal fields such as name and email.
+    example: 1,350,000 tonnes
+    type: text
+    cardinality: at most one
+    phase: mvp
+  - id: new-value
+    name: New value
+    description: What the value became. Not kept for personal fields such as name and email.
+    example: 1,200,000 tonnes
+    type: text
+    cardinality: at most one
+    phase: mvp
+  - id: made-on
+    name: Made on
+    description: When the edit was made.
+    example: 2026-11-03
+    type: date
+    cardinality: one
+    phase: mvp
+  relationships:
+  - id: version
+    target: version
+    relationship: part of
+    cardinality: one
+    description: The version the edit made.
+  - id: user-account
+    target: user-account
+    relationship: references
+    cardinality: at most one
+    description: The person who made the edit, when a person did.

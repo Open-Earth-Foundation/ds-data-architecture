@@ -38,5 +38,5 @@ mapping:
   # where the CRF splits a line by building type. Empty when the whole line goes to one category.
 
 # Values come from the Values tab of the concept model sheets, or from the taxonomy's publisher.
-# In the schema, dimensions.csv becomes reference.dimension, and the values files stack into
-# reference.dimension_value, each value taking its dimension id from its file name.
+# The taxonomies are served by the global API. They are not drawn in the schema: a column named after
+# a taxonomy holds one of its value ids.

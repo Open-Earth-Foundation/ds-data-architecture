@@ -1,0 +1,130 @@
+// Data concepts: the concept views, drawn from the concept files in concepts/.
+// Reference data comes from concepts/reference.yaml (draft, 15 Dec 2026). Keep the two in step.
+
+specification {
+  element domain {
+    style {
+      color secondary
+      opacity 15%
+    }
+  }
+  element concept {
+    style {
+      color sky
+    }
+  }
+  element taxonomy {
+    style {
+      shape storage
+      color muted
+    }
+  }
+
+  // Drawn from the whole, with the diamond at the whole and no arrowhead at the part
+  relationship partOf {
+    line solid
+    color gray
+    head none
+    tail diamond
+  }
+  relationship references {
+    line solid
+    color gray
+    head vee
+  }
+  relationship picks {
+    line dotted
+    color gray
+    head vee
+  }
+}
+
+model {
+  referenceConcepts = domain 'Reference data' {
+    description 'The places, and the facts about them, that every app describes its data against. Source: GCoM DS Concept Model Reference Data, reviewed 15 Dec 2026.'
+
+    location = concept 'Location' {
+      technology 'list we keep'
+      summary 'Name · Spatial granularity · GeoNames id · Next level up'
+      description 'A named place at one level, such as a city, a country or a grid cell. The DS\'s own list, one entry per place. A city is a location at the city level.'
+    }
+    locationIdentifier = concept 'Location identifier' {
+      technology 'sourced'
+      summary 'Code · Name'
+      description 'What one source, other than GeoNames or a network, calls a location, in one release, such as a CDP id or an agency\'s code. A new source adds identifiers, not locations.'
+    }
+    networkMembership = concept 'Network membership' {
+      technology 'audit type open'
+      summary 'Network · Network city id · Joined on · Left on'
+      description 'A city\'s belonging to a network, such as C40 or GCoM, over a span of time. Open: loaded from each network\'s register or entered by an admin, and where it lives.'
+    }
+    boundary = concept 'Boundary' {
+      technology 'sourced'
+      summary 'Geometry · Land area'
+      description 'The outline of a location as one release publishes it, with its land area. Every source\'s outline is kept.'
+    }
+    cityBoundary = concept 'City boundary' {
+      technology 'versioned'
+      summary 'Geometry, when the city gives its own'
+      description 'The outline a city uses, shared by every app: chosen from a source or given by the city. Each change is a new version; apps pin the one they used.'
+    }
+    indicatorValue = concept 'Indicator value' {
+      technology 'sourced'
+      summary 'Indicator · Value · Unit · Period'
+      description 'One value of one indicator, for one location and one period, from one release.'
+    }
+    cityIndicator = concept 'City indicator' {
+      technology 'versioned'
+      summary 'Indicator · Value, when the city gives its own'
+      description 'The value a city uses for one indicator and period, such as its population, shared by every app: chosen from a source or given by the city. Each change is a new version; apps pin the one they used.'
+    }
+    indicator = taxonomy 'Reference indicator' {
+      summary 'Unit · Measured as'
+      description 'The indicators that more than one app uses: population, GDP and households. Values in taxonomies/reference-indicator.csv.'
+    }
+  }
+
+  auditConcepts = domain 'Audit' {
+    description 'Where a value came from, and how a city\'s work changed. Source: GCoM DS Concept Model Audit.'
+
+    datasetRelease = concept 'Dataset release' {
+      summary 'Version label · Retrieved on · Licence'
+      description 'One release of a dataset, as the DS received it, never changed once loaded. Every sourced value points to one.'
+    }
+  }
+
+  referenceConcepts.locationIdentifier -[references]-> referenceConcepts.location 'names'
+  referenceConcepts.networkMembership -[references]-> referenceConcepts.location 'city'
+  referenceConcepts.location -[partOf]-> referenceConcepts.boundary 'outlined by'
+  referenceConcepts.indicatorValue -[references]-> referenceConcepts.location 'about'
+  referenceConcepts.cityBoundary -[references]-> referenceConcepts.boundary 'chosen from'
+  referenceConcepts.cityIndicator -[references]-> referenceConcepts.indicatorValue 'chosen from'
+  referenceConcepts.indicatorValue -[picks]-> referenceConcepts.indicator
+  referenceConcepts.cityIndicator -[picks]-> referenceConcepts.indicator
+
+  referenceConcepts.locationIdentifier -[references]-> auditConcepts.datasetRelease 'from'
+  referenceConcepts.boundary -[references]-> auditConcepts.datasetRelease 'from'
+  referenceConcepts.indicatorValue -[references]-> auditConcepts.datasetRelease 'from'
+}
+
+views {
+  view referenceData of referenceConcepts {
+    title '2. Data concepts / 1. Reference data'
+    description 'The Reference data concepts and how they relate. Colour shows the audit type: blue for a list we keep, green for sourced (every release kept), amber for versioned (the city\'s choice, shared by every app). A dashed border means its audit type is still open. Open a box for its description.'
+    include *
+    include auditConcepts.datasetRelease
+    style referenceConcepts.locationIdentifier, referenceConcepts.boundary, referenceConcepts.indicatorValue {
+      color green
+    }
+    style referenceConcepts.cityBoundary, referenceConcepts.cityIndicator {
+      color amber
+    }
+    style referenceConcepts.networkMembership {
+      border dashed
+    }
+    style auditConcepts.datasetRelease {
+      color slate
+    }
+    autoLayout LeftRight
+  }
+}

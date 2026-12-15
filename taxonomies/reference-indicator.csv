@@ -1,0 +1,4 @@
+id,value,meaning,unit,measured_as,used_by
+population,Population,people living in the location,people,at a point in time,
+gdp,GDP,gross domestic product of the location,,over a period,
+households,Households,the number of households in the location,households,at a point in time,

@@ -13,18 +13,22 @@
 
 # ---------------------------------------------------------------------------
 # An expectation: a row of <domain>-expectations.csv, such as ghgi-expectations.csv
-# One expectation per row, with one type. Split a sentence that holds two into two rows,
+# One expectation per row, with one kind. Split a sentence that holds two into two rows,
 # but keep together what only makes sense together.
 # ---------------------------------------------------------------------------
 row:
   id:           # <domain>-<number>, given once when the row is added: the next free number.
                 # Never renumbered or reused (see conventions.md): ghgi-82.
                 # Ids like ghgi-req-05 come from before rules and requirements were merged, and are kept.
-  type:         # see type below
-  expectation:  # in one or two plain sentences: An activity's own emission factor wins for that activity.
+  kind:         # see kind below
+  expectation:  # the sheet's wording: An activity's own emission factor wins for that activity.
   concepts:     # the ids of the concepts it is about, separated by "; ": emission-factor; activity-data
   sheet_row:    # optional. The rows of the concept model sheet's Expectations tab it comes from, separated by "; ": 30
   reference:    # optional. The publication or requirement behind it: GPC v1.1, Table 4.2
+  met:          # yes, partly or no: how far the logical model meets it
+  met_by:       # where the logical model meets it: a table, column or key, such as location.parent_location_id.
+                # When it is partly met or not met, say what is missing: Missing: preferring the city's value,
+                # handed on to the app. What the app does is handed on to the app team
   status:       # draft, or open where the sheet's row is not settled
 
 # Open points are not kept here. They stay on the sheet.
@@ -33,16 +37,14 @@ row:
 # Allowed values
 # ---------------------------------------------------------------------------
 allowed_values:
-  type:
-  - value: calculation
-    says: How a value is worked out.
-    example: A line's figure is the sum of its CRF breakdown rows.
-  - value: data
-    says: What the data allows, or which value wins when there are several.
-    example: A city's own emission factor takes priority over the IPCC default.
-  - value: data flow
-    says: What moves between apps, and what both must agree.
-    example: Report pulls the Handover version, and keeps using it until the city applies a newer one.
-  - value: behaviour
-    says: What the app does, or lets the user do.
-    example: A line with an expected fuel missing prompts the user.
+  # The same three kinds as the concept model sheets' Open questions tab, by the cost of getting it wrong.
+  kind:
+  - value: structural
+    says: It shapes what is stored, how it links or its grain. Costly to change once built.
+    example: A location belongs to at most one location at the next level up.
+  - value: rule
+    says: How values are worked out, which one wins, or what the app does. Can change without changing the structure.
+    example: When a city gives its own population, the DS prefers it over the generic one.
+  - value: reference value
+    says: A list, status or label. Can change at any time.
+    example: The lifecycle states are Draft and Ready to Report.

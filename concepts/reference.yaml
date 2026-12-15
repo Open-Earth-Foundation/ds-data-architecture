@@ -1,0 +1,304 @@
+# Reference data: the places and facts about them that every domain describes its data against.
+# Source: GCoM DS Concept Model Reference Data (Read me, Concepts, Relations and Attributes tabs, 14 Dec 2026),
+# and the review of 15 Dec 2026. Stored as in schema/reference.sql.
+
+groups:
+- id: places
+  name: Places
+  description: Where a value applies, and the outline a city uses.
+- id: indicators
+  name: Indicators
+  description: Facts about a place that more than one domain uses, and the value a city uses.
+
+concepts:
+- id: location
+  name: Location
+  description: A location is a named place at one level, such as a city, a country, an electricity grid region, a point or a grid cell.
+  purpose: Lets every value in the DS say where it applies, whatever the domain, so values from different sources and apps can be matched to the same place. It is the DS's own list, one entry per place. A city is a location at the city level.
+  example: São Paulo, at the city level, inside the state of São Paulo.
+  status: draft
+  phase: mvp
+  group: places
+  stored_in: [reference.location]
+  attributes:
+  - id: name
+    name: Name
+    description: The name of the location.
+    example: São Paulo
+    key: true
+    type: text
+    cardinality: one
+    phase: mvp
+  - id: spatial-granularity
+    name: Spatial granularity
+    description: The level of the location.
+    example: City
+    key: true
+    type: taxonomy
+    taxonomy: spatial-granularity
+    cardinality: one
+    phase: mvp
+  - id: geonames-id
+    name: GeoNames id
+    description: The location's id in GeoNames, which says which place it is.
+    example: Rio de Janeiro's GeoNames id
+    key: true
+    type: text
+    cardinality: at most one
+    phase: mvp
+  - id: coordinate
+    name: Coordinate
+    description: The latitude and longitude of the location, for a point or a grid cell.
+    example: The latitude and longitude of a power plant
+    type: text
+    cardinality: at most one
+    phase: mvp
+  relationships:
+  - id: parent-location
+    target: location
+    relationship: references
+    cardinality: at most one
+    description: The location at the next administrative level up.
+
+- id: location-identifier
+  name: Location identifier
+  description: A location identifier is what one source, other than GeoNames or a network, calls a location, in one release.
+  purpose: Lets data from any source, including historical data, be matched to the DS's own locations, and shows what each source called a place. A new source adds identifiers, not locations.
+  example: Rio de Janeiro's CDP id.
+  status: draft
+  phase: mvp
+  audit: sourced
+  group: places
+  stored_in: [reference.location_identifier]
+  attributes:
+  - id: code
+    name: Code
+    description: The identifier as the source writes it.
+    example: Rio de Janeiro's CDP id
+    key: true
+    type: text
+    cardinality: one
+    phase: mvp
+  - id: name
+    name: Name
+    description: The name the source gives the place.
+    example: Rio de Janeiro
+    type: text
+    cardinality: at most one
+    phase: mvp
+  relationships:
+  - id: location
+    target: location
+    relationship: references
+    cardinality: one
+    key: true
+    description: The location the identifier points to.
+
+- id: network-membership
+  name: Network membership
+  description: A network membership is a city's belonging to a network, such as C40 or GCoM, over a span of time.
+  purpose: Says which networks a city is part of and since when, so the DS knows what each city reports and to whom. A city can join or leave, so it is kept apart from the city's identity, which GeoNames gives.
+  example: Rio de Janeiro's membership of GCoM, with its GCoM id.
+  status: draft
+  phase: mvp
+  group: places
+  stored_in: [reference.location_membership]
+  attributes:
+  - id: network
+    name: Network
+    description: The network the city belongs to.
+    example: GCoM
+    key: true
+    type: taxonomy
+    taxonomy: network
+    cardinality: one
+    phase: mvp
+  - id: network-city-id
+    name: Network city id
+    description: The network's own id for the city.
+    example: Rio de Janeiro's GCoM id
+    type: text
+    cardinality: at most one
+    phase: mvp
+  - id: joined-on
+    name: Joined on
+    description: When the city joined the network.
+    example: The date Rio de Janeiro joined GCoM
+    type: date
+    cardinality: at most one
+    phase: mvp
+  - id: left-on
+    name: Left on
+    description: When the city left the network.
+    example: Empty while it is a member
+    type: date
+    cardinality: at most one
+    phase: mvp
+  relationships:
+  - id: location
+    target: location
+    relationship: references
+    cardinality: one
+    key: true
+    description: The city that belongs to the network.
+
+- id: boundary
+  name: Boundary
+  description: A boundary is the outline of a location as one release publishes it, with its land area.
+  purpose: Gives a location its shape and land area. Each source's outline is kept, so a city can choose which one its work covers.
+  example: The official outline of Rio de Janeiro, with its land area.
+  status: draft
+  phase: mvp
+  audit: sourced
+  group: places
+  stored_in: [reference.location_boundary]
+  attributes:
+  - id: geometry
+    name: Geometry
+    description: The outline of the location, as map geometry.
+    example: A polygon around Rio de Janeiro
+    type: text
+    cardinality: one
+    phase: mvp
+  - id: land-area
+    name: Land area
+    description: The land area inside the outline.
+    example: The land area of Rio de Janeiro's official outline
+    key: true
+    type: number
+    cardinality: one
+    phase: mvp
+  - id: land-area-unit
+    name: Land area unit
+    description: The unit of the land area.
+    example: km2
+    type: taxonomy
+    taxonomy: unit
+    cardinality: one
+    phase: mvp
+  relationships:
+  - id: location
+    target: location
+    relationship: part of
+    cardinality: one
+    key: true
+    description: The location the outline belongs to.
+
+- id: city-boundary
+  name: City boundary
+  description: A city boundary is the outline a city uses, chosen from a source or given by the city, kept as a series of versions.
+  purpose: Gives every app one outline for a city, so an inventory and a risk assessment cover the same area. An app keeps the version it used, so a later change does not alter finished work.
+  example: The outline São Paulo uses, version 2, which it uploaded itself.
+  status: draft
+  phase: mvp
+  audit: versioned
+  group: places
+  stored_in: [reference.city_boundary]
+  attributes:
+  - id: geometry
+    name: Geometry
+    description: The outline the city gave, when it gives its own.
+    example: A polygon the city uploaded
+    type: text
+    cardinality: at most one
+    phase: mvp
+  relationships:
+  - id: boundary
+    target: boundary
+    relationship: references
+    cardinality: at most one
+    key: true
+    description: The sourced outline the city chose, when it uses one.
+
+- id: indicator-value
+  name: Indicator value
+  description: An indicator value is one value of one indicator, for one location and one period, from one release.
+  purpose: Gives the apps facts about a place, such as its population, that more than one domain uses to compare, scale and convert their own values. Every release's value is kept, so a city can choose between sources.
+  example: Rio de Janeiro's population in 2024, from the national census estimate.
+  status: draft
+  phase: mvp
+  audit: sourced
+  group: indicators
+  stored_in: [reference.indicator_value]
+  attributes:
+  - id: indicator
+    name: Indicator
+    description: What the value measures.
+    example: Population
+    key: true
+    type: taxonomy
+    taxonomy: reference-indicator
+    cardinality: one
+    phase: mvp
+  - id: value
+    name: Value
+    description: The value of the indicator.
+    example: Rio de Janeiro's population in 2024, from the national census estimate
+    key: true
+    type: number
+    cardinality: one
+    phase: mvp
+  - id: unit
+    name: Unit
+    description: The unit of the value.
+    example: people
+    type: taxonomy
+    taxonomy: unit
+    cardinality: one
+    phase: mvp
+  - id: period-start
+    name: Period start
+    description: The first day of the span the value is about.
+    example: 2024-01-01
+    type: date
+    cardinality: at most one
+    phase: mvp
+  - id: period-end
+    name: Period end
+    description: The last day of the span the value is about.
+    example: 2024-12-31
+    type: date
+    cardinality: at most one
+    phase: mvp
+  relationships:
+  - id: location
+    target: location
+    relationship: references
+    cardinality: one
+    key: true
+    description: The location the value is about.
+
+- id: city-indicator
+  name: City indicator
+  description: A city indicator is the value a city uses for one indicator and period, chosen from a source or given by the city, kept as a series of versions.
+  purpose: Gives every app one value for a city, such as one population, so GHGI, CRVA and Actions agree. An app keeps the version it used, so a later update does not alter finished work.
+  example: The 2024 population São Paulo uses, version 1, taken from the national census estimate.
+  status: draft
+  phase: mvp
+  audit: versioned
+  group: indicators
+  stored_in: [reference.city_indicator]
+  attributes:
+  - id: indicator
+    name: Indicator
+    description: What the value measures.
+    example: Population
+    key: true
+    type: taxonomy
+    taxonomy: reference-indicator
+    cardinality: one
+    phase: mvp
+  - id: value
+    name: Value
+    description: The city's own value, when it gives one.
+    example: A population figure the city gives from its own count
+    type: number
+    cardinality: at most one
+    phase: mvp
+  relationships:
+  - id: indicator-value
+    target: indicator-value
+    relationship: references
+    cardinality: at most one
+    key: true
+    description: The sourced value the city chose, when it uses one.

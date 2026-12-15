@@ -17,21 +17,25 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: site
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version-file: .nvmrc
+          node-version: 24
           cache: npm
+          cache-dependency-path: site/package-lock.json
       - run: npm ci
-      - name: Validate and build the map
+      - name: Validate and build the map and schema diagram
         run: npm run build
       - name: Verify the Pages entry point
-        run: test -s _site/index.html
+        run: test -s dist/index.html && test -s dist/erd/index.html
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
-          path: _site
+          path: site/dist
 
   deploy:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'

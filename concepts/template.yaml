@@ -38,10 +38,14 @@ concepts:
 - id:            # lowercase, hyphens, singular: inventory-line
   name:          # a short singular noun, capital first letter only: Inventory line
   description:   # one sentence: "A [name] is a [broader thing] that [what makes it different]."
+  purpose:       # one or two sentences on why the DS needs it: what it lets someone do, and who relies on it.
+                 # Lets every value in the DS say where it applies, so values from different sources can be matched
   example:       # one real case, in plain words, no "for example": São Paulo's 2022 inventory
   status:        # see status below
   phase:         # see phase below
+  audit:         # see audit below. Brings the audit fields, so the concept does not list them
   group:         # the id of its group, from groups above
+  derived:       # optional. true when the concept is worked out each time and not stored. Its table name starts with view_
   stored_in:     # the tables or rule files it becomes: [ghgi.inventory]
   attributes:
   - id:          # lowercase, hyphens, singular: lifecycle-state
@@ -79,6 +83,16 @@ allowed_values:
     meaning: With the workstream lead or C40 for review.
   - value: agreed
     meaning: Reviewed and agreed. Changes need a decision.
+
+  # How the concept's records are audited. Each type brings its own fields, written once in
+  # schema/audit-versioning.sql (drawn at /erd/audit/): don't list them as attributes or relationships.
+  # Leave it empty for a list we keep ourselves, such as locations: it only carries when each row
+  # was added and last changed.
+  audit:
+  - value: sourced
+    meaning: Every value from every release, kept side by side. Brings the release it came from, and so its dataset, publisher, dates and licence.
+  - value: versioned
+    meaning: One current version, a new version for every edit, older versions kept. A locked version never changes. Brings the version number, reason, lock, who and when. The change log is worked out from the versions.
 
   phase:
   - value: mvp

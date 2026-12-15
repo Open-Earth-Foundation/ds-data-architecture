@@ -1,0 +1,2 @@
+id,name,domain,description,publisher,version,file
+reference-indicator,Reference indicator,Reference data,"The indicators about a place that more than one app uses. Each one carries its unit and how its period is read. The used_by column records which apps use it, for us; it is not stored.",OEF,1,reference-indicator.csv

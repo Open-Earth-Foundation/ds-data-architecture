@@ -27,7 +27,7 @@ Ids are stable. Once something has an id, it keeps it: an id is never renumbered
 
 - A concept is a thing the domain records, an attribute is one value that describes it, and a derived attribute is worked out each time and not stored. `concepts/template.yaml` has the test for telling them apart.
 - Every file follows its folder's template. `concepts/template.yaml` has the sentence pattern for each description and example, and the allowed values.
-- A description says what something is, never what was decided or what is still open. Open points stay in the concept model sheet, and decisions where they were made.
+- A description says what something is, never what was decided or what is still open. A purpose says why the DS needs it: what it lets someone do, and who relies on it. Open points stay in the concept model sheet, and decisions where they were made.
 - A link to another concept is a relationship: part of, subtype of, references or calculation input. The template gives the technical term for each.
 - The concept model sheets are the review copy for C40. The YAML is the working copy. A change in a sheet is brought across by hand, never overwritten.
 
@@ -46,21 +46,24 @@ Ids are stable. Once something has an id, it keeps it: an id is never renumbered
 
 ## Expectations and tables
 
-- An expectation is something that must hold for a domain: a calculation, what the data allows, a data flow between apps, or what the app does. One per row, with its type, in `expectations/`.
-- What the model's structure already says, such as a cardinality, is not repeated as an expectation.
+- An expectation is something that must hold for a domain, taken from the concept model sheets in their wording. One per row, in `expectations/`, with its kind (structural, rule or reference value) and where the logical model meets it. One the structure already meets still goes in, so nothing from the sheet is lost.
 - What two apps agree in full is a contract, in `contracts/`. A data flow expectation moves there once the contract is written.
 - A list the app picks from is a taxonomy, and so is a mapping between two lists. Methods, the GPC to CRF mapping and expected fuels go in `taxonomies/`.
 - Expectations stay out of concept descriptions. The concept file points to them from the attribute or relationship they are about.
 
 ## Schema
 
-- Every table and column has a comment naming its concept.
+- The schema is the logical model (see `schema/README.md`). Every table's comment names its concept and its behaviour. Every column's comment names what it holds.
 - A table for something that only exists as part of another thing takes its owner's name first: `location_boundary`, `location_identifier`. A table for something that stands on its own keeps its own name: `indicator_value`. Concepts keep their plain names, such as Boundary; the prefix is only for tables.
-- A column named after a taxonomy holds a value id from `reference.dimension_value`.
+- A column named after a taxonomy holds a value id from that taxonomy in `taxonomies/`. Its comment lists the allowed values, so they show in the schema diagram. A taxonomy whose values carry properties other tables need, such as an indicator's unit, also gets its own table in the schema; its values stay in `taxonomies/`.
 - An id that points to another app (city record, location, user account) has no foreign key, because each app owns its own data.
 - A period is a start date and an end date on the record that needs it, not its own table.
-- Each table says its behaviour in its comment: sourced (every release kept side by side, insert only, each row has a `release_id`), versioned (one current value, a new version for every change, older versions kept) or frozen (written once, never changed).
-- Audit columns follow the blueprint in `schema/audit.sql`: one template per behaviour (sourced, versioned, frozen). Each app has its own versions table and change log, in that shape. The blueprint is not a database and stays off the schema diagram.
+- Where a city can choose or override shared data, such as population or its boundary, there are two tables: a sourced one holding every value from every release, and a versioned one per city holding the value it uses. Each version either points to a sourced value or holds the city's own.
+- Each table says its audit type in its comment: sourced (where a value came from: every release kept side by side, insert only, each row has a `release_id`) or versioned (how a city's work changed: one current version, a new version for every change, older versions kept, a locked version never changes). Lists we keep ourselves, such as locations and taxonomies, have no audit type and only carry `created_at` and `updated_at`.
+- Every sourced row carries `release_id` (the release it came from, part of the row's unique key) and `loaded_at`.
+- Every versioned row carries `origin`, `review_state`, `release_id` when it was loaded, and its link to a version. Each app has one version table per thing it versions, in the shape of `schema/audit-versioning.sql`, named after it, such as `inventory_version`. Where each version is a single value, such as a city's population, the row is the version: it carries the version columns itself, with no separate version table. Every edit makes a version; changes are worked out by comparing versions.
+- Audit columns come last in every table, after the table's own columns, so they read the same everywhere: the version columns, then `origin`, `release_id`, `review_state`, `loaded_at`, `created_at` and `updated_at`.
+- A name starting `view_` is a view: worked out from other tables, not stored. It is written as a table only so the schema diagram can draw it.
 
 ## Contracts
 
