@@ -325,6 +325,7 @@ views {
     title '1. System / 1. Overview'
     description 'The three sources of data and the DS. Click a box to open its detail view.'
     include *
+    exclude referenceConcepts, auditConcepts
     exclude * -> * where tag is #rollup
     autoLayout LeftRight
   }

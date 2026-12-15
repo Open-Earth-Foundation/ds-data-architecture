@@ -16,21 +16,23 @@ Each folder answers one question. Read them in this order.
 | Taxonomies | Which values can a field take, and how do lists map to each other? | `taxonomies/` |
 | Expectations | What must hold: how values are worked out, what the data allows, what moves between apps, what the app does? | `expectations/` |
 | Contracts | What does one app hand to another, and what does the receiving app use it for? | `contracts/` |
+| Schema | What is stored, and how does it link? The logical model, Reference data first | `schema/` |
 | System map | Where does data come from, and how does it flow between the apps? | `site/system.c4` |
 
-Each folder has a short README saying what it is for, and a template explaining every field and how to add one. `conventions.md` says how things are named and written everywhere. `site/` draws the map. The first release shows the system only.
+Each folder has a short README saying what it is for, and a template explaining every field and how to add one. `conventions.md` says how things are named and written everywhere. `site/` draws the map and the schema diagram, and holds everything needed to build them.
 
 ## Local setup
 
-Use Node.js 24 (`nvm use` if you use nvm), then run these commands from the repository root:
+Everything to build the site lives in `site/`. Use Node.js 24, then:
 
 ```sh
+cd site
 npm ci
-npm run build
-npm run dev
+npm run dev       # the map, updating as you save
+npm run preview   # the whole site, schema diagram included, at http://localhost:8000
 ```
 
-The build validates the map and writes `_site/index.html`. See [site setup](site/README.md#publishing) for the one-time GitHub Pages configuration.
+The build validates the map and writes the site to `site/dist/`: the map at `index.html`, the schema diagram at `erd/` and the audit blueprint at `erd/audit/`. See [site setup](site/README.md#publishing) for the one-time GitHub Pages configuration.
 
 ## Workflow
 

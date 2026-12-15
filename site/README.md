@@ -1,14 +1,16 @@
 # Site
 
-> The files that draw the map of the DS. The first release shows the system only.
+> The files that draw the map of the DS and the schema diagram, and the setup that builds them.
 
 ## Files
 
 | File | What it holds |
 |---|---|
 | `system.c4` | The system map. Every component is named once, with how they connect and the views that show them |
+| `concepts.c4` | The data concept views, drawn from the concept files in `concepts/`. Reference data first |
+| `package.json`, `package-lock.json` | The build: the pinned versions of LikeC4 (the map) and Liam ERD (the schema diagram), and the Node.js version it needs (24) |
 
-Later releases add the data concepts, drawn from `concepts/<domain>.yaml`, and the schema diagram.
+Each domain's concept view is added as it is reviewed, drawn from `concepts/<domain>.yaml`.
 
 ## Legend
 
@@ -51,6 +53,7 @@ Views are grouped into folders. Open them from the menu at the top left of the m
 | 1. System | 1. Overview | The three sources of data and the DS, one box each |
 | 1. System | 2. End to end | The whole journey, left to right: data sources; historical extracts and city uploads landing in S3, processed, and loaded through each Plan app's API; Shared services (Reference data and core-identity), which every app uses; each Plan app with its own database and API, Report with its Records API and reporting database, then Monitor with its own database and API |
 | 1. System | 3. Third-party data | How global and country datasets are landed, modelled and served, including restricted and confidential data |
+| 2. Data concepts | 1. Reference data | The Reference data concepts and how they relate. Colour shows the audit type: blue for a list we keep, green for sourced, amber for versioned. A dashed border means its audit type is still open. Dataset release, from Audit, shows where sourced values come from |
 
 Start with System 1 and 2. Click a box to open its detail view.
 
@@ -81,7 +84,7 @@ To keep End to end readable, historical data and third-party data each send one 
 
 ## Previewing
 
-From the repository root, use Node.js 24 (`nvm use`), run `npm ci`, then `npm run dev`.
+From this folder, use Node.js 24, run `npm ci`, then `npm run dev`.
 The map updates as you save. `npm run validate` checks the model for mistakes.
 The builder version and its dependencies are pinned in `package.json` and `package-lock.json`.
 
@@ -89,8 +92,10 @@ To learn the format, see [likec4.dev](https://likec4.dev/).
 
 ## Building
 
-Run `npm run build` from the repository root. This validates the model, writes the map to
-`_site/index.html` as a self-contained page. Relative asset paths and hash navigation
+Run `npm run build` from this folder. This validates the model, writes the map to
+`dist/index.html` as a self-contained page, and writes two schema diagrams: the schema,
+from `../schema/audit-sourcing.sql` and `reference.sql`, to `dist/erd/`, and the audit blueprint,
+from `audit-sourcing.sql` and `audit-versioning.sql`, to `dist/erd/audit/`. Relative asset paths and hash navigation
 let the map work under the repository's GitHub Pages path and keep view links usable
 on refresh. Generated output is ignored by git.
 
@@ -109,10 +114,12 @@ After merging, check **Actions → Site** for a successful deployment, then open
 To rerun it by hand, open **Actions → Site → Run workflow** and select `main`.
 A successful local build does not confirm that Pages has been enabled or deployed.
 
-The site publishes the system map at `/`.
+The site publishes the system map at `/`, the draft schema diagram at `/erd/` and the audit blueprint at `/erd/audit/`.
 Concept views are future work.
 
 ## Viewing locally
 
-Run `npm run preview` from the repository root. It builds the site and serves `_site/` at
-http://localhost:8000.
+Run `npm run preview` from this folder. It builds the site and serves `dist/` at
+http://localhost:8000, with the schema diagram at http://localhost:8000/erd/ and the audit
+blueprint at http://localhost:8000/erd/audit/. Add `?showMode=ALL_FIELDS` to see every column. The schema
+diagram needs the server: it won't open as a file. Stop it with Ctrl+C.

@@ -7,7 +7,7 @@ A field that picks from a list, such as fuel type, points to a taxonomy here, so
 | File | What it is |
 |---|---|
 | `template.yaml` | How to write a taxonomy and a mapping |
-| `dimensions.csv` | Every taxonomy, one row each. Not yet added |
-| `<id>.csv` | The values of one taxonomy, such as `fuel-type.csv`, or a mapping between two lists, such as `gpc-to-crf.csv`. None yet |
+| `dimensions.csv` | Every taxonomy, one row each |
+| `<id>.csv` | The values of one taxonomy, such as `reference-indicator.csv`, or a mapping between two lists, such as `gpc-to-crf.csv` |
 
 To add one, add a row to `dimensions.csv` and a values file, following `template.yaml`.
