@@ -1,0 +1,19 @@
+{
+  "name": "ds-data-architecture",
+  "private": true,
+  "version": "0.1.0",
+  "description": "GCoM Digital Service data architecture and system map",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "dev": "likec4 start site",
+    "validate": "likec4 validate site",
+    "build": "npm run validate && npm run build:map",
+    "build:map": "likec4 build site -o _site --output-single-file --use-hash-history --base ./ --title \"GCoM DS data architecture\" --theme light",
+    "preview": "npm run build && python3 -m http.server 8000 --directory _site"
+  },
+  "devDependencies": {
+    "likec4": "1.61.1"
+  }
+}

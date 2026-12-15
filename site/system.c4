@@ -1,0 +1,359 @@
+// GCoM Digital Service: system map
+// Each element is named once here. The views at the bottom choose what to show.
+// Cylinders are databases; buckets are file storage (S3).
+// Arrows point the way data flows. Solid arrows are known; dashed arrows still need confirming.
+
+specification {
+  tag rollup
+
+  element source {
+    style {
+      color gray
+    }
+  }
+  element platform {
+    style {
+      color slate
+    }
+  }
+  element system
+  element app {
+    style {
+      color primary
+    }
+  }
+  element pipeline {
+    style {
+      color indigo
+    }
+  }
+  element api {
+    style {
+      color indigo
+    }
+  }
+  element store {
+    style {
+      shape cylinder
+      color amber
+    }
+  }
+  element files {
+    style {
+      shape bucket
+      color green
+    }
+  }
+
+  relationship known {
+    line solid
+  }
+  relationship toConfirm {
+    line dashed
+    color muted
+  }
+}
+
+model {
+
+  // ── Inputs ──────────────────────────────────────────────
+
+  cityData = source 'City-provided data' {
+    description 'What a city brings to the platform itself'
+
+    structured = source 'Structured' {
+      description 'Mainly previous inventories'
+    }
+    unstructured = source 'Unstructured' {
+      description 'Uploaded reports, such as risk assessments and action plans'
+    }
+  }
+
+  // ── Historical data: past reporting, its own path (proposal) ──
+
+  historical = platform 'Historical data' {
+    description 'Past reporting a city has already done elsewhere: CDP and the C40 emissions database. Extracted in bulk into the DS, where it is aligned before use'
+
+    cdp = source 'CDP' {
+      description 'Previous reporting: questionnaire answers and attached inventory files. Still live, so cities can keep reporting to CDP next year; timing to define'
+    }
+    c40Db = source 'C40 emissions database' {
+      description 'To confirm: previous inventories, previous reports, or something that also feeds CDP'
+    }
+  }
+
+  // ── Third-party data: its own platform, outside the DS ──
+
+  thirdParty = platform 'Third-party data platform' {
+    description 'Curated datasets OEF provides to any city, served through the global API'
+
+    worldwide = source 'Global datasets' {
+      description 'Available for any city, such as Climate TRACE'
+    }
+    country = source 'Country datasets' {
+      description 'Agreed through country engagement with agencies and consultants (Brazil, Philippines, Australia), such as DENR. Each dataset is classed public, restricted or confidential. Aim: ask for data at a resolution that avoids confidential'
+    }
+    tpLanding = files 'S3 landing' {
+      description 'Dataset files as received. Each release is tagged public or restricted, and the tag follows the dataset'
+    }
+    inCountry = files 'In-country landing and processing (confidential only)' {
+      description 'Proposal. Confidential data lands and is processed in the host country; only aggregates flow on to the global database. Avoid if the data can be received at a coarser resolution'
+      style {
+        border dashed
+      }
+    }
+    tpDatabase = store 'Global database' {
+      description 'Raw, then modelled'
+    }
+    globalApi = api 'Global API' {
+      description 'Structured data, built to be read by the apps. Public data is open; restricted data is served only to DS apps (to confirm)'
+    }
+  }
+
+  // ── The DS ──────────────────────────────────────────────
+
+  ds = system 'GCoM Digital Service' {
+
+    history = pipeline 'Historical load' {
+      description 'Lands bulk extracts from CDP and C40 in S3, then processes and aligns them: when CDP and C40 disagree, which do we take? How historical data comes in is still open, and CDP inventory files are also being tested through core-ingest. Proposal'
+      style {
+        border dashed
+      }
+      extracts = files 'S3 historical extracts' {
+        description 'Full bulk extracts from CDP and C40, kept as received. Proposal'
+        style {
+          border dashed
+        }
+      }
+      remap = pipeline 'Historical processing' {
+        description 'Standard data processing, not AI. One extract and one remap, routing each value to its domain. Maps CDP question IDs to Report question IDs, applies answer types and units, and decides which source wins where CDP and C40 overlap. The mapping lives in version control. Loads through each app\'s API and Report\'s Records API, never straight into a database; each value keeps the extract version and source row, and a rerun replaces like for like. Proposal'
+        style {
+          border dashed
+        }
+      }
+    }
+
+    shared = app 'Shared services' {
+      description 'Services every app uses: Reference data for shared facts, core-identity for people and access'
+
+      refData = app 'Reference data' {
+        description 'Shared context every app reads: taxonomies and their values, population and other indicators, boundaries and periods. Its own database and API, owned by the platform. Proposal'
+        style {
+          border dashed
+        }
+        refDb = store 'Reference database' {
+          description 'One store for every taxonomy and its values (fuel types, land use, hazards, sectors, units), each marked with the domain it belongs to, plus indicators, boundaries and periods. Each app keeps its own links to these values. Proposal'
+          style {
+            border dashed
+          }
+        }
+        refApi = api 'Reference data API' {
+          description 'Serves taxonomies, indicators, boundaries and periods to every app. Proposal'
+          style {
+            border dashed
+          }
+        }
+      }
+
+      identity = app 'core-identity' {
+        description 'Users, roles and access. Every app checks access here'
+        identityDb = store 'Identity database' {
+          description 'Users, organisations, roles and draft shares (who a city shared a product with, and at which level). Names and emails stay here and never reach the reporting database'
+        }
+        identityApi = api 'Identity API' {
+          description 'Answers who a user is and what they can do on a product. Apps ask it before showing or changing data'
+        }
+      }
+    }
+
+    ingest = pipeline 'City uploads' {
+      description 'Everything a city uploads, structured or PDF, lands in S3 and goes through one shared pipeline. Each Plan app has its own adapter'
+
+      uploads = files 'S3 city uploads' {
+        description 'Each file stored once, as uploaded. The city owns it; the uploader is recorded as author'
+      }
+      core = pipeline 'core-ingest' {
+        description 'Runs every upload through the same steps: detect, parse, adapt, validate, then commit automatically or after a person reviews a draft. The AI PDF extractor reads PDFs, with page and quote (not in production yet). A document catalog traces each committed value back to its file'
+      }
+      ghgiAdapter = pipeline 'GHGI adapter' {
+        description 'GHGI\'s format detection, adapter and validation, for inventory files (eCRF) and PDF reports'
+      }
+      crvaAdapter = pipeline 'CRVA adapter' {
+        description 'CRVA\'s adapter for PDF reports. Produces a review draft only: there are no CRVA records yet'
+        style {
+          border dashed
+        }
+      }
+      actionsAdapter = pipeline 'Actions adapter' {
+        description 'Not built yet'
+        style {
+          border dashed
+        }
+      }
+    }
+
+    plan = app 'Plan' {
+      description 'Where a city builds and edits its data. Each app has its own API and database'
+
+      ghgi = app 'GHGI' {
+        description 'Inventory app. Every inventory comes from here, including historic ones'
+        ghgiApi = api 'GHGI API' {
+          description 'Serves working data, drafts included, to other Plan apps, and only the frozen Ready to Report version to Report'
+        }
+        ghgiDb = store 'GHGI database' {
+          description 'Working inventories, drafts and stages'
+        }
+      }
+      crva = app 'CRVA' {
+        description 'Risk and vulnerability assessment'
+        crvaApi = api 'CRVA API' {
+          description 'Serves working data, drafts included, to other Plan apps, and only the frozen Ready to Report version to Report'
+        }
+        crvaDb = store 'CRVA database' {
+          description 'No CRVA records exist yet; CRVA is Later in the concept models'
+        }
+      }
+      actions = app 'Actions (HIAP and CAP)' {
+        description 'Prioritised actions and the action plan'
+        actionsApi = api 'Actions API' {
+          description 'Serves working data, drafts included, to other Plan apps, and only the frozen Ready to Report version to Report'
+        }
+        actionsDb = store 'Actions database'
+      }
+    }
+
+    report = app 'Report' {
+      description 'The questionnaire. Pulls a snapshot from each Plan app at submission, adds what Plan does not collect, and keeps each submission frozen as it was sent'
+      recordsApi = api 'Records API' {
+        description 'The gate in front of the reporting database: checks who is asking and shows a city only its own records. Monitor reads through it too'
+      }
+      reportingDb = store 'Reporting database' {
+        description 'What C40 calls the warehouse: each submission frozen as it was sent, its history and its status'
+      }
+    }
+    monitor = app 'Monitor' {
+      description 'Progress and KPIs across cities and years, built from past submissions'
+      monitorApi = api 'Monitor API' {
+        description 'Serves progress and KPIs to the Monitor app and to C40 and GCoM'
+      }
+      monitorDb = store 'Monitor database' {
+        description 'Progress and KPIs worked out from reported records. Its own data contract with Report. Proposal'
+      }
+    }
+
+  }
+
+  // ── Flows ───────────────────────────────────────────────
+
+  // City uploads: land in S3, one shared pipeline, one adapter per app, written through each app's API
+  cityData.structured -[known]-> ds.ingest.uploads 'GHGI: inventory files (eCRF)'
+  cityData.unstructured -[known]-> ds.ingest.uploads 'GHGI, CRVA and Actions: PDF reports (MVP)'
+  ds.ingest.uploads -[known]-> ds.ingest.core 'each file, as uploaded'
+  ds.ingest.core -[known]-> ds.ingest.ghgiAdapter 'GHGI files'
+  ds.ingest.core -[toConfirm]-> ds.ingest.crvaAdapter 'CRVA files'
+  ds.ingest.core -[toConfirm]-> ds.ingest.actionsAdapter 'Actions files'
+  ds.ingest.ghgiAdapter -[known]-> ds.plan.ghgi.ghgiApi 'committed inventory values'
+  ds.ingest.crvaAdapter -[toConfirm]-> ds.plan.crva.crvaApi 'review draft only'
+  ds.ingest.actionsAdapter -[toConfirm]-> ds.plan.actions.actionsApi 'not built yet'
+
+  // Historical data: bulk extracts land in S3, are processed and loaded through each app's API (proposal, still open)
+  historical.cdp -[toConfirm]-> ds.history.extracts 'GHGI, CRVA, Actions, Report responses, maybe Monitor'
+  historical.c40Db -[toConfirm]-> ds.history.extracts 'bulk extract'
+  ds.history.extracts -[toConfirm]-> ds.history.remap 'processes' {
+    style {
+      tail dot
+    }
+  }
+  ds.history.remap -[toConfirm]-> ds.plan.ghgi.ghgiApi 'GHGI, through the API'
+  ds.history.remap -[toConfirm]-> ds.plan.crva.crvaApi 'CRVA, through the API'
+  ds.history.remap -[toConfirm]-> ds.plan.actions.actionsApi 'Actions, through the API'
+  ds.history.remap -[toConfirm]-> ds.report.recordsApi 'Report responses, maybe Monitor, through the Records API'
+
+  // Reference data: shared by every app (proposal)
+  ds.shared.refData.refDb -[toConfirm]-> ds.shared.refData.refApi 'serves'
+  ds.shared.refData.refApi -[toConfirm]-> ds.plan 'taxonomies, population, boundaries, periods'
+  ds.shared.refData.refApi -[toConfirm]-> ds.report.recordsApi 'taxonomies, such as CRF categories'
+
+  // core-identity: every app asks it who a user is and what they can do
+  ds.shared.identity.identityDb -[known]-> ds.shared.identity.identityApi 'serves'
+  ds.shared.identity.identityApi -[known]-> ds.plan 'who can do what, incl. draft shares'
+  ds.shared.identity.identityApi -[known]-> ds.report.recordsApi 'who is asking'
+
+  // Third-party platform
+  thirdParty.worldwide -[known]-> thirdParty.tpLanding 'dataset releases'
+  thirdParty.country -[known]-> thirdParty.tpLanding 'public and restricted releases, by agreement'
+  thirdParty.country -[toConfirm]-> thirdParty.inCountry 'confidential only'
+  thirdParty.inCountry -[toConfirm]-> thirdParty.tpDatabase 'aggregates only'
+  thirdParty.tpLanding -[known]-> thirdParty.tpDatabase 'loads and models'
+  thirdParty.tpDatabase -[known]-> thirdParty.globalApi 'serves'
+  thirdParty.globalApi -[known]-> ds.plan.ghgi 'GHGI: activity data and emission factors'
+  thirdParty.globalApi -[toConfirm]-> ds.plan.crva 'CRVA: risk data (to confirm)'
+  thirdParty.globalApi -[known]-> ds.plan.actions 'Actions: action inputs'
+
+  // Summary arrows: one per source into Plan, used only in the End to end view
+  thirdParty.globalApi -[known]-> ds.plan 'GHGI and Actions (CRVA to confirm)' {
+    #rollup
+  }
+  ds.history.remap -[toConfirm]-> ds.plan 'GHGI, CRVA and Actions' {
+    #rollup
+  }
+
+  // Inside Plan: each app holds its own database and API
+  ds.plan.ghgi.ghgiDb -[known]-> ds.plan.ghgi.ghgiApi 'working data and Ready to Report version'
+  ds.plan.crva.crvaDb -[known]-> ds.plan.crva.crvaApi 'working data and Ready to Report version'
+  ds.plan.actions.actionsDb -[known]-> ds.plan.actions.actionsApi 'working data and Ready to Report version'
+  ds.plan.ghgi.ghgiApi -[known]-> ds.plan.actions 'working data, incl. drafts: emissions by activity'
+  ds.plan.crva.crvaApi -[known]-> ds.plan.actions 'working data, incl. drafts: risks'
+
+  // Plan to Report: Report pulls a snapshot from each app's API at submission (data contract)
+  ds.plan.ghgi.ghgiApi -[known]-> ds.report.recordsApi 'GHGI: Ready to Report snapshot' {
+  }
+  ds.plan.crva.crvaApi -[known]-> ds.report.recordsApi 'CRVA: Ready to Report snapshot'
+  ds.plan.actions.actionsApi -[known]-> ds.report.recordsApi 'Actions: Ready to Report snapshot'
+
+  // Reporting
+  ds.report.recordsApi -[known]-> ds.report.reportingDb 'saves the frozen submission'
+  ds.report.recordsApi -[toConfirm]-> ds.monitor.monitorDb 'reported records, for KPIs'
+  ds.monitor.monitorDb -[known]-> ds.monitor.monitorApi 'progress and KPIs'
+
+
+}
+
+views {
+
+  view index {
+    title '1. System / 1. Overview'
+    description 'The three sources of data and the DS. Click a box to open its detail view.'
+    include *
+    exclude * -> * where tag is #rollup
+    autoLayout LeftRight
+  }
+
+  view endtoend of ds {
+    title '1. System / 2. End to end'
+    description 'The whole journey: data sources on the left; historical extracts and city uploads landing in S3, processed, and loaded through each Plan app\'s API; Shared services (Reference data and core-identity), which every app uses; each Plan app with its own database and API, and Report with its Records API and reporting database, through to Monitor with its own database and API. Click a box for its detail view.'
+    group 'Data sources' {
+      include cityData, historical, thirdParty, thirdParty.globalApi
+    }
+    include
+      ds,
+      ds.history, ds.history.extracts, ds.history.remap,
+      ds.ingest, ds.ingest.*,
+      ds.shared, ds.shared.refData, ds.shared.refData.*, ds.shared.identity, ds.shared.identity.*,
+      ds.plan, ds.plan.ghgi, ds.plan.ghgi.*, ds.plan.crva, ds.plan.crva.*, ds.plan.actions, ds.plan.actions.*,
+      ds.report, ds.report.*,
+      ds.monitor, ds.monitor.*
+    exclude
+      thirdParty.globalApi -> ds.plan.*,
+      ds.history.remap -> ds.plan.**
+    autoLayout LeftRight
+  }
+
+  view thirdparty of thirdParty {
+    title '1. System / 3. Third-party data'
+    description 'Global and country datasets land in S3, load into the global database and are served by the global API. Country data is classed public, restricted or confidential. Confidential data would land and be processed in-country, with only aggregates flowing on (proposal); asking for a coarser resolution avoids that case.'
+    include *, ds.plan, ds.plan.ghgi, ds.plan.crva, ds.plan.actions
+    exclude * -> * where tag is #rollup
+    autoLayout LeftRight
+  }
+}

@@ -1,0 +1,48 @@
+# Template for an expectations file, such as ghgi-expectations.csv.
+# An expectation is something that must hold for a domain: how a value is worked out, what the data allows,
+# what moves between apps, or what the app does. It follows the Expectations tab of the concept model sheets.
+#
+# Not expectations:
+#   - What the model's structure already says, such as "one boundary per inventory": that is a cardinality
+#     or a required attribute in concepts/<domain>.yaml.
+#   - Lists, methods and mappings between lists: those are taxonomies (taxonomies/).
+#   - The full agreement between two apps: that is a contract (contracts/). A data flow expectation
+#     moves into its contract once the contract is written.
+#
+# The concept file points to an expectation from the attribute or relationship it is about (expectations: [ghgi-34]).
+
+# ---------------------------------------------------------------------------
+# An expectation: a row of <domain>-expectations.csv, such as ghgi-expectations.csv
+# One expectation per row, with one type. Split a sentence that holds two into two rows,
+# but keep together what only makes sense together.
+# ---------------------------------------------------------------------------
+row:
+  id:           # <domain>-<number>, given once when the row is added: the next free number.
+                # Never renumbered or reused (see conventions.md): ghgi-82.
+                # Ids like ghgi-req-05 come from before rules and requirements were merged, and are kept.
+  type:         # see type below
+  expectation:  # in one or two plain sentences: An activity's own emission factor wins for that activity.
+  concepts:     # the ids of the concepts it is about, separated by "; ": emission-factor; activity-data
+  sheet_row:    # optional. The rows of the concept model sheet's Expectations tab it comes from, separated by "; ": 30
+  reference:    # optional. The publication or requirement behind it: GPC v1.1, Table 4.2
+  status:       # draft, or open where the sheet's row is not settled
+
+# Open points are not kept here. They stay on the sheet.
+
+# ---------------------------------------------------------------------------
+# Allowed values
+# ---------------------------------------------------------------------------
+allowed_values:
+  type:
+  - value: calculation
+    says: How a value is worked out.
+    example: A line's figure is the sum of its CRF breakdown rows.
+  - value: data
+    says: What the data allows, or which value wins when there are several.
+    example: A city's own emission factor takes priority over the IPCC default.
+  - value: data flow
+    says: What moves between apps, and what both must agree.
+    example: Report pulls the Handover version, and keeps using it until the city applies a newer one.
+  - value: behaviour
+    says: What the app does, or lets the user do.
+    example: A line with an expected fuel missing prompts the user.

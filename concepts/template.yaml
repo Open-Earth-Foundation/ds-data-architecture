@@ -1,0 +1,133 @@
+# Template for a concept file, such as ghgi.yaml.
+# Copy the blank concept below, fill it in, and keep to the allowed values at the bottom.
+# These guidelines are here so every concept is described the same way, whoever writes it.
+
+# ---------------------------------------------------------------------------
+# Concept, attribute or derived attribute
+# ---------------------------------------------------------------------------
+# A concept is a thing the domain records. An attribute is one value that describes a concept.
+# A derived attribute is worked out from other values whenever it is needed, and not stored.
+#
+# Make something a concept if any of these is true:
+#   1. Other things point to it by id.
+#   2. It has attributes of its own: it is more than one value.
+#   3. More than one concept points to it.
+#   4. It changes on its own timeline: it has its own source, version or updates.
+# If none is true, it is an attribute. If its value is picked from a list, it is an attribute of type taxonomy.
+# If it is worked out each time and not stored, it is a derived attribute, pointing to the rule that works it out.
+# A calculated value that is stored, such as an emission's CO2e amount, is an ordinary attribute.
+#
+# Lists and mappings are not concepts: they go in taxonomies/. What must hold, such as how a value
+# is worked out or what the app does, goes in expectations/.
+
+# ---------------------------------------------------------------------------
+# Groups
+# ---------------------------------------------------------------------------
+# A group gathers the concepts that play the same part in the domain, such as GHGI's Library of stable
+# published values. Each group is a frame on the domain's view. Every concept belongs to one group.
+groups:
+- id:            # lowercase, hyphens: library
+  name:          # a short label: Library
+  description:   # one sentence on what the concepts in it have in common
+  parent:        # optional. The id of the group it sits inside: standards: parent activity
+
+# ---------------------------------------------------------------------------
+# A blank concept to copy
+# ---------------------------------------------------------------------------
+concepts:
+- id:            # lowercase, hyphens, singular: inventory-line
+  name:          # a short singular noun, capital first letter only: Inventory line
+  description:   # one sentence: "A [name] is a [broader thing] that [what makes it different]."
+  example:       # one real case, in plain words, no "for example": São Paulo's 2022 inventory
+  status:        # see status below
+  phase:         # see phase below
+  group:         # the id of its group, from groups above
+  stored_in:     # the tables or rule files it becomes: [ghgi.inventory]
+  attributes:
+  - id:          # lowercase, hyphens, singular: lifecycle-state
+    name:        # a short singular noun: Lifecycle state
+    description: # one phrase: "The [what] of the [concept]."
+    example:     # one value it can hold: Draft
+    key:         # true for the few attributes that explain the concept. They show on the diagram boxes
+    type:        # see type below
+    taxonomy:    # only when type is taxonomy: the list's id from taxonomies/dimensions.csv
+    cardinality: # see cardinality below
+    phase:       # see phase below
+    derived:     # optional. true when it is worked out each time and not stored. Shown on the box as /Name
+    expectations: # optional. The ids of the expectations about it, in expectations/<domain>-expectations.csv: [ghgi-34].
+                 # A derived attribute always names the rule that works it out
+  relationships: # links to other concepts. Each one is an arrow on the diagram
+  - id:          # usually the target's id. Give it its own when the role differs: previous-inventory
+    target:      # the id of the concept it points to: inventory
+    relationship: # see relationship below
+    cardinality: # see cardinality below
+    key:         # true to also list the target on the concept's diagram box, as for attributes
+    expectations: # optional. The ids of the expectations about this relationship: [ghgi-25]
+    description: # one phrase: "The [target] the [concept] [verb]." The city's previous inventory
+
+# Descriptions say what something is, never what was decided or what is still open.
+# Open points and decisions are not kept here. Open points live in the concept model sheet, decisions where they were made.
+
+# ---------------------------------------------------------------------------
+# Allowed values
+# ---------------------------------------------------------------------------
+allowed_values:
+  status:
+  - value: draft
+    meaning: Written down, not yet reviewed.
+  - value: in review
+    meaning: With the workstream lead or C40 for review.
+  - value: agreed
+    meaning: Reviewed and agreed. Changes need a decision.
+
+  phase:
+  - value: mvp
+    meaning: Needed for the first release.
+  - value: post-mvp
+    meaning: Needed later.
+
+  type:
+  - value: number
+    meaning: A number the concept holds itself, such as an amount.
+  - value: text
+    meaning: Free text the concept holds itself, such as a name or a reason.
+  - value: date
+    meaning: A date the concept holds itself.
+  - value: yes/no
+    meaning: A yes or no the concept holds itself, such as whether an inventory is complete.
+  - value: taxonomy
+    meaning: One value picked from a shared list, named in taxonomy.
+
+  # Readable values; the technical name for this field is cardinality (multiplicity in UML).
+  cardinality:
+  - value: one
+    meaning: Always exactly one.
+  - value: at most one
+    meaning: None or one.
+  - value: many
+    meaning: None, one or more.
+
+  # The readable term is what goes in the file. The technical term is the standard name for it
+  # in UML and data modelling, so technical readers can map it. Write each relationship once,
+  # on the concept named first in the sentence.
+  relationship:
+  - value: part of
+    technical: composition
+    sentence: "A [part] is part of a [whole]: it cannot exist without it."
+    example: An inventory line is part of an inventory.
+    written_on: the part
+  - value: subtype of
+    technical: generalisation (inheritance)
+    sentence: "A [subtype] is a subtype of a [supertype]: it is one, with more detail."
+    example: An emission factor is a subtype of parameter.
+    written_on: the subtype
+  - value: references
+    technical: association
+    sentence: "A [concept] references a [concept]: it points to it, and both exist on their own."
+    example: An inventory references a GWP set.
+    written_on: the concept that points
+  - value: calculation input
+    technical: dependency (UML «derive»; "derived from" in data lineage)
+    sentence: "[Input] is a calculation input to [result]: if it changes, the result is worked out again."
+    example: Activity data is a calculation input to an emission.
+    written_on: the result
