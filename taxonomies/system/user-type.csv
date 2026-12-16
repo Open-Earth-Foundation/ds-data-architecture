@@ -1,0 +1,6 @@
+id,value,meaning
+city-team,City team,"People who work for the city and act for it, such as a City Manager or a City User"
+city-supporter,City supporter,"Someone outside the city that the city has invited to help, such as a consultant"
+network-and-programme-staff,Network and programme staff,"Staff of C40, GCoM or a helpdesk who work across the cities in their scope"
+oef-staff,OEF staff,The people who run the DS and load its data
+public,Public,"Anyone, with no account"

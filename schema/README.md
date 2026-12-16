@@ -18,6 +18,7 @@ The files are written as PostgreSQL, because it is precise and the schema diagra
 | `reference.sql` | Reference data: locations, their identifiers and boundaries, indicator values, and the values a city uses |
 | `audit-versioning.sql` | How a city's work changed: the version table every app copies for what it versions, and the change log, which is a view |
 | `ghgi.sql` | GHGI: the inventory, its lines, activity data and dimensions, notation keys and emissions, and the standards: published parameters and global warming potentials |
+| `system.sql` | System and identity: organisations, city records, network memberships, user accounts, roles and who can see and change a city's work |
 
 Each domain adds its own file as it is reviewed, such as `ghgi.sql`.
 
@@ -29,4 +30,4 @@ Each domain adds its own file as it is reviewed, such as `ghgi.sql`.
 
 ## Viewing
 
-The schema diagrams are built with the site: `/erd/` for the schema, `/erd/audit/` for the audit blueprint and `/erd/ghgi/` for GHGI. See `site/README.md`.
+The schema diagrams are built with the site: `/erd/` for the schema, `/erd/audit/` for the audit blueprint `/erd/ghgi/` for GHGI and `/erd/system/` for System and identity. See `site/README.md`.

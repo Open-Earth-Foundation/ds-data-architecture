@@ -10,6 +10,7 @@ A field that picks from a list, such as fuel type, points to a taxonomy here, so
 | `dimensions.csv` | Every taxonomy, one row each |
 | `shared/` | Lists more than one app uses, such as units, GPC reference numbers and the Audit lists |
 | `ghgi/` | Lists only GHGI uses, such as notation keys and GWP sets |
+| `system/` | Lists only System and identity uses, such as roles, permission actions and scope levels |
 
 Each folder holds one values file per taxonomy, `<id>.csv`, and the mappings between lists, such as `gpc-to-crf.csv`. Other apps get their own folder, such as `crva/`, when their lists come in.
 

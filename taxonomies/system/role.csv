@@ -1,0 +1,6 @@
+id,value,meaning,user_type
+city-manager,City Manager,"Runs the city's work in the DS: edits, marks Ready to Report, submits and sets the public level, and gives City Users their apps. Can do everything a City User does. A city can have more than one",city-team
+city-user,City User,"City staff or a consultant hired by the city, who edits the apps a City Manager gives them",city-team
+support-group-manager,Support Group Manager,"Staff of C40, GCoM or a helpdesk, over the cities in their scope. Invites and manages users in those cities, and sees a product's data once the city submits the report",
+organisation-admin,Organisation Admin,An admin of a network. Can do everything a Support Group Manager does,
+oef-admin,OEF Admin,OEF staff who run the DS,oef-staff

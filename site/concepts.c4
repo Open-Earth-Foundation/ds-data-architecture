@@ -1,6 +1,6 @@
 // Data concepts: the concept views, drawn from the concept files in concepts/.
-// Reference data comes from concepts/reference.yaml, Audit from concepts/audit.yaml and GHGI from concepts/ghgi.yaml
-// (drafts, 15-16 Dec 2026). Keep them in step.
+// Reference data comes from concepts/reference.yaml, Audit from concepts/audit.yaml, GHGI from concepts/ghgi.yaml
+// and System and identity from concepts/system.yaml (drafts, 15-16 Dec 2026). Keep them in step.
 
 specification {
   element domain {
@@ -261,6 +261,121 @@ model {
     }
   }
 
+  systemConcepts = domain 'System and identity' {
+    description 'The cities, people and organisations in the DS, the roles people hold, and who can see and change each city\'s work. Source: GCoM DS Concept Model System and Identity, reviewed 16 Dec 2026.'
+
+    organisation = concept 'Organisation' {
+      technology 'list we keep'
+      summary 'Name'
+      description 'A body that runs or supports the service, such as a city network or a partner a city has invited.'
+      link ./erd/system/?active=organisation&showMode=ALL_FIELDS 'Schema: organisation'
+    }
+    cityRecord = concept 'City record' {
+      technology 'list we keep'
+      summary 'Official · City'
+      description 'The DS\'s working record for one city, which every app\'s work belongs to. Several can point to the same city; at most one is official, and only the official one can report.'
+      link ./erd/system/?active=city_record&showMode=ALL_FIELDS 'Schema: city_record'
+    }
+    systemProject = concept 'System project' {
+      technology 'list we keep'
+      summary 'Name · Owner'
+      description 'A cohort of city records grouped for a programme or for support, owned by one organisation.'
+      link ./erd/system/?active=system_project&showMode=ALL_FIELDS 'Schema: system_project'
+    }
+    networkMembership = concept 'Network membership' {
+      technology 'list we keep'
+      summary 'Network\'s id for the city · Joined · Left'
+      description 'A city belonging to a city network, such as C40 or GCoM. A fact about the place, shared by every record for that city. At most one per network at a time.'
+      link ./erd/system/?active=network_membership&showMode=ALL_FIELDS 'Schema: network_membership'
+    }
+    cityVerification = concept 'City verification' {
+      technology 'list we keep'
+      summary 'Checked on'
+      description 'The recorded check that a person really represents the city they want to manage.'
+      link ./erd/system/?active=city_verification&showMode=ALL_FIELDS 'Schema: city_verification'
+    }
+    userAccount = concept 'User account' {
+      technology 'list we keep'
+      summary 'Name · Email, kept in core-identity'
+      description 'One registered person in the DS. Records of who did something point to it and never copy a name or an email.'
+      link ./erd/system/?active=user_account&showMode=ALL_FIELDS 'Schema: user_account'
+    }
+    cityContact = concept 'City contact' {
+      technology 'list we keep'
+      summary 'Name · Email, kept in core-identity'
+      description 'A person named as the contact for a city, who can be loaded before they have an account. Gives no access.'
+      link ./erd/system/?active=city_contact&showMode=ALL_FIELDS 'Schema: city_contact'
+    }
+    signInIdentity = concept 'Sign-in identity' {
+      technology 'list we keep'
+      summary 'Provider · Provider identity'
+      description 'The identity a sign-in provider gives for a user account. Proves who signed in; gives no access to data.'
+      link ./erd/system/?active=sign_in_identity&showMode=ALL_FIELDS 'Schema: sign_in_identity'
+    }
+    consentAcceptance = concept 'Consent acceptance' {
+      technology 'list we keep'
+      summary 'Policy · Version · Accepted on'
+      description 'A record that a user accepted one version of a legal or privacy policy, one row for each acceptance.'
+      link ./erd/system/?active=consent_acceptance&showMode=ALL_FIELDS 'Schema: consent_acceptance'
+    }
+    invitation = concept 'Invitation' {
+      technology 'list we keep'
+      summary 'Role · Scope'
+      description 'A request for a person to join with an intended role and scope, sent before they have an account. One not accepted gives no access.'
+      link ./erd/system/?active=invitation&showMode=ALL_FIELDS 'Schema: invitation'
+    }
+    accessScope = concept 'Access scope' {
+      technology 'list we keep'
+      summary 'One organisation, System project or city record'
+      description 'Where a role applies. Network staff hold one scope over all their cities, so no list of cities is needed.'
+      link ./erd/system/?active=access_scope&showMode=ALL_FIELDS 'Schema: access_scope'
+    }
+    roleAssignment = concept 'Role assignment' {
+      technology 'list we keep'
+      summary 'Role'
+      description 'One user account holding one role in one access scope. One role per person per scope; a city can have more than one City Manager.'
+      link ./erd/system/?active=role_assignment&showMode=ALL_FIELDS 'Schema: role_assignment'
+    }
+    appAccess = concept 'App access' {
+      technology 'list we keep'
+      summary 'Application · Permission actions'
+      description 'What a City Manager lets one City User do in one app, under that user\'s role for the city. No default.'
+      link ./erd/system/?active=app_access&showMode=ALL_FIELDS 'Schema: app_access'
+    }
+    draftAccess = concept 'Draft access' {
+      technology 'list we keep'
+      summary 'Product · Permission actions'
+      description 'A city sharing one product, such as one inventory, with someone outside its team, to view or to view and edit. Never lets them submit or publish.'
+      link ./erd/system/?active=draft_access&showMode=ALL_FIELDS 'Schema: draft_access'
+    }
+    role = taxonomy 'Role' {
+      summary 'City Manager · City User · Support Group Manager · Organisation Admin · OEF Admin'
+      description 'A named responsibility, given to a person in a scope. Each role belongs to a user type and lists every permission it allows. From the MVP proposal (v2, 9 Dec); the role matrix is not validated yet. Values in taxonomies/system/role.csv.'
+      link ./erd/system/?active=role&showMode=ALL_FIELDS 'Schema: role'
+      link https://github.com/Open-Earth-Foundation/ds-data-architecture/blob/main/taxonomies/system/role.csv 'Taxonomy: role.csv'
+    }
+    userType = taxonomy 'User type' {
+      summary 'City team · City supporter · Network and programme staff · OEF staff · Public'
+      description 'The broad kind of user a role belongs to. The rules about who can see, change and publish are written against user types, so they hold when the roles change. Values in taxonomies/system/user-type.csv.'
+      link https://github.com/Open-Earth-Foundation/ds-data-architecture/blob/main/taxonomies/system/user-type.csv 'Taxonomy: user-type.csv'
+    }
+    permissionAction = taxonomy 'Permission action' {
+      summary 'View draft · Edit draft · Download · Submit · Make public …'
+      description 'The actions a role, an app access or a draft access can allow. Values in taxonomies/system/permission-action.csv.'
+      link https://github.com/Open-Earth-Foundation/ds-data-architecture/blob/main/taxonomies/system/permission-action.csv 'Taxonomy: permission-action.csv'
+    }
+    scopeLevel = taxonomy 'Scope level' {
+      summary 'Organisation · System project · City record · Application · Draft'
+      description 'The kind of thing a permission is about: a role allows each action at one scope level. Values in taxonomies/system/scope-level.csv.'
+      link https://github.com/Open-Earth-Foundation/ds-data-architecture/blob/main/taxonomies/system/scope-level.csv 'Taxonomy: scope-level.csv'
+    }
+    application = taxonomy 'Application' {
+      summary 'GHGI · CRVA · CAP · Report'
+      description 'The apps of the DS that app access and draft access point to. Values in taxonomies/system/application.csv.'
+      link https://github.com/Open-Earth-Foundation/ds-data-architecture/blob/main/taxonomies/system/application.csv 'Taxonomy: application.csv'
+    }
+  }
+
   referenceConcepts.locationIdentifier -[references]-> referenceConcepts.location 'names'
   referenceConcepts.location -[partOf]-> referenceConcepts.boundary 'outlined by'
   referenceConcepts.indicatorValue -[references]-> referenceConcepts.location 'about'
@@ -304,6 +419,37 @@ model {
   referenceConcepts.locationIdentifier -[references]-> auditConcepts.datasetRelease 'from'
   referenceConcepts.boundary -[references]-> auditConcepts.datasetRelease 'from'
   referenceConcepts.indicatorValue -[references]-> auditConcepts.datasetRelease 'from'
+  systemConcepts.cityRecord -[references]-> referenceConcepts.location 'is for'
+  systemConcepts.cityRecord -[references]-> systemConcepts.organisation 'confirmed official by'
+  systemConcepts.cityRecord -[references]-> systemConcepts.cityContact 'official contact'
+  systemConcepts.systemProject -[references]-> systemConcepts.organisation 'owned by'
+  systemConcepts.systemProject -[references]-> systemConcepts.cityRecord 'groups'
+  systemConcepts.networkMembership -[references]-> referenceConcepts.location 'city'
+  systemConcepts.networkMembership -[references]-> systemConcepts.organisation 'network'
+  systemConcepts.cityVerification -[references]-> systemConcepts.cityRecord 'for'
+  systemConcepts.cityVerification -[references]-> systemConcepts.userAccount 'checks'
+  systemConcepts.cityContact -[references]-> systemConcepts.userAccount 'once registered'
+  systemConcepts.signInIdentity -[references]-> systemConcepts.userAccount 'signs in to'
+  systemConcepts.consentAcceptance -[references]-> systemConcepts.userAccount 'accepted by'
+  systemConcepts.invitation -[references]-> systemConcepts.accessScope 'for'
+  systemConcepts.invitation -[references]-> systemConcepts.roleAssignment 'becomes'
+  systemConcepts.accessScope -[references]-> systemConcepts.organisation 'one of'
+  systemConcepts.accessScope -[references]-> systemConcepts.systemProject 'one of'
+  systemConcepts.accessScope -[references]-> systemConcepts.cityRecord 'one of'
+  systemConcepts.roleAssignment -[references]-> systemConcepts.userAccount 'held by'
+  systemConcepts.roleAssignment -[references]-> systemConcepts.accessScope 'in'
+  systemConcepts.roleAssignment -[partOf]-> systemConcepts.appAccess 'narrowed by app'
+  systemConcepts.draftAccess -[references]-> systemConcepts.cityRecord 'product of'
+  systemConcepts.draftAccess -[references]-> systemConcepts.roleAssignment 'given to'
+  systemConcepts.roleAssignment -[picks]-> systemConcepts.role
+  systemConcepts.role -[picks]-> systemConcepts.userType 'belongs to'
+  systemConcepts.role -[picks]-> systemConcepts.permissionAction 'allows'
+  systemConcepts.role -[picks]-> systemConcepts.scopeLevel 'each action at'
+  systemConcepts.appAccess -[picks]-> systemConcepts.application
+  systemConcepts.appAccess -[picks]-> systemConcepts.permissionAction
+  systemConcepts.draftAccess -[picks]-> systemConcepts.application
+  systemConcepts.draftAccess -[picks]-> systemConcepts.permissionAction
+
 }
 
 views {
@@ -312,7 +458,7 @@ views {
     description 'The Reference data concepts and how they relate. Colour shows the audit type; the notation panel explains each colour and line. Open a box for its description.'
     include *
     include auditConcepts.datasetRelease
-    exclude ghgiConcepts
+    exclude ghgiConcepts, systemConcepts
     autoLayout LeftRight
   }
 
@@ -320,7 +466,7 @@ views {
     title '2. Data concepts / 2. Audit'
     description 'How every value is stamped. Left: how a city\'s work changed (record, version, change log). Right: where a value came from (publisher, dataset, release). Every value in an app carries an origin, a review state, the release it came from and the version it belongs to; every value the global API serves carries its release and when it was loaded. Origin says which input a value came by, such as a city entry, an upload, core-ingest or the global API: the inputs themselves are on the system map. Colour shows the audit type; the notation panel explains each colour and line.'
     include *
-    exclude referenceConcepts, ghgiConcepts
+    exclude referenceConcepts, ghgiConcepts, systemConcepts
     autoLayout LeftRight
   }
 
@@ -331,5 +477,14 @@ views {
     include referenceConcepts.cityIndicator, referenceConcepts.cityBoundary, referenceConcepts.location, auditConcepts.datasetRelease
     autoLayout LeftRight
   }
+
+  view system of systemConcepts {
+    title '2. Data concepts / 4. System and identity'
+    description 'The core of System and identity: a city record and a user account, joined by a role assignment in an access scope. App access narrows a City User\'s role app by app; draft access opens one product to someone outside the city team. A network membership belongs to the city and gives no access on its own. The lists say what a role is: it belongs to a user type and allows permission actions, each at a scope level; app access and draft access name an application and their actions. The other concepts, such as invitations, sign-in and consent, are in concepts/system.yaml and the schema diagram. Colour shows the audit type; the notation panel explains each colour and line.'
+    include systemConcepts.cityRecord, systemConcepts.organisation, systemConcepts.networkMembership, systemConcepts.userAccount, systemConcepts.roleAssignment, systemConcepts.accessScope, systemConcepts.appAccess, systemConcepts.draftAccess, referenceConcepts.location
+    include systemConcepts.role, systemConcepts.userType, systemConcepts.permissionAction, systemConcepts.scopeLevel, systemConcepts.application
+    autoLayout LeftRight
+  }
+
 
 }

@@ -1,0 +1,551 @@
+# System and identity: the cities, people and organisations in the DS, the roles people hold, and who can see and
+# change each city's work. Source: GCoM DS Concept Model System and Identity (all tabs, 15 Dec 2026), and the review
+# of 16 Dec 2026. Stored as in schema/system.sql.
+# Role, user type, permission action, scope level and application are lists, in
+# taxonomies/system/. A role's permissions are a mapping between lists, role_permission in the schema.
+# Every concept here is a list we keep: none is sourced or versioned.
+
+groups:
+- id: cities
+  name: Cities
+  description: The organisations that run or support the service, the DS's records of each city, and which networks a city belongs to.
+- id: people
+  name: People
+  description: The people who use the DS, the contact and invitation before they sign up, how they sign in and what they have agreed to.
+- id: access
+  name: Access
+  description: What a person can do in a city, from a role in a scope, narrowed by app or opened for one product.
+
+concepts:
+- id: organisation
+  name: Organisation
+  description: An organisation is a body that runs or supports the service, such as a city network or a partner a city has invited.
+  purpose: Lets the DS say who a person works for, who owns a cohort of cities and which network a city belongs to. A network's staff get their access through it.
+  example: C40
+  status: draft
+  phase: mvp
+  group: cities
+  stored_in: [system.organisation]
+  attributes:
+  - id: name
+    name: Name
+    description: The name of the organisation.
+    example: GCoM
+    key: true
+    type: text
+    cardinality: one
+    phase: mvp
+
+- id: city-record
+  name: City record
+  description: A city record is the DS's working record for one city, which every app's work for that city belongs to.
+  purpose: Gives every app one thing to hang a city's work on, and lets the DS tell the official record of a city from other records for the same place, such as one made for a pilot before the city's representative was verified. Only the official record can report.
+  example: São Paulo's official city record
+  status: draft
+  phase: mvp
+  group: cities
+  stored_in: [system.city_record]
+  attributes:
+  - id: official
+    name: Official
+    description: Whether staff marked the record official.
+    example: "yes"
+    key: true
+    type: yes/no
+    cardinality: one
+    phase: mvp
+    expectations: [system-1, system-2, system-14, system-21]
+  relationships:
+  - id: location
+    target: location
+    relationship: references
+    cardinality: one
+    key: true
+    description: The city, a location in Reference data.
+  - id: confirmed-by
+    target: organisation
+    relationship: references
+    cardinality: at most one
+    description: The organisation that confirmed the record as official.
+  - id: official-contact
+    target: city-contact
+    relationship: references
+    cardinality: at most one
+    description: The nominated official contact for the city.
+
+- id: system-project
+  name: System project
+  description: A System project is a cohort of city records grouped for a programme or for support, owned by one organisation.
+  purpose: Lets a network or programme work with a set of cities together, such as a pilot cohort, and lets staff be given access over the whole cohort at once.
+  example: A Brazil pilot cohort owned by C40
+  status: draft
+  phase: mvp
+  group: cities
+  stored_in: [system.system_project, system.system_project_city_record]
+  attributes:
+  - id: name
+    name: Name
+    description: The name of the cohort.
+    example: Brazil pilot
+    key: true
+    type: text
+    cardinality: one
+    phase: mvp
+  relationships:
+  - id: owner
+    target: organisation
+    relationship: references
+    cardinality: one
+    description: The organisation that owns the cohort.
+  - id: city-record
+    target: city-record
+    relationship: references
+    cardinality: many
+    expectations: [system-3]
+    description: The city records in the cohort.
+
+- id: network-membership
+  name: Network membership
+  description: A network membership is a city belonging to a city network, such as C40 or GCoM, between the date it joined and the date it left.
+  purpose: Decides which network's questions a city gets in Report, and which network's staff can be given a review role over its work. Every record for the same city shares it, because it is a fact about the place.
+  example: São Paulo's membership of C40
+  status: draft
+  phase: mvp
+  group: cities
+  stored_in: [system.network_membership]
+  attributes:
+  - id: network-city-code
+    name: Network's id for the city
+    description: The id the network gives the city.
+    example: The city's GCoM ID
+    key: true
+    type: text
+    cardinality: at most one
+    phase: mvp
+    expectations: [system-34]
+  - id: joined-on
+    name: Joined on
+    description: When the city joined the network.
+    example: 1 March 2019
+    key: true
+    type: date
+    cardinality: at most one
+    phase: mvp
+  - id: left-on
+    name: Left on
+    description: When the city left the network.
+    example: Empty while it is a member
+    type: date
+    cardinality: at most one
+    phase: mvp
+  - id: membership-source
+    name: Membership source
+    description: Where the membership came from, Staff entry (by network or programme staff) or CRM (from the CRM, once it is in place).
+    example: Staff entry
+    type: text
+    cardinality: one
+    phase: mvp
+    expectations: [system-4]
+  relationships:
+  - id: location
+    target: location
+    relationship: references
+    cardinality: one
+    expectations: [system-33]
+    description: The city, a location in Reference data.
+  - id: network
+    target: organisation
+    relationship: references
+    cardinality: one
+    key: true
+    description: The network the city belongs to.
+
+- id: city-verification
+  name: City verification
+  description: A city verification is the recorded check that a person really represents the city they want to manage.
+  purpose: Stops anyone from managing a city's work until the city's representative is known, and makes a city record official. Until then the record is read-only in every app.
+  example: The GCoM helpdesk checks Tariq before he becomes City Manager for his city.
+  status: draft
+  phase: mvp
+  group: cities
+  stored_in: [system.city_verification]
+  attributes:
+  - id: checked-on
+    name: Checked on
+    description: When the check was recorded.
+    example: 2 February 2027
+    key: true
+    type: date
+    cardinality: one
+    phase: mvp
+  relationships:
+  - id: city-record
+    target: city-record
+    relationship: references
+    cardinality: one
+    expectations: [system-14]
+    description: The city record the person was checked for.
+  - id: person
+    target: user-account
+    relationship: references
+    cardinality: one
+    description: The person checked.
+  - id: checked-by
+    target: organisation
+    relationship: references
+    cardinality: one
+    description: The organisation that did the check.
+
+- id: user-account
+  name: User account
+  description: A user account is one registered person in the DS.
+  purpose: Says who did something, such as who made a version or submitted a report, without copying a name or an email anywhere else. Roles, access and sign-in all point to it.
+  example: Ana's account
+  status: draft
+  phase: mvp
+  group: people
+  stored_in: [system.user_account]
+  attributes:
+  - id: name
+    name: Name
+    description: The name of the person, kept in core-identity only.
+    example: Ana
+    key: true
+    type: text
+    cardinality: one
+    phase: mvp
+    expectations: [system-31]
+  - id: email
+    name: Email address
+    description: The email address of the person, kept in core-identity only.
+    example: ana@example.org
+    type: text
+    cardinality: one
+    phase: mvp
+    expectations: [system-31]
+
+- id: city-contact
+  name: City contact
+  description: A city contact is a person named as the contact for a city, who can be loaded before they have an account.
+  purpose: Lets the DS know whom to invite as a city's first City Manager before anyone from the city has registered. Being a contact gives no access.
+  example: Ana is loaded as São Paulo's contact, then registers and becomes its first City Manager.
+  status: draft
+  phase: mvp
+  group: people
+  stored_in: [system.city_contact]
+  attributes:
+  - id: name
+    name: Name
+    description: The name of the person, kept in core-identity only.
+    example: Ana
+    key: true
+    type: text
+    cardinality: one
+    phase: mvp
+  - id: email
+    name: Email address
+    description: Where an invitation is sent, kept in core-identity only.
+    example: ana@example.org
+    type: text
+    cardinality: at most one
+    phase: mvp
+  relationships:
+  - id: location
+    target: location
+    relationship: references
+    cardinality: one
+    description: The city, a location in Reference data.
+  - id: user-account
+    target: user-account
+    relationship: references
+    cardinality: at most one
+    description: The person's account, once they register.
+
+- id: sign-in-identity
+  name: Sign-in identity
+  description: A sign-in identity is the identity a sign-in provider gives for a user account.
+  purpose: Proves who signed in, such as staff through Okta. It gives no access to data.
+  example: A staff member's Okta identity
+  status: draft
+  phase: mvp
+  group: people
+  stored_in: [system.sign_in_identity]
+  attributes:
+  - id: provider
+    name: Provider
+    description: The sign-in provider.
+    example: Okta
+    key: true
+    type: text
+    cardinality: one
+    phase: mvp
+  - id: provider-identity
+    name: Provider identity
+    description: The identity the provider gives.
+    example: The person's Okta id
+    type: text
+    cardinality: one
+    phase: mvp
+  relationships:
+  - id: user-account
+    target: user-account
+    relationship: references
+    cardinality: one
+    expectations: [system-9]
+    description: The account it signs in to.
+
+- id: consent-acceptance
+  name: Consent acceptance
+  description: A consent acceptance is a record that a user accepted one version of a legal or privacy policy.
+  purpose: Keeps each user's history of what they agreed to and when, one row for each acceptance (SYS-R50).
+  example: Ana accepts the terms of use when she registers from her invitation.
+  status: draft
+  phase: mvp
+  group: people
+  stored_in: [system.consent_acceptance]
+  attributes:
+  - id: policy
+    name: Policy
+    description: The policy accepted.
+    example: Terms of use
+    key: true
+    type: text
+    cardinality: one
+    phase: mvp
+  - id: policy-version
+    name: Policy version
+    description: The version of the policy accepted.
+    example: "1.2"
+    key: true
+    type: text
+    cardinality: one
+    phase: mvp
+  - id: accepted-on
+    name: Accepted on
+    description: When the user accepted it.
+    example: 5 January 2027
+    type: date
+    cardinality: one
+    phase: mvp
+  relationships:
+  - id: user-account
+    target: user-account
+    relationship: references
+    cardinality: one
+    description: The user who accepted it.
+
+- id: invitation
+  name: Invitation
+  description: An invitation is a request for a person to join the service with an intended role and scope, sent before they have an account.
+  purpose: Is how people join a city's work, so access starts with someone who already has the right to give it. One that is not accepted gives no access.
+  example: C40 invites the contact of a pilot city to be its first City Manager.
+  status: draft
+  phase: mvp
+  group: people
+  stored_in: [system.invitation]
+  attributes:
+  - id: email
+    name: Email address
+    description: Where the invitation is sent, kept in core-identity only.
+    example: tariq@example.org
+    type: text
+    cardinality: one
+    phase: mvp
+  - id: role
+    name: Role
+    description: The role the person is invited to.
+    example: City Manager
+    key: true
+    type: taxonomy
+    taxonomy: role
+    cardinality: one
+    phase: mvp
+  relationships:
+  - id: sent-by
+    target: user-account
+    relationship: references
+    cardinality: one
+    description: The person who sent it.
+  - id: access-scope
+    target: access-scope
+    relationship: references
+    cardinality: one
+    key: true
+    description: Where the role will apply.
+  - id: role-assignment
+    target: role-assignment
+    relationship: references
+    cardinality: at most one
+    description: The role assignment made when the invitation is accepted.
+
+- id: access-scope
+  name: Access scope
+  description: An access scope is where a role applies, which is one organisation, one System project or one city record.
+  purpose: Lets a network's staff hold one role over all the cities they work with, without a list of cities, while a city team's role covers one city record.
+  example: A regional helpdesk cohort, for a Support Group Manager
+  status: draft
+  phase: mvp
+  group: access
+  stored_in: [system.access_scope, system.view_access_scope_city_record]
+  attributes:
+  - id: city-records-covered
+    name: City records covered
+    description: The city records the scope covers.
+    example: The city records in the regional helpdesk cohort
+    type: text
+    cardinality: many
+    phase: mvp
+    derived: true
+  relationships:
+  - id: organisation
+    target: organisation
+    relationship: references
+    cardinality: at most one
+    description: The organisation, when the scope is an organisation.
+  - id: system-project
+    target: system-project
+    relationship: references
+    cardinality: at most one
+    description: The cohort, when the scope is a System project.
+  - id: city-record
+    target: city-record
+    relationship: references
+    cardinality: at most one
+    description: The city record, when the scope is one city.
+
+- id: role-assignment
+  name: Role assignment
+  description: A role assignment is one user account holding one role in one access scope.
+  purpose: Is what decides what a person may do and where. A city can have more than one City Manager, and a person holds one role in each scope.
+  example: Ana is City Manager for São Paulo's city record.
+  status: draft
+  phase: mvp
+  group: access
+  stored_in: [system.role_assignment]
+  attributes:
+  - id: role
+    name: Role
+    description: The role held.
+    example: City Manager
+    key: true
+    type: taxonomy
+    taxonomy: role
+    cardinality: one
+    phase: mvp
+    expectations: [system-5, system-6, system-20, system-25]
+  relationships:
+  - id: user-account
+    target: user-account
+    relationship: references
+    cardinality: one
+    key: true
+    description: The person who holds the role.
+  - id: access-scope
+    target: access-scope
+    relationship: references
+    cardinality: one
+    key: true
+    expectations: [system-8, system-13]
+    description: Where the role applies.
+  - id: acting-for
+    target: organisation
+    relationship: references
+    cardinality: at most one
+    description: The organisation the person acts for.
+
+- id: app-access
+  name: App access
+  description: An app access is what a City Manager lets one City User do in one app, under that user's role for the city.
+  purpose: Lets a city give each member of its team only the apps they work on, with no default.
+  example: Beatriz can view GHGI, and view and edit CRVA.
+  status: draft
+  phase: mvp
+  group: access
+  stored_in: [system.app_access]
+  attributes:
+  - id: application
+    name: Application
+    description: The app given.
+    example: CRVA
+    key: true
+    type: taxonomy
+    taxonomy: application
+    cardinality: one
+    phase: mvp
+    expectations: [system-15]
+  - id: permission-action
+    name: Permission action
+    description: What the user can do in the app.
+    example: Edit draft
+    key: true
+    type: taxonomy
+    taxonomy: permission-action
+    cardinality: many
+    phase: mvp
+    expectations: [system-26]
+  relationships:
+  - id: role-assignment
+    target: role-assignment
+    relationship: part of
+    cardinality: one
+    description: The user's role for the city.
+  - id: given-by
+    target: user-account
+    relationship: references
+    cardinality: one
+    description: The City Manager who gave it.
+
+- id: draft-access
+  name: Draft access
+  description: A draft access is a city sharing one product, such as one inventory, with someone outside its team, to view or to view and edit.
+  purpose: Lets a city bring in outside help on one piece of work, such as a consultant on its inventory, without opening anything else. It never lets them submit, move work between stages or publish.
+  example: São Paulo's City Manager shares its 2022 inventory with someone outside its team, to view and edit.
+  status: draft
+  phase: mvp
+  group: access
+  stored_in: [system.draft_access]
+  attributes:
+  - id: application
+    name: Application
+    description: The app the product is in.
+    example: GHGI
+    type: taxonomy
+    taxonomy: application
+    cardinality: one
+    phase: mvp
+  - id: product
+    name: Product
+    description: The product shared, owned by its app.
+    example: São Paulo's 2022 inventory
+    key: true
+    type: text
+    cardinality: one
+    phase: mvp
+  - id: permission-action
+    name: Permission action
+    description: What the person can do with the product.
+    example: Edit draft
+    key: true
+    type: taxonomy
+    taxonomy: permission-action
+    cardinality: many
+    phase: mvp
+    expectations: [system-16, system-26]
+  relationships:
+  - id: city-record
+    target: city-record
+    relationship: references
+    cardinality: one
+    description: The city whose product is shared.
+  - id: person
+    target: role-assignment
+    relationship: references
+    cardinality: one
+    key: true
+    expectations: [system-7]
+    description: The person given access, through their role assignment.
+  - id: given-by
+    target: user-account
+    relationship: references
+    cardinality: one
+    description: The city team member who gave it.
