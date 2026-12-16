@@ -94,54 +94,6 @@ concepts:
     key: true
     description: The location the identifier points to.
 
-- id: network-membership
-  name: Network membership
-  description: A network membership is a city's belonging to a network, such as C40 or GCoM, over a span of time.
-  purpose: Says which networks a city is part of and since when, so the DS knows what each city reports and to whom. A city can join or leave, so it is kept apart from the city's identity, which GeoNames gives.
-  example: Rio de Janeiro's membership of GCoM, with its GCoM id.
-  status: draft
-  phase: mvp
-  group: places
-  stored_in: [reference.location_membership]
-  attributes:
-  - id: network
-    name: Network
-    description: The network the city belongs to.
-    example: GCoM
-    key: true
-    type: taxonomy
-    taxonomy: network
-    cardinality: one
-    phase: mvp
-  - id: network-city-id
-    name: Network city id
-    description: The network's own id for the city.
-    example: Rio de Janeiro's GCoM id
-    type: text
-    cardinality: at most one
-    phase: mvp
-  - id: joined-on
-    name: Joined on
-    description: When the city joined the network.
-    example: The date Rio de Janeiro joined GCoM
-    type: date
-    cardinality: at most one
-    phase: mvp
-  - id: left-on
-    name: Left on
-    description: When the city left the network.
-    example: Empty while it is a member
-    type: date
-    cardinality: at most one
-    phase: mvp
-  relationships:
-  - id: location
-    target: location
-    relationship: references
-    cardinality: one
-    key: true
-    description: The city that belongs to the network.
-
 - id: boundary
   name: Boundary
   description: A boundary is the outline of a location as one release publishes it, with its land area.

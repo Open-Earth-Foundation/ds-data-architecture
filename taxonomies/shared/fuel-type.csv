@@ -1,0 +1,61 @@
+id,value,meaning,kind
+crude-oil,Crude oil,Unrefined petroleum,burned
+orimulsion,Orimulsion,"Bitumen mixed with water, burned in power plants",burned
+natural-gas-liquids,Natural gas liquids,Liquids separated from natural gas,burned
+motor-gasoline,Motor gasoline,Petrol for road vehicles,burned
+aviation-gasoline,Aviation gasoline,Petrol for piston-engine aircraft,burned
+jet-gasoline,Jet gasoline,"Light, naphtha-type jet fuel",burned
+jet-kerosene,Jet kerosene,Kerosene-type jet fuel,burned
+other-kerosene,Other kerosene,"Kerosene for heating, cooking and lighting",burned
+shale-oil,Shale oil,Oil extracted from oil shale,burned
+diesel-oil,Diesel oil,"Diesel and gas oil, for vehicles, machinery and heating. IPCC calls it gas/diesel oil",burned
+residual-fuel-oil,Residual fuel oil,"Heavy fuel oil, for boilers, ships and power plants",burned
+liquefied-petroleum-gases,Liquefied petroleum gases,"Propane, butane and their mixes, stored as a liquid",burned
+ethane,Ethane,Ethane separated from natural gas or refinery gas,burned
+naphtha,Naphtha,"A light refinery product, mostly used as a feedstock",burned
+bitumen,Bitumen,Heavy residue used for roads and roofing,burned
+lubricants,Lubricants,Oils and greases for engines and machines,burned
+petroleum-coke,Petroleum coke,Solid carbon left over from refining,burned
+refinery-feedstocks,Refinery feedstocks,Partly refined oil for further processing,burned
+refinery-gas,Refinery gas,Gas made in refineries and burned on site,burned
+paraffin-waxes,Paraffin waxes,Waxes from refining,burned
+white-spirit,White spirit,"Refined solvents, including special boiling point spirits. IPCC calls it white spirit and SBP",burned
+other-petroleum-products,Other petroleum products,Any refinery product not listed above,burned
+methanol,Methanol,Methanol made from natural gas or coal,burned
+anthracite,Anthracite,"Hard, high-carbon coal",burned
+coking-coal,Coking coal,Coal used to make coke,burned
+other-bituminous-coal,Other bituminous coal,Bituminous coal not used to make coke,burned
+sub-bituminous-coal,Sub-bituminous coal,Coal between bituminous coal and lignite in grade,burned
+lignite,Lignite,Brown coal,burned
+oil-shale-and-tar-sands,Oil shale and tar sands,"Rock and sand holding oil, burned directly",burned
+brown-coal-briquettes,Brown coal briquettes,Briquettes pressed from lignite,burned
+patent-fuel,Patent fuel,Briquettes made from hard coal,burned
+coke-oven-coke-and-lignite-coke,Coke oven coke and lignite coke,Coke made from coal or lignite,burned
+gas-coke,Gas coke,Coke from gas works,burned
+coal-tar,Coal tar,Tar left over from making coke,burned
+peat,Peat,Partly decayed plant matter from bogs. IPCC counts it as fossil,burned
+natural-gas,Natural gas,"Natural gas, piped or compressed",burned
+gas-works-gas,Gas works gas,Town gas made in gas works,burned
+coke-oven-gas,Coke oven gas,Gas given off when making coke,burned
+blast-furnace-gas,Blast furnace gas,Gas from iron blast furnaces,burned
+oxygen-steel-furnace-gas,Oxygen steel furnace gas,Gas from oxygen steel furnaces,burned
+fossil-municipal-waste,Fossil municipal waste,"The fossil part of municipal waste burned as fuel, such as plastics. IPCC calls it municipal wastes, non-biomass fraction",burned
+industrial-wastes,Industrial wastes,Industrial waste burned as fuel,burned
+waste-oils,Waste oils,Used oils burned as fuel,burned
+wood-and-wood-waste,Wood and wood waste,"Firewood, wood chips, pellets and wood waste. IPCC calls it wood/wood waste",burned
+sulphite-lyes,Sulphite lyes,Black liquor from pulp mills,burned
+other-primary-solid-biomass,Other primary solid biomass,"Plant matter burned as fuel, such as crop residues and dung",burned
+charcoal,Charcoal,Charcoal made from wood,burned
+sewage-sludge,Sewage sludge,Dried sewage sludge burned as fuel,burned
+biogenic-municipal-waste,Biogenic municipal waste,"The biological part of municipal waste burned as fuel, such as food and paper. IPCC calls it municipal wastes, biomass fraction",burned
+biogasoline,Biogasoline,Bioethanol and other biofuels used in place of petrol,burned
+biodiesels,Biodiesels,Biodiesel used in place of diesel,burned
+other-liquid-biofuels,Other liquid biofuels,Any other liquid biofuel,burned
+landfill-gas,Landfill gas,Gas collected from landfills,burned
+sludge-gas,Sludge gas,Gas from digesting sewage sludge,burned
+other-biogas,Other biogas,"Biogas from digesters, such as from manure or food waste",burned
+hydrogen,Hydrogen,Hydrogen used as a fuel. No direct CO2 when burned or used in a fuel cell,burned
+electricity,Electricity,Electricity from the grid,supplied
+district-heating,District heating,Heat bought from a district heating network,supplied
+district-cooling,District cooling,Cooling bought from a district cooling network,supplied
+solar-and-other-renewables-made-on-site,Solar and other renewables made on site,"Energy made where it is used, such as rooftop solar or solar water heating",made on site

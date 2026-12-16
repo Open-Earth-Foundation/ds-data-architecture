@@ -1,0 +1,5 @@
+id,value,meaning
+electricity-only-generation,Electricity-only generation,Generation of grid-supplied energy: plants that make electricity only
+chp-generation,CHP generation,Generation of grid-supplied energy: combined heat and power plants
+heat-cold-generation,Heat/cold generation,Generation of grid-supplied energy: plants that make heat or cold
+local-renewable-generation,Local renewable generation,Generation of grid-supplied energy: local renewable generation

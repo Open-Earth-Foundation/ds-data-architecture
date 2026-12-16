@@ -1,0 +1,76 @@
+gpc_reference_number,crf_category,dimension,dimension_value,note,status
+I.1.1,residential-buildings,,,,draft
+I.1.2,residential-buildings,,,,draft
+I.1.3,residential-buildings,,,,draft
+I.2.1,commercial-buildings-and-facilities,building-type,commercial-buildings,,draft
+I.2.1,institutional-buildings-and-facilities,building-type,institutional-buildings,,draft
+I.2.1,institutional-buildings-and-facilities,building-type,municipal-public-buildings,"Public-sector, closest to Institutional. Esin, Hono to confirm.",open
+I.2.1,institutional-buildings-and-facilities,building-type,non-municipal-public-buildings,"Public-sector, closest to Institutional. Esin, Hono to confirm.",open
+I.2.1,institutional-buildings-and-facilities,building-type,street-lighting,"The CRF has no lighting row. Weakest of the seven. Esin, Hono to confirm.",open
+I.2.1,commercial-buildings-and-facilities,building-type,commercial-and-institutional-buildings-combined,"Institutional marked IE, naming Commercial. Esin to confirm for the Complete level.",open
+I.2.1,commercial-buildings-and-facilities,,,"Not split: no building type on the activity. Institutional marked IE, naming Commercial. Handled like combined.",open
+I.2.2,commercial-buildings-and-facilities,building-type,commercial-buildings,,draft
+I.2.2,institutional-buildings-and-facilities,building-type,institutional-buildings,,draft
+I.2.2,institutional-buildings-and-facilities,building-type,municipal-public-buildings,"Public-sector, closest to Institutional. Esin, Hono to confirm.",open
+I.2.2,institutional-buildings-and-facilities,building-type,non-municipal-public-buildings,"Public-sector, closest to Institutional. Esin, Hono to confirm.",open
+I.2.2,institutional-buildings-and-facilities,building-type,street-lighting,"The CRF has no lighting row. Weakest of the seven. Esin, Hono to confirm.",open
+I.2.2,commercial-buildings-and-facilities,building-type,commercial-and-institutional-buildings-combined,"Institutional marked IE, naming Commercial. Esin to confirm for the Complete level.",open
+I.2.2,commercial-buildings-and-facilities,,,"Not split: no building type on the activity. Institutional marked IE, naming Commercial. Handled like combined.",open
+I.2.3,commercial-buildings-and-facilities,building-type,commercial-buildings,,draft
+I.2.3,institutional-buildings-and-facilities,building-type,institutional-buildings,,draft
+I.2.3,institutional-buildings-and-facilities,building-type,municipal-public-buildings,"Public-sector, closest to Institutional. Esin, Hono to confirm.",open
+I.2.3,institutional-buildings-and-facilities,building-type,non-municipal-public-buildings,"Public-sector, closest to Institutional. Esin, Hono to confirm.",open
+I.2.3,institutional-buildings-and-facilities,building-type,street-lighting,"The CRF has no lighting row. Weakest of the seven. Esin, Hono to confirm.",open
+I.2.3,commercial-buildings-and-facilities,building-type,commercial-and-institutional-buildings-combined,"Institutional marked IE, naming Commercial. Esin to confirm for the Complete level.",open
+I.2.3,commercial-buildings-and-facilities,,,"Not split: no building type on the activity. Institutional marked IE, naming Commercial. Handled like combined.",open
+I.3.1,industrial-buildings-and-facilities,,,"ETS coverage (GHG-2309) is a Yes/No data point on this row. Esin to confirm the rule (Report model, Contract rules GR-09).",draft
+I.3.2,industrial-buildings-and-facilities,,,,draft
+I.3.3,industrial-buildings-and-facilities,,,,draft
+I.4.1,energy-industries,,,"Auxiliary use in energy industries, not generation supplied to the grid (I.4.4).",draft
+I.4.2,energy-industries,,,"Auxiliary use in energy industries, not generation supplied to the grid (I.4.4).",draft
+I.4.3,energy-industries,,,"Auxiliary use in energy industries, not generation supplied to the grid (I.4.4).",draft
+I.4.4,electricity-only-generation,generation-type,electricity-only-generation,"The line's figure is the sum of its generation types. Generation type is an activity dimension, not a breakdown row (decision, 15 Dec).",open
+I.4.4,chp-generation,generation-type,chp-generation,"The line's figure is the sum of its generation types. Generation type is an activity dimension, not a breakdown row (decision, 15 Dec).",open
+I.4.4,heat-cold-generation,generation-type,heat-cold-generation,"The line's figure is the sum of its generation types. Generation type is an activity dimension, not a breakdown row (decision, 15 Dec).",open
+I.4.4,local-renewable-generation,generation-type,local-renewable-generation,"The line's figure is the sum of its generation types. Generation type is an activity dimension, not a breakdown row (decision, 15 Dec). The CityCatalyst export gives this row no GPC number.",open
+I.4.4,,,,"Not split: a figure with no generation type has no CRF row of its own. Esin to confirm whether the CRF takes it, or the type is required at some levels.",open
+I.5.1,agriculture,,,,draft
+I.5.2,agriculture,,,,draft
+I.5.3,agriculture,,,,draft
+I.6.1,non-specified-sources,,,,draft
+I.6.2,non-specified-sources,,,,draft
+I.6.3,non-specified-sources,,,,draft
+I.7.1,fugitive-emissions-coal,,,Coal. The DS questionnaire splits coal from oil and gas; the CityCatalyst export has one Fugitive row. Esin to confirm.,draft
+I.8.1,fugitive-emissions-oil-and-gas,,,Oil and gas. Same as I.7.1.,draft
+II.1.1,on-road,,,,draft
+II.1.2,on-road,,,,draft
+II.1.3,on-road,,,,draft
+II.2.1,rail,,,,draft
+II.2.2,rail,,,,draft
+II.2.3,rail,,,,draft
+II.3.1,waterborne-navigation,,,,draft
+II.3.2,waterborne-navigation,,,,draft
+II.3.3,waterborne-navigation,,,,draft
+II.4.1,aviation,,,,draft
+II.4.2,aviation,,,,draft
+II.4.3,aviation,,,,draft
+II.5.1,off-road,,,,draft
+II.5.2,off-road,,,,draft
+III.1.1,solid-waste-disposal,,,,draft
+III.1.2,solid-waste-disposal,,,The CityCatalyst export example puts this figure in the Indirect column. Looks like an export error. To confirm.,draft
+III.1.3,waste-generated-outside-the-boundary,,,"Memo line, no scope column in the DS questionnaire (Q063); its review already asks whether it is Scope 1 or Scope 3. CityCatalyst labels it Direct. Four lines share the one memo line.",open
+III.2.1,biological-treatment,,,,draft
+III.2.2,biological-treatment,,,,draft
+III.2.3,waste-generated-outside-the-boundary,,,"Memo line, no scope column in the DS questionnaire (Q063); its review already asks whether it is Scope 1 or Scope 3. CityCatalyst labels it Direct. Four lines share the one memo line.",open
+III.3.1,incineration-and-open-burning,,,,draft
+III.3.2,incineration-and-open-burning,,,,draft
+III.3.3,waste-generated-outside-the-boundary,,,"Memo line, no scope column in the DS questionnaire (Q063); its review already asks whether it is Scope 1 or Scope 3. CityCatalyst labels it Direct. Four lines share the one memo line.",open
+III.4.1,wastewater,,,,draft
+III.4.2,wastewater,,,,draft
+III.4.3,waste-generated-outside-the-boundary,,,"Memo line, no scope column in the DS questionnaire (Q063); its review already asks whether it is Scope 1 or Scope 3. CityCatalyst labels it Direct. Four lines share the one memo line.",open
+IV.1,industrial-process,,,,draft
+IV.2,product-use,,,,draft
+V.1,livestock,,,,draft
+V.2,land-use,,,,draft
+V.3,other-afolu,,,,draft
+VI.1,other-scope-3,,,Outside BASIC and BASIC+.,draft

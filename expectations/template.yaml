@@ -29,7 +29,9 @@ row:
   met_by:       # where the logical model meets it: a table, column or key, such as location.parent_location_id.
                 # When it is partly met or not met, say what is missing: Missing: preferring the city's value,
                 # handed on to the app. What the app does is handed on to the app team
-  status:       # draft, or open where the sheet's row is not settled
+  status:       # draft, open where the sheet's row is not settled, or new where it was added in a review and is not
+                # on the sheet yet: it then names the review decision in reference, and goes to the sheet's owner to add.
+                # revisit where the sheet's row is still open and the review leaves it to come back to
 
 # Open points are not kept here. They stay on the sheet.
 

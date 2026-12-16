@@ -14,6 +14,8 @@ Each domain's concept view is added as it is reviewed, drawn from `concepts/<dom
 
 ## Legend
 
+Every view has its own legend: the button at the bottom right opens it, with what each box colour and line means in that view.
+
 | On the map | Means |
 | :-- | :-- |
 | Grey box | A source of data outside the DS |
@@ -32,19 +34,22 @@ The following symbols are reserved for future concept views; they are not in the
 | Line with a diamond at one end | Part of: the box at the diamond is the whole, the box at the other end is a part of it. Drawn from the whole, with no arrowhead |
 | Line ending in a hollow triangle | Subtype of: the box at the triangle is the more general concept |
 | Line ending in an open arrow | References: points to a concept that exists on its own |
-| Dotted line | Calculation input: what the concept is worked out from |
+| Dotted line | Picks from a taxonomy |
+| Dashed line | Calculation input: what the concept is worked out from |
 | "2 calculation · 3 data" under a concept's name | How many expectations in `expectations/` apply to it, by type. Open the box to read them |
 | /Name on a box | A derived attribute: worked out each time, not stored. Open the box to see the rule that works it out |
-| Dashed frame on a domain's view | A group: concepts that play the same part in the domain, such as GHGI's Library |
+| Dashed frame on a domain's view | A group: concepts that play the same part in the domain |
 | Box colour on the GHGI view | Its group: Standards light blue, activity data green, emissions blue |
 | Grey block outside a domain's frame | Another domain the concepts take from, such as Reference data, holding just the concepts used. The boxes that use one also name it under their title |
-| Grey drum | A shared taxonomy: a list that values are picked from, used by more than one concept or app. Lists used in one place only stay inside the concept. The Shared taxonomies view shows which concepts pick from each |
+| Grey page with a wavy bottom | A taxonomy: a list that values are picked from, kept as a file in `taxonomies/`. Click it to open the file. Dotted lines show what picks from it |
 
 Click a box to see what is inside it. Each box has a one-line description.
 
 ## Views
 
 Every view is a filter on the same model: no view holds anything the others don't.
+
+A domain's view shows its own concepts and the concepts it takes from other domains, never the domains that use it. Reference data and Audit don't show GHGI: which apps use what is on the system map.
 
 Views are grouped into folders. Open them from the menu at the top left of the map. The menu lists views in the order of their files, so a new view goes in the file that puts it in its numbered place.
 
@@ -53,7 +58,9 @@ Views are grouped into folders. Open them from the menu at the top left of the m
 | 1. System | 1. Overview | The three sources of data and the DS, one box each |
 | 1. System | 2. End to end | The whole journey, left to right: data sources; historical extracts and city uploads landing in S3, processed, and loaded through each Plan app's API; Shared services (Reference data and core-identity), which every app uses; each Plan app with its own database and API, Report with its Records API and reporting database, then Monitor with its own database and API |
 | 1. System | 3. Third-party data | How global and country datasets are landed, modelled and served, including restricted and confidential data |
-| 2. Data concepts | 1. Reference data | The Reference data concepts and how they relate. Colour shows the audit type: blue for a list we keep, green for sourced, amber for versioned. A dashed border means its audit type is still open. Dataset release, from Audit, shows where sourced values come from |
+| 2. Data concepts | 1. Reference data | The Reference data concepts and how they relate. Colour shows the audit type: blue for a list we keep, green for sourced, amber for versioned. Dataset release, from Audit, shows where sourced values come from |
+| 2. Data concepts | 2. Audit | How every value is stamped: how a city's work changed (record, version, change log) and where a value came from (publisher, dataset, release), with the taxonomies each picks from. The inputs a value comes by are on the system map, not here |
+| 2. Data concepts | 3. GHGI | The inventory, from lines to activities to notation keys and emissions, with the parameters it uses, and the standards of published parameters and global warming potentials. Colour shows the audit type, as on every concept view. Concepts from Reference data and Audit sit in their own domain's frame. A dashed line is a calculation input |
 
 Start with System 1 and 2. Click a box to open its detail view.
 
@@ -95,7 +102,7 @@ To learn the format, see [likec4.dev](https://likec4.dev/).
 Run `npm run build` from this folder. This validates the model, writes the map to
 `dist/index.html` as a self-contained page, and writes two schema diagrams: the schema,
 from `../schema/audit-sourcing.sql` and `reference.sql`, to `dist/erd/`, and the audit blueprint,
-from `audit-sourcing.sql` and `audit-versioning.sql`, to `dist/erd/audit/`. Relative asset paths and hash navigation
+from `audit-sourcing.sql` and `audit-versioning.sql`, to `dist/erd/audit/`, and GHGI, from `audit-sourcing.sql` and `ghgi.sql`, to `dist/erd/ghgi/`. Relative asset paths and hash navigation
 let the map work under the repository's GitHub Pages path and keep view links usable
 on refresh. Generated output is ignored by git.
 

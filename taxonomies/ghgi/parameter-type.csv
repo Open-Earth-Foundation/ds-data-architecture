@@ -1,0 +1,24 @@
+id,value,meaning
+emission-factor,Emission factor,Amount of one gas emitted per unit of activity. It is its own concept
+net-calorific-value,Net calorific value,"Energy released by burning a unit of fuel, after losses to water vapour"
+density,Density,"Mass of a unit volume of fuel, to turn litres or cubic metres into tonnes"
+carbon-content,Carbon content,Carbon per unit of energy in a fuel
+fraction-of-carbon-oxidised,Fraction of carbon oxidised,Share of a fuel's carbon turned into CO2 when it burns
+fuel-economy,Fuel economy,Distance a vehicle travels per unit of fuel
+transmission-and-distribution-loss-rate,Transmission and distribution loss rate,Share of grid energy lost before it reaches the user
+degradable-organic-carbon,Degradable organic carbon,Share of a waste's mass that is organic carbon able to break down
+fraction-of-degradable-organic-carbon-decomposed,Fraction of degradable organic carbon decomposed,Share of degradable organic carbon that breaks down at a disposal site
+methane-correction-factor,Methane correction factor,"Share of the most methane a site or pathway could produce that it actually produces, set by how it is managed"
+fraction-of-methane-in-landfill-gas,Fraction of methane in landfill gas,Share of methane in the gas a disposal site gives off
+methane-generation-rate-constant,Methane generation rate constant,"How fast waste breaks down, for the first-order decay method"
+landfill-oxidation-factor,Landfill oxidation factor,Share of methane oxidised in a site's cover before it escapes
+methane-recovery-fraction,Methane recovery fraction,Share of the methane a site or plant generates that is collected and flared or used. IPCC gives it as the amount recovered
+dry-matter-content,Dry matter content,Share of a waste's wet mass that is dry matter
+carbon-fraction-of-dry-matter,Carbon fraction of dry matter,Share of dry matter that is carbon
+fossil-carbon-fraction,Fossil carbon fraction,Share of a waste's carbon that is fossil
+biochemical-oxygen-demand-per-person,Biochemical oxygen demand per person,Organic load in domestic wastewater per person
+maximum-methane-producing-capacity,Maximum methane producing capacity,Most methane a unit of organic load can produce
+wastewater-per-unit-of-product,Wastewater per unit of product,Industrial wastewater made per tonne of product
+chemical-oxygen-demand,Chemical oxygen demand,Organic load in industrial wastewater
+protein-consumption-per-person,Protein consumption per person,"Protein eaten per person, for N2O from wastewater"
+fraction-of-nitrogen-in-protein,Fraction of nitrogen in protein,Nitrogen per unit of protein

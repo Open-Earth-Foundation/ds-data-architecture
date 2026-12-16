@@ -1,5 +1,6 @@
 // Data concepts: the concept views, drawn from the concept files in concepts/.
-// Reference data comes from concepts/reference.yaml (draft, 15 Dec 2026). Keep the two in step.
+// Reference data comes from concepts/reference.yaml, Audit from concepts/audit.yaml and GHGI from concepts/ghgi.yaml
+// (drafts, 15-16 Dec 2026). Keep them in step.
 
 specification {
   element domain {
@@ -9,30 +10,60 @@ specification {
     }
   }
   element concept {
+    notation 'A list we keep: maintained by OEF, with no audit type'
     style {
       color sky
     }
   }
-  element taxonomy {
+  element versioned {
+    notation 'Versioned: the city\'s work. Every edit makes a version'
     style {
-      shape storage
+      color amber
+    }
+  }
+  element sourced {
+    notation 'Sourced: from a published release. A new release adds rows'
+    style {
+      color green
+    }
+  }
+  element derived {
+    notation 'Worked out from other values, not stored'
+    style {
+      color amber
+      border dashed
+    }
+  }
+  element taxonomy {
+    notation 'Taxonomy: a list values are picked from, a file in taxonomies/'
+    style {
+      shape document
       color muted
     }
   }
 
   // Drawn from the whole, with the diamond at the whole and no arrowhead at the part
   relationship partOf {
+    notation 'Part of: the whole is at the diamond'
     line solid
     color gray
     head none
     tail diamond
   }
   relationship references {
+    notation 'References a concept that exists on its own'
     line solid
     color gray
     head vee
   }
+  relationship calculationInput {
+    notation 'Calculation input: what it is worked out from'
+    line dashed
+    color gray
+    head vee
+  }
   relationship picks {
+    notation 'Picks from a taxonomy'
     line dotted
     color gray
     head vee
@@ -47,60 +78,228 @@ model {
       technology 'list we keep'
       summary 'Name · Spatial granularity · GeoNames id · Next level up'
       description 'A named place at one level, such as a city, a country or a grid cell. The DS\'s own list, one entry per place. A city is a location at the city level.'
+      link ./erd/?active=location&showMode=ALL_FIELDS 'Schema: location'
     }
-    locationIdentifier = concept 'Location identifier' {
+    locationIdentifier = sourced 'Location identifier' {
       technology 'sourced'
       summary 'Code · Name'
       description 'What one source, other than GeoNames or a network, calls a location, in one release, such as a CDP id or an agency\'s code. A new source adds identifiers, not locations.'
+      link ./erd/?active=location_identifier&showMode=ALL_FIELDS 'Schema: location_identifier'
     }
-    networkMembership = concept 'Network membership' {
-      technology 'audit type open'
-      summary 'Network · Network city id · Joined on · Left on'
-      description 'A city\'s belonging to a network, such as C40 or GCoM, over a span of time. Open: loaded from each network\'s register or entered by an admin, and where it lives.'
-    }
-    boundary = concept 'Boundary' {
+    boundary = sourced 'Boundary' {
       technology 'sourced'
       summary 'Geometry · Land area'
       description 'The outline of a location as one release publishes it, with its land area. Every source\'s outline is kept.'
+      link ./erd/?active=location_boundary&showMode=ALL_FIELDS 'Schema: location_boundary'
     }
-    cityBoundary = concept 'City boundary' {
+    cityBoundary = versioned 'City boundary' {
       technology 'versioned'
       summary 'Geometry, when the city gives its own'
       description 'The outline a city uses, shared by every app: chosen from a source or given by the city. Each change is a new version; apps pin the one they used.'
+      link ./erd/?active=city_boundary&showMode=ALL_FIELDS 'Schema: city_boundary'
     }
-    indicatorValue = concept 'Indicator value' {
+    indicatorValue = sourced 'Indicator value' {
       technology 'sourced'
       summary 'Indicator · Value · Unit · Period'
       description 'One value of one indicator, for one location and one period, from one release.'
+      link ./erd/?active=indicator_value&showMode=ALL_FIELDS 'Schema: indicator_value'
     }
-    cityIndicator = concept 'City indicator' {
+    cityIndicator = versioned 'City indicator' {
       technology 'versioned'
       summary 'Indicator · Value, when the city gives its own'
       description 'The value a city uses for one indicator and period, such as its population, shared by every app: chosen from a source or given by the city. Each change is a new version; apps pin the one they used.'
+      link ./erd/?active=city_indicator&showMode=ALL_FIELDS 'Schema: city_indicator'
     }
     indicator = taxonomy 'Reference indicator' {
       summary 'Unit · Measured as'
-      description 'The indicators that more than one app uses: population, GDP and households. Values in taxonomies/reference-indicator.csv.'
+      description 'The indicators that more than one app uses: population, GDP and households. Values in taxonomies/shared/reference-indicator.csv.'
+      link ./erd/?active=indicator&showMode=ALL_FIELDS 'Schema: indicator'
+      link https://github.com/Open-Earth-Foundation/ds-data-architecture/blob/main/taxonomies/shared/reference-indicator.csv 'Taxonomy: reference-indicator.csv'
     }
   }
 
   auditConcepts = domain 'Audit' {
     description 'Where a value came from, and how a city\'s work changed. Source: GCoM DS Concept Model Audit.'
 
+    publisher = concept 'Publisher' {
+      summary 'Name'
+      description 'The organisation that issues a dataset, such as Climate TRACE, a national agency or the city itself.'
+      link ./erd/audit/?active=publisher&showMode=ALL_FIELDS 'Schema: publisher'
+    }
+    dataset = concept 'Dataset' {
+      summary 'Name'
+      description 'One series of data from one publisher, released over time, such as a state energy balance.'
+      link ./erd/audit/?active=dataset&showMode=ALL_FIELDS 'Schema: dataset'
+    }
     datasetRelease = concept 'Dataset release' {
-      summary 'Version label · Retrieved on · Licence'
-      description 'One release of a dataset, as the DS received it, never changed once loaded. Every sourced value points to one.'
+      summary 'Version label · Link · Retrieved on · Source type'
+      description 'One edition of a dataset, never changed once added. Ours from the global API, or a source a city names. Every value points to one the same way. The minimum for any source: a release with its dataset, publisher and data classification, and on each value its release and when it was loaded. A release OEF curates also fills the version label, link and curation details.'
+      link ./erd/audit/?active=dataset_release&showMode=ALL_FIELDS 'Schema: dataset_release'
+    }
+    licence = concept 'Licence' {
+      summary 'Name · SPDX identifier'
+      description 'The terms a publisher sets on how a dataset can be used. A value is used and shown only as its release licence allows.'
+      link ./erd/audit/?active=dataset_release&showMode=ALL_FIELDS 'Schema: dataset_release'
+    }
+    record = versioned 'Record' {
+      summary 'Such as an inventory'
+      description 'The piece of a city\'s work that is versioned as a whole, such as a GHGI inventory. Each app has its own; this stands for any of them.'
+      link ./erd/audit/?active=versioned_row&showMode=ALL_FIELDS 'Schema: versioned_row'
+    }
+    version = versioned 'Version' {
+      technology 'versioned'
+      summary 'Number · Reason · Locked · Who · When'
+      description 'A dated version of one record. Every edit makes one; marking the record Ready to Report makes a locked one. Any version can be rebuilt exactly.'
+      link ./erd/audit/?active=version&showMode=ALL_FIELDS 'Schema: version'
+    }
+    change = derived 'Change log' {
+      technology 'view'
+      summary 'Value before · Value after'
+      description 'What changed between a version and the one before it. Worked out by comparing versions, not stored.'
+      link ./erd/audit/?active=view_change&showMode=ALL_FIELDS 'Schema: view_change'
+    }
+
+    dataClassification = taxonomy 'Data classification' {
+      summary 'Public · Restricted · Private · Confidential'
+      description 'Who may see a release values, and how far they may be shared. Set by the publisher, or by the city for its own source.'
+      link https://github.com/Open-Earth-Foundation/ds-data-architecture/blob/main/taxonomies/shared/data-classification.csv 'Taxonomy: data-classification.csv'
+    }
+    origin = taxonomy 'Origin' {
+      summary 'Entered · Loaded · Extracted · Calculated · Copied'
+      description 'How a value got into the DS. With the version reason, it says which track the value came by.'
+      link https://github.com/Open-Earth-Foundation/ds-data-architecture/blob/main/taxonomies/shared/origin.csv 'Taxonomy: origin.csv'
+    }
+    reviewState = taxonomy 'Review state' {
+      summary 'Suggested · Accepted'
+      description 'Whether the city has accepted a value it did not enter itself.'
+      link https://github.com/Open-Earth-Foundation/ds-data-architecture/blob/main/taxonomies/shared/review-state.csv 'Taxonomy: review-state.csv'
+    }
+    versionReason = taxonomy 'Version reason' {
+      summary 'City data · Import · Load · Recalculation · Handover'
+      description 'Why a version was made. Handover locks it.'
+      link https://github.com/Open-Earth-Foundation/ds-data-architecture/blob/main/taxonomies/shared/version-reason.csv 'Taxonomy: version-reason.csv'
+    }
+    lifecycleState = taxonomy 'Lifecycle state' {
+      summary 'Draft · Ready to Report'
+      description 'Where a record stands: being worked on, or ready to report.'
+      link https://github.com/Open-Earth-Foundation/ds-data-architecture/blob/main/taxonomies/shared/lifecycle-state.csv 'Taxonomy: lifecycle-state.csv'
+    }
+  }
+
+  ghgiConcepts = domain 'GHGI' {
+    description 'A city\'s greenhouse gas inventory, following the GPC, and the published values it is worked out with. Source: GCoM DS Concept Model GHGI, reviewed 15-16 Dec 2026.'
+
+    inventory = versioned 'Inventory' {
+      technology 'versioned'
+      summary 'Period · GWP set · Lifecycle state'
+      description 'A city\'s account of the greenhouse gases from activities in or linked to its boundary, for one reporting period. One per city per period.'
+      link ./erd/ghgi/?active=inventory&showMode=ALL_FIELDS 'Schema: inventory'
+    }
+    inventoryParameter = versioned 'Inventory parameter' {
+      technology 'versioned'
+      summary 'A published value, or the city\'s own'
+      description 'A parameter as one inventory uses it: a published one from the standards, or the city\'s own, with its source. Records exactly which values the emissions used.'
+      link ./erd/ghgi/?active=inventory_parameter&showMode=ALL_FIELDS 'Schema: inventory_parameter'
+    }
+    sectorCompleteness = derived 'Sector completeness' {
+      technology 'view'
+      summary 'GPC sector · Lines complete of lines required'
+      description 'How much of each sector has an emission or a notation key for every line it should cover. Worked out, not stored.'
+      link ./erd/ghgi/?active=view_sector_completeness&showMode=ALL_FIELDS 'Schema: view_sector_completeness'
+    }
+    reportingTotal = derived 'Reporting total' {
+      technology 'view'
+      summary 'Total · Emission, removal or net · CO2e · Biogenic CO2'
+      description 'The emissions added up by sub-sector, sector, scope or GPC summary total, with biogenic CO2 on its own. Worked out, not stored.'
+      link ./erd/ghgi/?active=view_inventory_total&showMode=ALL_FIELDS 'Schema: view_inventory_total'
+    }
+    inventoryLine = versioned 'Inventory line' {
+      technology 'versioned'
+      summary 'GPC reference number · Method'
+      description 'The city\'s entry for one GPC reference number, and the method its emissions are worked out with.'
+      link ./erd/ghgi/?active=inventory_line&showMode=ALL_FIELDS 'Schema: inventory_line'
+    }
+    activityData = versioned 'Activity data' {
+      technology 'versioned'
+      summary 'Amount · Unit · Dimension values · Data quality'
+      description 'One activity on a line, such as diesel sold in the city. Emissions and notation keys hang off it. With no amount and no dimension values it stands for the whole line.'
+      link ./erd/ghgi/?active=activity_data&showMode=ALL_FIELDS 'Schema: activity_data'
+    }
+    emission = versioned 'Emission' {
+      technology 'versioned'
+      summary 'Gas · Carbon type · Gas amount · CO2e amount'
+      description 'An amount of one gas from one activity, in tonnes and t CO2e. Every total is added up from emissions when needed.'
+      link ./erd/ghgi/?active=emission&showMode=ALL_FIELDS 'Schema: emission'
+    }
+    notationKey = versioned 'Notation key' {
+      technology 'versioned'
+      summary 'Key · Reason'
+      description 'A GPC code that says why an activity, or a whole line, has no figure. For IE it names the line where the emissions are counted.'
+      link ./erd/ghgi/?active=activity_data_notation_key&showMode=ALL_FIELDS 'Schema: activity_data_notation_key'
+    }
+    parameter = sourced 'Parameter' {
+      technology 'sourced'
+      summary 'Type · Value · Unit · GPC line · Gas'
+      description 'A published value a method uses, for a place and a period, such as an emission factor or a net calorific value. An emission factor is a parameter of type Emission factor.'
+      link ./erd/ghgi/?active=parameter&showMode=ALL_FIELDS 'Schema: parameter'
+    }
+    globalWarmingPotential = sourced 'Global warming potential' {
+      technology 'sourced'
+      summary 'GWP set · Gas · Time horizon · Value'
+      description 'How much one tonne of a gas warms the atmosphere compared with CO2, from one IPCC report. An inventory picks one set for all its emissions.'
+      link ./erd/ghgi/?active=global_warming_potential&showMode=ALL_FIELDS 'Schema: global_warming_potential'
+    }
+    method = taxonomy 'GHGI method' {
+      summary 'Name · Parameter types it needs'
+      description 'A way of working out emissions, such as fuel combustion, with the kinds of parameter it needs and the lines it can be used on. A list we keep; one method serves many lines.'
+      link ./erd/ghgi/?active=method&showMode=ALL_FIELDS 'Schema: method'
+    }
+    activityDimension = taxonomy 'Activity dimensions' {
+      summary 'Fuel type · Building type · Generation type …'
+      description 'The shared lists an activity, a parameter or a shift is described by. A dimension with no value on an activity means not split by it. Which dimensions exist, and which lists are built, is in taxonomies/shared/activity-dimension.csv.'
+      link https://github.com/Open-Earth-Foundation/ds-data-architecture/blob/main/taxonomies/shared/activity-dimension.csv 'Taxonomy: activity-dimension.csv'
     }
   }
 
   referenceConcepts.locationIdentifier -[references]-> referenceConcepts.location 'names'
-  referenceConcepts.networkMembership -[references]-> referenceConcepts.location 'city'
   referenceConcepts.location -[partOf]-> referenceConcepts.boundary 'outlined by'
   referenceConcepts.indicatorValue -[references]-> referenceConcepts.location 'about'
   referenceConcepts.cityBoundary -[references]-> referenceConcepts.boundary 'chosen from'
   referenceConcepts.cityIndicator -[references]-> referenceConcepts.indicatorValue 'chosen from'
   referenceConcepts.indicatorValue -[picks]-> referenceConcepts.indicator
   referenceConcepts.cityIndicator -[picks]-> referenceConcepts.indicator
+
+  auditConcepts.dataset -[references]-> auditConcepts.publisher 'issued by'
+  auditConcepts.datasetRelease -[references]-> auditConcepts.licence 'used under'
+  auditConcepts.dataset -[partOf]-> auditConcepts.datasetRelease 'released as'
+  auditConcepts.record -[partOf]-> auditConcepts.version 'versioned as'
+  auditConcepts.change -[picks]-> auditConcepts.version 'compares'
+  auditConcepts.datasetRelease -[picks]-> auditConcepts.dataClassification
+  auditConcepts.version -[picks]-> auditConcepts.versionReason
+  auditConcepts.record -[picks]-> auditConcepts.lifecycleState
+  auditConcepts.record -[picks]-> auditConcepts.origin 'each value in it has'
+  auditConcepts.record -[picks]-> auditConcepts.reviewState 'each value in it has'
+
+  ghgiConcepts.inventory -[partOf]-> ghgiConcepts.inventoryLine 'lines'
+  ghgiConcepts.inventoryLine -[partOf]-> ghgiConcepts.activityData 'activities'
+  ghgiConcepts.activityData -[partOf]-> ghgiConcepts.emission 'gives'
+  ghgiConcepts.activityData -[partOf]-> ghgiConcepts.notationKey 'no figure because'
+  ghgiConcepts.inventory -[partOf]-> ghgiConcepts.inventoryParameter 'uses'
+  ghgiConcepts.inventory -[partOf]-> ghgiConcepts.sectorCompleteness 'progress'
+  ghgiConcepts.reportingTotal -[calculationInput]-> ghgiConcepts.emission 'adds up'
+  ghgiConcepts.emission -[calculationInput]-> ghgiConcepts.inventoryParameter 'emission factor'
+  ghgiConcepts.activityData -[calculationInput]-> ghgiConcepts.inventoryParameter 'converted with'
+  ghgiConcepts.emission -[calculationInput]-> ghgiConcepts.globalWarmingPotential 'to CO2e'
+  ghgiConcepts.inventoryParameter -[references]-> ghgiConcepts.parameter 'chosen from'
+  ghgiConcepts.notationKey -[references]-> ghgiConcepts.inventoryLine 'counted in, for IE'
+  ghgiConcepts.inventoryLine -[picks]-> ghgiConcepts.method
+  ghgiConcepts.activityData -[picks]-> ghgiConcepts.activityDimension
+  ghgiConcepts.parameter -[picks]-> ghgiConcepts.activityDimension
+  ghgiConcepts.inventory -[references]-> referenceConcepts.cityIndicator 'population'
+  ghgiConcepts.inventory -[references]-> referenceConcepts.cityBoundary 'boundary'
+  ghgiConcepts.parameter -[references]-> referenceConcepts.location 'applies to'
+  ghgiConcepts.parameter -[references]-> auditConcepts.datasetRelease 'from'
+  ghgiConcepts.globalWarmingPotential -[references]-> auditConcepts.datasetRelease 'from'
 
   referenceConcepts.locationIdentifier -[references]-> auditConcepts.datasetRelease 'from'
   referenceConcepts.boundary -[references]-> auditConcepts.datasetRelease 'from'
@@ -110,21 +309,27 @@ model {
 views {
   view referenceData of referenceConcepts {
     title '2. Data concepts / 1. Reference data'
-    description 'The Reference data concepts and how they relate. Colour shows the audit type: blue for a list we keep, green for sourced (every release kept), amber for versioned (the city\'s choice, shared by every app). A dashed border means its audit type is still open. Open a box for its description.'
+    description 'The Reference data concepts and how they relate. Colour shows the audit type; the notation panel explains each colour and line. Open a box for its description.'
     include *
     include auditConcepts.datasetRelease
-    style referenceConcepts.locationIdentifier, referenceConcepts.boundary, referenceConcepts.indicatorValue {
-      color green
-    }
-    style referenceConcepts.cityBoundary, referenceConcepts.cityIndicator {
-      color amber
-    }
-    style referenceConcepts.networkMembership {
-      border dashed
-    }
-    style auditConcepts.datasetRelease {
-      color slate
-    }
+    exclude ghgiConcepts
     autoLayout LeftRight
   }
+
+  view audit of auditConcepts {
+    title '2. Data concepts / 2. Audit'
+    description 'How every value is stamped. Left: how a city\'s work changed (record, version, change log). Right: where a value came from (publisher, dataset, release). Every value in an app carries an origin, a review state, the release it came from and the version it belongs to; every value the global API serves carries its release and when it was loaded. Origin says which input a value came by, such as a city entry, an upload, core-ingest or the global API: the inputs themselves are on the system map. Colour shows the audit type; the notation panel explains each colour and line.'
+    include *
+    exclude referenceConcepts, ghgiConcepts
+    autoLayout LeftRight
+  }
+
+  view ghgi of ghgiConcepts {
+    title '2. Data concepts / 3. GHGI'
+    description 'The GHGI concepts and how they relate. Left: the city\'s inventory, from lines to activities to emissions, with the parameters it uses. Right: the standards, the published parameters and global warming potentials. Concepts from Reference data and Audit sit in their own domain\'s frame. Colour shows the audit type; the notation panel explains each colour and line.'
+    include *
+    include referenceConcepts.cityIndicator, referenceConcepts.cityBoundary, referenceConcepts.location, auditConcepts.datasetRelease
+    autoLayout LeftRight
+  }
+
 }

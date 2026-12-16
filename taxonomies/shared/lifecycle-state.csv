@@ -1,0 +1,3 @@
+id,value,meaning
+draft,Draft,Being worked on. Any edit is allowed.
+ready-to-report,Ready to Report,"The city has approved it for reporting to a chosen network and level. Marking it saves a dated version, which is locked. For a C40 or GCoM city it records the Mayor's approval. For a city in no network it means finished, with no Mayor's approval."

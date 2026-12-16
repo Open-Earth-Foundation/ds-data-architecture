@@ -23,11 +23,11 @@
 # ---------------------------------------------------------------------------
 # Groups
 # ---------------------------------------------------------------------------
-# A group gathers the concepts that play the same part in the domain, such as GHGI's Library of stable
-# published values. Each group is a frame on the domain's view. Every concept belongs to one group.
+# A group gathers the concepts that play the same part in the domain, such as GHGI's Standards: the
+# published values the calculations use. Each group is a frame on the domain's view. Every concept belongs to one group.
 groups:
-- id:            # lowercase, hyphens: library
-  name:          # a short label: Library
+- id:            # lowercase, hyphens: standards
+  name:          # a short label: Standards
   description:   # one sentence on what the concepts in it have in common
   parent:        # optional. The id of the group it sits inside: standards: parent activity
 
@@ -90,7 +90,7 @@ allowed_values:
   # was added and last changed.
   audit:
   - value: sourced
-    meaning: Every value from every release, kept side by side. Brings the release it came from, and so its dataset, publisher, dates and licence.
+    meaning: Every value from every release, kept side by side. Brings the release it came from, and so its dataset and publisher.
   - value: versioned
     meaning: One current version, a new version for every edit, older versions kept. A locked version never changes. Brings the version number, reason, lock, who and when. The change log is worked out from the versions.
 

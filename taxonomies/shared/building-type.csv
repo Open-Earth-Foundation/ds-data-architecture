@@ -1,0 +1,11 @@
+id,value,meaning
+single-family-home,Single-family home,"Residential buildings, I.1"
+multi-family-home,Multi-family home,"Residential buildings, I.1"
+high-rise-residential-buildings,High-rise residential buildings,"Residential buildings, I.1"
+informal-housing,Informal housing,"Residential buildings, I.1"
+commercial-buildings,Commercial buildings,"Commercial and institutional buildings, I.2"
+institutional-buildings,Institutional buildings,"Commercial and institutional buildings, I.2"
+municipal-public-buildings,Municipal public buildings,"Commercial and institutional buildings, I.2"
+non-municipal-public-buildings,Non-municipal public buildings,"Commercial and institutional buildings, I.2"
+street-lighting,Street lighting,"Commercial and institutional buildings, I.2"
+commercial-and-institutional-buildings-combined,"Commercial and institutional buildings, combined","Commercial and institutional buildings together, not street lighting or the public building types. Could otherwise be separate commercial and institutional rows"

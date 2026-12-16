@@ -13,7 +13,7 @@ These are the habits agreed so far. Each one applies everywhere in the repo unle
 
 | What | Convention | Example |
 |---|---|---|
-| Ids | lowercase, hyphens, singular | `inventory-line`, `fuel-type` |
+| Ids | lowercase, hyphens, singular. A taxonomy value with a code the database already uses keeps the code | `inventory-line`, `fuel-type`, `I.1.1` |
 | Names | singular, capital first letter only | Inventory line |
 | SQL tables and columns | the same words in snake_case, singular | `inventory_line`, `carbon_type` |
 | Terms | Use the common taxonomy's term where there is one | CRVA "sectors" are called receptor |
@@ -33,7 +33,7 @@ Ids are stable. Once something has an id, it keeps it: an id is never renumbered
 
 ## Taxonomies
 
-- One CSV per taxonomy in `taxonomies/`, with the columns `id`, `value` and `meaning`. Each one is listed in `taxonomies/dimensions.csv`.
+- One CSV per taxonomy in `taxonomies/`, with the columns `id`, `value` and `meaning`. Each one is listed in `taxonomies/dimensions.csv`. A list more than one app uses goes in `taxonomies/shared/`; a list one app uses goes in that app's folder, such as `taxonomies/ghgi/`. One level of folders only.
 - Each taxonomy has a version. A published list takes its publisher's version, such as v1.1 for the GPC. A list we made starts at 1 and goes up by one whenever a value is added or a meaning changes. Value ids never change between versions, so older data still matches.
 - Anything that describes an activity, such as fuel type or building type, is a taxonomy value, never free text or JSON.
 
@@ -46,7 +46,7 @@ Ids are stable. Once something has an id, it keeps it: an id is never renumbered
 
 ## Expectations and tables
 
-- An expectation is something that must hold for a domain, taken from the concept model sheets in their wording. One per row, in `expectations/`, with its kind (structural, rule or reference value) and where the logical model meets it. One the structure already meets still goes in, so nothing from the sheet is lost.
+- An expectation is something that must hold for a domain, taken from the concept model sheets in their wording. One added in a review, because it has to be built and the sheet doesn't say it yet, has status `new`, names the review decision, and goes to the sheet's owner to add. One per row, in `expectations/`, with its kind (structural, rule or reference value) and where the logical model meets it. One the structure already meets still goes in, so nothing from the sheet is lost.
 - What two apps agree in full is a contract, in `contracts/`. A data flow expectation moves there once the contract is written.
 - A list the app picks from is a taxonomy, and so is a mapping between two lists. Methods, the GPC to CRF mapping and expected fuels go in `taxonomies/`.
 - Expectations stay out of concept descriptions. The concept file points to them from the attribute or relationship they are about.
@@ -60,8 +60,20 @@ Ids are stable. Once something has an id, it keeps it: an id is never renumbered
 - A period is a start date and an end date on the record that needs it, not its own table.
 - Where a city can choose or override shared data, such as population or its boundary, there are two tables: a sourced one holding every value from every release, and a versioned one per city holding the value it uses. Each version either points to a sourced value or holds the city's own.
 - Each table says its audit type in its comment: sourced (where a value came from: every release kept side by side, insert only, each row has a `release_id`) or versioned (how a city's work changed: one current version, a new version for every change, older versions kept, a locked version never changes). Lists we keep ourselves, such as locations and taxonomies, have no audit type and only carry `created_at` and `updated_at`.
-- Every sourced row carries `release_id` (the release it came from, part of the row's unique key) and `loaded_at`.
-- Every versioned row carries `origin`, `review_state`, `release_id` when it was loaded, and its link to a version. Each app has one version table per thing it versions, in the shape of `schema/audit-versioning.sql`, named after it, such as `inventory_version`. Where each version is a single value, such as a city's population, the row is the version: it carries the version columns itself, with no separate version table. Every edit makes a version; changes are worked out by comparing versions.
+- Every sourced row carries `release_id` (the release it came from, part of the row's unique key) and `loaded_at`, as drawn in `audit_template.sourced_row`.
+
+The minimum behind a sourced value:
+
+| Where | Every source | A release OEF curates also has |
+|---|---|---|
+| The value's row | `release_id`, `loaded_at` | |
+| Release | Dataset, data classification | Version label, link, retrieved on, released on, release notes, source type, spatial granularity, licence, methodology |
+| Dataset | Publisher, name | |
+| Publisher | Name | |
+
+A city's own source fills only the first column, plus a version label or link if it has one.
+
+- Every versioned row carries its link to a version, `origin`, `release_id` (where it came from, a release we curate or a source the city named) and `review_state`, as drawn in `audit_template.versioned_row`. Each app has one version table per thing it versions, in the shape of `schema/audit-versioning.sql`, named after it, such as `inventory_version`. Where each version is a single value, such as a city's population, the row is the version: it carries the version columns itself, with no separate version table. Every edit makes a version; changes are worked out by comparing versions.
 - Audit columns come last in every table, after the table's own columns, so they read the same everywhere: the version columns, then `origin`, `release_id`, `review_state`, `loaded_at`, `created_at` and `updated_at`.
 - A name starting `view_` is a view: worked out from other tables, not stored. It is written as a table only so the schema diagram can draw it.
 

@@ -1,0 +1,4 @@
+id,value,meaning
+high,High,Detailed activity data and specific emission factors
+medium,Medium,"Modelled activity data using robust assumptions, and more general emission factors"
+low,Low,"Highly modelled, or uncertain, data"

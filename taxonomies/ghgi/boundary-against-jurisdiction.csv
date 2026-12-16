@@ -1,0 +1,5 @@
+id,value,meaning
+same,Same,The boundary matches the city's jurisdiction
+smaller,Smaller,The boundary covers less than the jurisdiction
+larger,Larger,The boundary covers more than the jurisdiction
+partial,Partial,The boundary covers only part of the jurisdiction
