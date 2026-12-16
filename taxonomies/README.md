@@ -8,6 +8,11 @@ A field that picks from a list, such as fuel type, points to a taxonomy here, so
 |---|---|
 | `template.yaml` | How to write a taxonomy and a mapping |
 | `dimensions.csv` | Every taxonomy, one row each |
-| `<id>.csv` | The values of one taxonomy, such as `reference-indicator.csv`, or a mapping between two lists, such as `gpc-to-crf.csv` |
+| `shared/` | Lists more than one app uses, such as units, GPC reference numbers and the Audit lists |
+| `ghgi/` | Lists only GHGI uses, such as notation keys and GWP sets |
+
+Each folder holds one values file per taxonomy, `<id>.csv`, and the mappings between lists, such as `gpc-to-crf.csv`. Other apps get their own folder, such as `crva/`, when their lists come in.
+
+A list lives in the folder of the apps that use it, not the concept model that defines it: units are defined in GHGI but CRVA uses them too, so they are in `shared/`. When a second app starts using a list, it moves to `shared/`. `dimensions.csv` says where each list is (`file`) and who uses it (`used_by`).
 
 To add one, add a row to `dimensions.csv` and a values file, following `template.yaml`.

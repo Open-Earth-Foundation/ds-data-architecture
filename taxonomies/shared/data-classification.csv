@@ -1,0 +1,5 @@
+id,value,meaning
+public,Public,"Anyone can see it, and it can be shared outside the DS as its licence allows."
+restricted,Restricted,The organisations running the DS and the city's supporters can see it. It is not shown publicly.
+private,Private,Only the publisher and the users it gives access to can see it.
+confidential,Confidential,"As Private, and the value itself is left out of reports and exports. Only totals that include it are shown. In public views at MVP, totals leave it out too (SYS-R35)."

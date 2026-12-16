@@ -1,0 +1,30 @@
+id,value,meaning
+residential-buildings,Residential buildings,Stationary energy: residential buildings
+commercial-buildings-and-facilities,Commercial buildings and facilities,Stationary energy: commercial buildings and facilities
+institutional-buildings-and-facilities,Institutional buildings and facilities,Stationary energy: public and institutional buildings and facilities
+industrial-buildings-and-facilities,Industrial buildings and facilities,Stationary energy: manufacturing industries and construction
+agriculture,Agriculture,"Stationary energy: agriculture, forestry and fishing activities"
+fugitive-emissions-oil-and-gas,Fugitive emissions (oil and gas),Stationary energy: fugitive emissions from oil and natural gas systems
+fugitive-emissions-coal,Fugitive emissions (coal),Stationary energy: fugitive emissions from coal systems
+energy-industries,Energy industries,"Stationary energy: energy industries, such as power plant auxiliary use"
+non-specified-sources,Non-specified sources,Stationary energy: stationary sources not listed elsewhere
+on-road,On-road,Transportation: road vehicles
+rail,Rail,Transportation: railways
+waterborne-navigation,Waterborne navigation,Transportation: water transport
+aviation,Aviation,Transportation: aviation
+off-road,Off-road,Transportation: off-road vehicles and machinery
+solid-waste-disposal,Solid waste disposal,Waste: solid waste disposal
+biological-treatment,Biological treatment,Waste: biological treatment of waste
+incineration-and-open-burning,Incineration and open burning,Waste: incineration and open burning
+wastewater,Wastewater,Waste: wastewater treatment and discharge
+industrial-process,Industrial process,Industrial processes and product use: industrial processes
+product-use,Product use,Industrial processes and product use: product use
+livestock,Livestock,AFOLU: livestock
+land-use,Land use,AFOLU: land
+other-afolu,Other AFOLU,AFOLU: aggregate sources and non-CO2 emissions on land
+electricity-only-generation,Electricity-only generation,Generation of grid-supplied energy: plants that make electricity only
+chp-generation,CHP generation,Generation of grid-supplied energy: combined heat and power plants
+heat-cold-generation,Heat/cold generation,Generation of grid-supplied energy: plants that make heat or cold
+local-renewable-generation,Local renewable generation,Generation of grid-supplied energy: local renewable generation
+other-scope-3,Other scope 3,Other scope 3 sources outside the standard list
+waste-generated-outside-the-boundary,Waste generated outside the boundary,Memo line: waste generated outside the city and treated inside it (III.x.3)

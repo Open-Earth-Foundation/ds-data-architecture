@@ -1,0 +1,23 @@
+id,value,meaning,used_by,gpc_lines,source,status,file,note
+fuel-type,Fuel type,"The fuel an activity uses, including electricity and heat or cooling from a network",GHGI; Actions,I; II,"GHGI sheet (IPCC 2006), plus electricity, district heating, district cooling and on-site renewables from the sector reviews",draft,shared/fuel-type.csv,The CIRIS names in the buildings review still need mapping onto it
+building-type,Building type,The kind of building an activity takes place in,GHGI; Actions,I.1; I.2,GHGI sheet (CityCatalyst),draft,shared/building-type.csv,"Differs from the buildings review, which splits residential by income and has public and public lighting"
+generation-type,Generation type,The kind of plant that generates the energy supplied to the grid,GHGI,I.4.4,GCoM CRF,draft,ghgi/generation-type.csv,
+end-use,End use,"What the energy is used for, such as cooking or lighting",Actions,I.1; I.2; I.3,Buildings and industry reviews,to build,,The two reviews have different lists. Describes what a shift changes; cities rarely have inventory data split this way
+energy-network,Energy network,"The network energy is supplied through, such as the electricity grid or a district heat network",GHGI; Actions,I.4,Energy supply review,to build,,
+energy-source,Energy source,"What a network's energy is made from, such as hydro or wind",GHGI; Actions,I.4,Energy supply review,to build,,Called fuel type in the energy supply review
+ets-coverage,ETS coverage,Whether an emitter is covered by an emissions trading system,GHGI; Actions,I.3,GHGI sheet,to build,,Yes or no. Values not listed on the sheet
+industry,Industry,"The industry an activity belongs to, such as cement or chemicals",GHGI; Actions,I.3; IV.1,Industry review,to build,,
+vehicle-class,Vehicle class,"The kind of vehicle, such as car, bus or truck",GHGI; Actions,II,Transport review,to build,,"Called vehicle type on the GHGI sheet, with no values"
+transport-service,Transport service,Whether a trip carries passengers or freight,Actions,II,Transport review,to build,,Describes what a shift changes; cities rarely have inventory data split this way
+waste-stream,Waste stream,"The kind of waste, such as organic or plastics",GHGI; Actions,III,Waste review,to build,,
+waste-route,Waste route,"Where the waste goes, such as landfill, composting or a septic tank",GHGI; Actions,III,Waste review,to build,,
+production-route,Production route,"How a material is made, such as steel by electric arc furnace",Actions,IV.1,Industry review,to build,,"Steel and cement routes, as two lists or one. Describes what a shift changes; cities rarely have inventory data split this way"
+feedstock,Feedstock,Whether a process uses primary or recycled material,Actions,IV.1,Industry review,to build,,Describes what a shift changes; cities rarely have inventory data split this way
+equipment,Equipment,"The kind of equipment that holds F-gases, such as air conditioning",GHGI; Actions,IV.2,Industry review,to build,,
+land-class,Land class,"The kind of land, such as native forest or pasture",GHGI; Actions,V.2,Land review,to build,,
+ecological-zone,Ecological zone,"The climate zone, which sets the carbon per hectare of each land class",GHGI; Actions,V.2,Land review,to build,,
+land-management,Land management,"How land is managed, such as tillage or grassland condition",GHGI; Actions,V.2; V.3,Land review,to build,,
+crop,Crop,The crop grown,GHGI; Actions,V.3,Land review,to build,,
+nitrogen-source,Nitrogen source,"Where the nitrogen applied to soils comes from, such as urea or manure",GHGI; Actions,V.3,Land review,to build,,
+animal-type,Animal type,The kind of livestock,GHGI; Actions,V.1,Land review,to build,,
+manure-route,Manure route,"How manure is handled, such as solid storage or a digester",GHGI; Actions,V.1,Land review,to build,,

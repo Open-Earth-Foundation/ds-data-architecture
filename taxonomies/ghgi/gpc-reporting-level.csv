@@ -1,0 +1,3 @@
+id,value,meaning
+basic,BASIC,"Stationary energy, transportation and waste"
+basic-plus,BASIC+,"BASIC plus IPPU, AFOLU and some scope 3 sources"

@@ -7,38 +7,45 @@ specification {
   tag rollup
 
   element source {
+    notation 'A source of data outside the DS'
     style {
       color gray
     }
   }
   element platform {
+    notation 'A platform that feeds the DS, such as historical or third-party data'
     style {
       color slate
     }
   }
   element system
   element app {
+    notation 'An app or a system'
     style {
       color primary
     }
   }
   element pipeline {
+    notation 'A pipeline'
     style {
       color indigo
     }
   }
   element api {
+    notation 'An API'
     style {
       color indigo
     }
   }
   element store {
+    notation 'A database'
     style {
       shape cylinder
       color amber
     }
   }
   element files {
+    notation 'File storage (S3)'
     style {
       shape bucket
       color green
@@ -46,9 +53,11 @@ specification {
   }
 
   relationship known {
+    notation 'A known flow, pointing the way data moves'
     line solid
   }
   relationship toConfirm {
+    notation 'A proposal, or a flow still to confirm'
     line dashed
     color muted
   }

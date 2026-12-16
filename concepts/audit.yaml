@@ -36,18 +36,11 @@ concepts:
     type: text
     cardinality: one
     phase: mvp
-  - id: url
-    name: URL
-    description: The publisher's website.
-    example: The Climate TRACE website
-    type: text
-    cardinality: at most one
-    phase: mvp
 
 - id: dataset
   name: Dataset
   description: A dataset is one series of data from one publisher, released over time.
-  purpose: Groups the releases of one series of data under its publisher. It holds only what never changes; what can change, such as its licence or who may see it, is on each release. A city's own data is a dataset too.
+  purpose: Groups the releases of one series of data under its publisher. It holds only what never changes; each edition is a release. A city's own data is a dataset too.
   example: Climate TRACE on-road transport emissions.
   status: draft
   phase: mvp
@@ -62,13 +55,6 @@ concepts:
     type: text
     cardinality: one
     phase: mvp
-  - id: url
-    name: URL
-    description: The dataset's home page at the publisher.
-    example: The Climate TRACE on-road transport page
-    type: text
-    cardinality: at most one
-    phase: mvp
   relationships:
   - id: publisher
     target: publisher
@@ -79,8 +65,8 @@ concepts:
 
 - id: dataset-release
   name: Dataset release
-  description: A dataset release is one release of a dataset, as the DS received it, never changed once loaded.
-  purpose: Lets every sourced value point to exactly where it came from and what was true of it then, such as its licence and who may see it, and lets a new release add values without overwriting the old ones, so a value an app used stays available.
+  description: A dataset release is one edition of a dataset, as the DS received it, never changed once added.
+  purpose: Lets every value point to exactly where it came from, whether OEF curates the source or a city names it, and lets a new release add values without overwriting the old ones, so a value an app used stays available. A release OEF curates also records when it was retrieved, what kind of data it holds and its licence.
   example: Climate TRACE on-road transport emissions, release 2024, retrieved on 1 October 2026.
   status: draft
   phase: mvp
@@ -93,6 +79,21 @@ concepts:
     example: "2024"
     key: true
     type: text
+    cardinality: at most one
+    phase: mvp
+  - id: link
+    name: Link
+    description: Where the release is at the publisher.
+    example: The release's download page
+    type: text
+    cardinality: at most one
+    phase: mvp
+  - id: data-classification
+    name: Data classification
+    description: Who may see the release's values, and how far they may be shared.
+    example: Restricted
+    type: taxonomy
+    taxonomy: data-classification
     cardinality: one
     phase: mvp
   - id: released-on
@@ -104,16 +105,9 @@ concepts:
     phase: mvp
   - id: retrieved-on
     name: Retrieved on
-    description: The date the DS retrieved it.
+    description: The date the DS retrieved a release OEF curates.
     example: 2026-10-01
     type: date
-    cardinality: one
-    phase: mvp
-  - id: link
-    name: Link
-    description: Where the release is at the publisher.
-    example: The release's download page
-    type: text
     cardinality: at most one
     phase: mvp
   - id: release-notes
@@ -129,7 +123,7 @@ concepts:
     example: Modelled estimate
     type: taxonomy
     taxonomy: source-type
-    cardinality: one
+    cardinality: at most one
     phase: mvp
   - id: spatial-granularity
     name: Spatial granularity
@@ -137,22 +131,6 @@ concepts:
     example: City
     type: taxonomy
     taxonomy: spatial-granularity
-    cardinality: one
-    phase: mvp
-  - id: data-classification
-    name: Data classification
-    description: Who may see the release's values, as its publisher sets it.
-    example: Public
-    type: taxonomy
-    taxonomy: data-classification
-    cardinality: one
-    phase: mvp
-  - id: national-classification
-    name: National classification
-    description: Where the publisher's country rules let the data be kept.
-    example: Open
-    type: taxonomy
-    taxonomy: national-classification
     cardinality: at most one
     phase: mvp
   - id: methodology-link
@@ -174,11 +152,6 @@ concepts:
     relationship: references
     cardinality: at most one
     description: The terms the release can be used under.
-  - id: built-from
-    target: dataset-release
-    relationship: calculation input
-    cardinality: at most one
-    description: The other publisher's release a release OEF builds was made from.
 
 - id: licence
   name: Licence

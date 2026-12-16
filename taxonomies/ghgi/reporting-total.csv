@@ -1,0 +1,7 @@
+id,value,meaning
+territorial,Territorial,All scope 1 emissions inside the city boundary
+scope-2,Scope 2,All scope 2 emissions
+reported-scope-3,Reported scope 3,The scope 3 emissions counted in BASIC and BASIC+
+other-scope-3,Other scope 3,"Scope 3 emissions outside BASIC+, on line VI.1"
+basic,BASIC,The total for a BASIC inventory
+basic-plus,BASIC+,The total for a BASIC+ inventory

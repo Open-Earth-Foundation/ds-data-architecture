@@ -1,0 +1,658 @@
+# GHGI: a city's greenhouse gas inventory, following the GPC, and the published values it is worked out with.
+# Source: GCoM DS Concept Model GHGI (all tabs, 14 Dec 2026), and the review of 15-16 Dec 2026. Stored as in schema/ghgi.sql.
+# Lists are in taxonomies/, such as the GHGI methods and the activity dimensions. Versions, sources and their
+# taxonomies come from Audit (concepts/audit.yaml): a concept names its audit type and does not list them again.
+
+groups:
+- id: inventory
+  name: Inventory
+  description: 'A city''s own work: its inventory and everything in it. Versioned with the inventory.'
+- id: standards
+  name: Standards
+  description: Published values the calculations use, the same for every city. Sourced from the global API.
+
+concepts:
+- id: inventory
+  name: Inventory
+  description: An inventory is a city's account of the greenhouse gases from activities in or linked to its boundary, for one reporting period, following the GPC.
+  purpose: 'Is the city''s GHG inventory itself: what it reports to C40 and GCoM, what Actions plans against, and what Report copies once it is Ready to Report. A city has one for each reporting period.'
+  example: São Paulo's 2022 inventory.
+  status: draft
+  phase: mvp
+  audit: versioned
+  group: inventory
+  stored_in: [ghgi.inventory, ghgi.inventory_version]
+  attributes:
+  - id: period-start
+    name: Period start
+    description: The first day of the period the inventory covers.
+    example: '2022-01-01'
+    key: true
+    type: date
+    cardinality: one
+    phase: mvp
+  - id: period-end
+    name: Period end
+    description: The last day of the period the inventory covers.
+    example: '2022-12-31'
+    type: date
+    cardinality: one
+    phase: mvp
+  - id: gwp-set
+    name: GWP set
+    description: The IPCC assessment report whose global warming potentials every emission in the inventory uses.
+    example: AR6
+    key: true
+    type: taxonomy
+    taxonomy: gwp-set
+    cardinality: one
+    phase: mvp
+  - id: gpc-reporting-level
+    name: GPC reporting level
+    description: The GPC level the inventory reports at.
+    example: BASIC+
+    type: taxonomy
+    taxonomy: gpc-reporting-level
+    cardinality: at most one
+    phase: mvp
+  - id: crf-reporting-level
+    name: CRF reporting level
+    description: The CRF level the city reports at.
+    example: Complete
+    type: taxonomy
+    taxonomy: crf-reporting-level
+    cardinality: at most one
+    phase: mvp
+  - id: boundary-against-jurisdiction
+    name: Boundary against jurisdiction
+    description: How the inventory boundary compares with the city's jurisdiction.
+    example: Same
+    type: taxonomy
+    taxonomy: boundary-against-jurisdiction
+    cardinality: one
+    phase: mvp
+  - id: protocol
+    name: Protocol
+    description: The main protocol the inventory follows.
+    example: GPC
+    type: taxonomy
+    taxonomy: protocol
+    cardinality: at most one
+    phase: mvp
+  - id: inventory-tool
+    name: Inventory tool
+    description: The tool the city used to compile the inventory.
+    example: CIRIS
+    type: taxonomy
+    taxonomy: inventory-tool
+    cardinality: at most one
+    phase: mvp
+  - id: methodology-change
+    name: Methodology or boundary change
+    description: What changed in method or boundary since the city's previous inventory.
+    example: Boundary change
+    type: taxonomy
+    taxonomy: methodology-change
+    cardinality: at most one
+    phase: mvp
+  - id: lifecycle-state
+    name: Lifecycle state
+    description: 'Where the inventory stands: being worked on, or ready to report.'
+    example: Draft
+    key: true
+    type: taxonomy
+    taxonomy: lifecycle-state
+    cardinality: one
+    phase: mvp
+  relationships:
+  - id: city-record
+    target: city-record
+    relationship: references
+    cardinality: one
+    description: The city record the inventory belongs to, in System and identity.
+  - id: population
+    target: city-indicator
+    relationship: references
+    cardinality: one
+    description: The version of the city's population the inventory uses, from Reference data.
+  - id: boundary
+    target: city-boundary
+    relationship: references
+    cardinality: one
+    description: The version of the city's boundary the inventory covers, from Reference data.
+
+- id: inventory-line
+  name: Inventory line
+  description: An inventory line is the city's entry for one GPC reference number in an inventory.
+  purpose: Holds the inventory in the GPC's own structure, so it can be checked for completeness and reported line by line, and says which method each line's emissions are worked out with.
+  example: Line II.1.1, on-road transport inside the city, in São Paulo's 2022 inventory.
+  status: draft
+  phase: mvp
+  audit: versioned
+  group: inventory
+  stored_in: [ghgi.inventory_line]
+  attributes:
+  - id: gpc-reference-number
+    name: GPC reference number
+    description: The GPC line the entry is for.
+    example: II.1.1
+    key: true
+    type: taxonomy
+    taxonomy: gpc-reference-number
+    cardinality: one
+    phase: mvp
+  - id: method
+    name: Method
+    description: The method the line's emissions are worked out with.
+    example: Fuel combustion
+    key: true
+    type: taxonomy
+    taxonomy: method
+    cardinality: at most one
+    phase: mvp
+  relationships:
+  - id: inventory
+    target: inventory
+    relationship: part of
+    cardinality: one
+    key: true
+    description: The inventory the line belongs to.
+
+- id: activity-data
+  name: Activity data
+  description: Activity data is one activity on an inventory line, described by its dimension values, such as diesel sold in the city.
+  purpose: 'Is what the city measures, and where everything on a line hangs: its emissions and any notation key. A row with no amount holds a figure that came without activity data; a row with no amount and no dimension values stands for the whole line.'
+  example: 'Diesel sold for road transport in São Paulo in 2022: 40,000,000 L.'
+  status: draft
+  phase: mvp
+  audit: versioned
+  group: inventory
+  stored_in: [ghgi.activity_data, ghgi.activity_data_dimension]
+  attributes:
+  - id: amount-entered
+    name: Amount entered
+    description: The amount of the activity as the city entered it.
+    example: 40,000,000
+    key: true
+    type: number
+    cardinality: at most one
+    phase: mvp
+  - id: unit-entered
+    name: Unit entered
+    description: The unit the city entered the amount in.
+    example: L
+    type: taxonomy
+    taxonomy: unit
+    cardinality: at most one
+    phase: mvp
+  - id: amount-converted
+    name: Amount converted
+    description: The same amount in the standard unit for its quantity, which calculations use.
+    example: 1,440
+    type: number
+    cardinality: at most one
+    phase: mvp
+  - id: unit-converted
+    name: Unit converted
+    description: The standard unit the amount is converted to.
+    example: TJ
+    type: taxonomy
+    taxonomy: unit
+    cardinality: at most one
+    phase: mvp
+  - id: dimension-value
+    name: Dimension value
+    description: A value from one activity dimension that the activity applies to.
+    example: 'Fuel type: natural gas'
+    type: taxonomy
+    taxonomy: activity-dimension
+    cardinality: many
+    phase: mvp
+  - id: data-quality
+    name: Data quality
+    description: How good the activity data is, on the GPC scale.
+    example: Medium
+    type: taxonomy
+    taxonomy: data-quality
+    cardinality: at most one
+    phase: mvp
+  relationships:
+  - id: inventory-line
+    target: inventory-line
+    relationship: part of
+    cardinality: one
+    key: true
+    description: The line the activity is on.
+  - id: conversion-parameter
+    target: inventory-parameter
+    relationship: calculation input
+    cardinality: at most one
+    description: The parameter used to convert the amount, such as a net calorific value.
+
+- id: notation-key
+  name: Notation key
+  description: A notation key is a GPC code that says why an activity has no figure.
+  purpose: Lets a city say why a line, or one activity in it, has no emissions, so a gap is explained rather than missing. On an activity with no dimension values it covers the whole line.
+  example: 'Coal in residential buildings, NO: no coal is burned in homes in the city.'
+  status: draft
+  phase: mvp
+  audit: versioned
+  group: inventory
+  stored_in: [ghgi.activity_data_notation_key]
+  attributes:
+  - id: notation-key
+    name: Notation key
+    description: The GPC code for why there is no figure.
+    example: 'NO'
+    key: true
+    type: taxonomy
+    taxonomy: notation-key
+    cardinality: one
+    phase: mvp
+  - id: reason
+    name: Reason
+    description: Why there is no figure.
+    example: No coal is sold for home heating in the city
+    type: text
+    cardinality: one
+    phase: mvp
+  relationships:
+  - id: activity-data
+    target: activity-data
+    relationship: part of
+    cardinality: one
+    key: true
+    description: The activity the key is on.
+  - id: counted-in
+    target: inventory-line
+    relationship: references
+    cardinality: at most one
+    expectations: [ghgi-1]
+    description: For IE, the line where the emissions are counted. IE is only allowed on the activity that stands for the whole line.
+  - id: source
+    target: dataset-release
+    relationship: references
+    cardinality: at most one
+    description: Where the reason comes from.
+
+- id: emission
+  name: Emission
+  description: An emission is an amount of one greenhouse gas from one activity, in tonnes and in t CO2e.
+  purpose: Is the inventory's result, at the finest grain there is. Every total, by line, sector, scope or reporting framework, is added up from emissions when needed, so totals never disagree with their parts.
+  example: 1,200 t of fossil CO2 from diesel sold for road transport in São Paulo in 2022.
+  status: draft
+  phase: mvp
+  audit: versioned
+  group: inventory
+  stored_in: [ghgi.emission]
+  attributes:
+  - id: greenhouse-gas
+    name: Greenhouse gas
+    description: The gas the value is for.
+    example: CH4
+    type: taxonomy
+    taxonomy: greenhouse-gas
+    cardinality: at most one
+    phase: mvp
+  - id: carbon-type
+    name: Carbon type
+    description: Whether the carbon is fossil or biogenic.
+    example: Fossil
+    type: taxonomy
+    taxonomy: carbon-type
+    cardinality: at most one
+    phase: mvp
+  - id: ghg-direction
+    name: GHG direction
+    description: Whether the gas goes into the atmosphere or is taken out of it.
+    example: Emission
+    type: taxonomy
+    taxonomy: ghg-direction
+    cardinality: one
+    phase: mvp
+  - id: gas-amount
+    name: Gas amount
+    description: The amount of the gas, in tonnes.
+    example: 1,200
+    type: number
+    cardinality: at most one
+    phase: mvp
+  - id: co2e-amount
+    name: CO2e amount
+    description: The amount in t CO2e, using the inventory's GWP set.
+    example: 1,200
+    key: true
+    type: number
+    cardinality: one
+    phase: mvp
+  relationships:
+  - id: activity-data
+    target: activity-data
+    relationship: part of
+    cardinality: one
+    key: true
+    description: The activity the emission comes from.
+  - id: emission-factor
+    target: inventory-parameter
+    relationship: calculation input
+    cardinality: at most one
+    description: The emission factor it was calculated with, when the activity has an amount.
+  - id: global-warming-potential
+    target: global-warming-potential
+    relationship: calculation input
+    cardinality: at most one
+    description: The global warming potential that turned the gas into t CO2e.
+
+- id: sector-completeness
+  name: Sector completeness
+  description: Sector completeness is how much of a sector has an emission or a notation key for each line it should cover.
+  purpose: Shows a city its progress, sector by sector, and what is left before the inventory can be reported. It says which lines have something, not how good it is.
+  example: Transportation in São Paulo's 2022 inventory, with 4 of its 5 lines complete.
+  status: draft
+  phase: mvp
+  group: inventory
+  derived: true
+  stored_in: [ghgi.view_sector_completeness]
+  attributes:
+  - id: gpc-sector
+    name: GPC sector
+    description: The sector the completeness is for.
+    example: Transportation
+    key: true
+    type: taxonomy
+    taxonomy: gpc-sector
+    cardinality: one
+    phase: mvp
+  - id: lines-complete
+    name: Lines complete
+    description: How many of the lines the sector should cover have an emission or a notation key.
+    example: '4'
+    key: true
+    type: number
+    cardinality: one
+    phase: mvp
+  relationships:
+  - id: inventory
+    target: inventory
+    relationship: part of
+    cardinality: one
+    expectations: [ghgi-6, ghgi-8]
+    description: The inventory the completeness is for.
+
+- id: reporting-total
+  name: Reporting total
+  description: A reporting total is the inventory's emissions added up, by sub-sector, sector, scope or one of the GPC's summary totals.
+  purpose: Gives the figures a city reports and compares, such as its BASIC total, always worked out from the emissions so they never disagree.
+  example: São Paulo's 2022 BASIC total, in t CO2e.
+  status: draft
+  phase: mvp
+  group: inventory
+  derived: true
+  stored_in: [ghgi.view_inventory_total]
+  attributes:
+  - id: total
+    name: Total
+    description: What the emissions are added up for.
+    example: BASIC
+    key: true
+    type: taxonomy
+    taxonomy: reporting-total
+    cardinality: one
+    phase: mvp
+  - id: co2e-amount
+    name: CO2e amount
+    description: The total in t CO2e, without biogenic CO2.
+    example: '12,400,000'
+    key: true
+    type: number
+    cardinality: one
+    phase: mvp
+  - id: biogenic-co2-amount
+    name: Biogenic CO2 amount
+    description: Biogenic CO2 for the same total, reported on its own.
+    example: '310,000'
+    type: number
+    cardinality: at most one
+    phase: mvp
+  relationships:
+  - id: emission
+    target: emission
+    relationship: calculation input
+    cardinality: many
+    expectations: [ghgi-2, ghgi-3, ghgi-5]
+    description: The emissions the total adds up.
+
+- id: inventory-parameter
+  name: Inventory parameter
+  description: 'An inventory parameter is a parameter as one inventory uses it: a published one from the standards, or the city''s own.'
+  purpose: Records exactly which values an inventory's emissions were worked out with, so a new release of the standards never changes its results, and lets a city use its own factor in place of a published one.
+  example: São Paulo's own natural gas emission factor, used for every natural gas activity in its 2022 inventory.
+  status: draft
+  phase: mvp
+  audit: versioned
+  group: inventory
+  stored_in: [ghgi.inventory_parameter, ghgi.inventory_parameter_dimension]
+  attributes:
+  - id: value
+    name: Value
+    description: The city's own value, when it gives one.
+    example: '1.9'
+    key: true
+    type: number
+    cardinality: at most one
+    phase: mvp
+  - id: parameter-type
+    name: Parameter type
+    description: The kind of parameter, for the city's own value.
+    example: Emission factor
+    type: taxonomy
+    taxonomy: parameter-type
+    cardinality: at most one
+    phase: mvp
+  - id: unit
+    name: Unit
+    description: The unit of the city's own value.
+    example: kg CO2 per m3
+    type: taxonomy
+    taxonomy: unit
+    cardinality: at most one
+    phase: mvp
+  - id: greenhouse-gas
+    name: Greenhouse gas
+    description: The gas the value is for.
+    example: CH4
+    type: taxonomy
+    taxonomy: greenhouse-gas
+    cardinality: at most one
+    phase: mvp
+  - id: carbon-type
+    name: Carbon type
+    description: Whether the carbon is fossil or biogenic.
+    example: Fossil
+    type: taxonomy
+    taxonomy: carbon-type
+    cardinality: at most one
+    phase: mvp
+  - id: data-quality
+    name: Data quality
+    description: How good the city's own value is, on the GPC scale.
+    example: Medium
+    type: taxonomy
+    taxonomy: data-quality
+    cardinality: at most one
+    phase: mvp
+  - id: dimension-value
+    name: Dimension value
+    description: A value from one activity dimension that the city's own value applies to.
+    example: 'Fuel type: natural gas'
+    type: taxonomy
+    taxonomy: activity-dimension
+    cardinality: many
+    phase: mvp
+  relationships:
+  - id: inventory
+    target: inventory
+    relationship: part of
+    cardinality: one
+    key: true
+    description: The inventory that uses the parameter.
+  - id: parameter
+    target: parameter
+    relationship: references
+    cardinality: at most one
+    description: The published parameter used, when the inventory uses one from the standards.
+  - id: source
+    target: dataset-release
+    relationship: references
+    cardinality: at most one
+    description: The source the city names for its own value.
+
+- id: parameter
+  name: Parameter
+  description: A parameter is a published value a method uses, for a place and a period, such as an emission factor or a net calorific value.
+  purpose: Gives every city the same published values to work from, so cities can be compared and each figure can be traced to its source. An emission factor is a parameter of type Emission factor.
+  example: The IPCC 2006 default CH4 emission factor for diesel in road transport.
+  status: draft
+  phase: mvp
+  audit: sourced
+  group: standards
+  stored_in: [ghgi.parameter, ghgi.parameter_dimension]
+  attributes:
+  - id: parameter-type
+    name: Parameter type
+    description: The kind of parameter.
+    example: Emission factor
+    key: true
+    type: taxonomy
+    taxonomy: parameter-type
+    cardinality: one
+    phase: mvp
+  - id: value
+    name: Value
+    description: The published value.
+    example: '3.9'
+    key: true
+    type: number
+    cardinality: one
+    phase: mvp
+  - id: unit
+    name: Unit
+    description: The unit of the value.
+    example: kg CH4 per TJ
+    type: taxonomy
+    taxonomy: unit
+    cardinality: one
+    phase: mvp
+  - id: gpc-reference-number
+    name: GPC reference number
+    description: The GPC line the value is for, when it is for one.
+    example: II.1.1
+    type: taxonomy
+    taxonomy: gpc-reference-number
+    cardinality: at most one
+    phase: mvp
+  - id: period-start
+    name: Period start
+    description: The first day the value is valid for.
+    example: '2006-01-01'
+    type: date
+    cardinality: at most one
+    phase: mvp
+  - id: period-end
+    name: Period end
+    description: The last day the value is valid for.
+    example: Empty while the value is current
+    type: date
+    cardinality: at most one
+    phase: mvp
+  - id: greenhouse-gas
+    name: Greenhouse gas
+    description: The gas the value is for.
+    example: CH4
+    type: taxonomy
+    taxonomy: greenhouse-gas
+    cardinality: at most one
+    phase: mvp
+  - id: carbon-type
+    name: Carbon type
+    description: Whether the carbon is fossil or biogenic.
+    example: Fossil
+    type: taxonomy
+    taxonomy: carbon-type
+    cardinality: at most one
+    phase: mvp
+  - id: data-quality
+    name: Data quality
+    description: How good the emission factor is, on the GPC scale.
+    example: Medium
+    type: taxonomy
+    taxonomy: data-quality
+    cardinality: at most one
+    phase: mvp
+  - id: dimension-value
+    name: Dimension value
+    description: A value from one activity dimension that the parameter applies to.
+    example: 'Fuel type: natural gas'
+    type: taxonomy
+    taxonomy: activity-dimension
+    cardinality: many
+    phase: mvp
+  relationships:
+  - id: location
+    target: location
+    relationship: references
+    cardinality: one
+    description: The place the value applies to, from Reference data, such as a country for a national factor.
+
+- id: global-warming-potential
+  name: Global warming potential
+  description: A global warming potential is how much one tonne of a gas warms the atmosphere compared with one tonne of CO2, as one IPCC report publishes it.
+  purpose: Turns every gas into t CO2e the same way across an inventory. An inventory picks one GWP set, and every emission in it uses that set.
+  example: CH4, fossil, 100 years, in AR6.
+  status: draft
+  phase: mvp
+  audit: sourced
+  group: standards
+  stored_in: [ghgi.global_warming_potential]
+  attributes:
+  - id: gwp-set
+    name: GWP set
+    description: The IPCC assessment report the value comes from.
+    example: AR6
+    key: true
+    type: taxonomy
+    taxonomy: gwp-set
+    cardinality: one
+    phase: mvp
+  - id: greenhouse-gas
+    name: Greenhouse gas
+    description: The gas the value is for.
+    example: CH4
+    type: taxonomy
+    taxonomy: greenhouse-gas
+    cardinality: one
+    phase: mvp
+  - id: carbon-type
+    name: Carbon type
+    description: Whether the carbon is fossil or biogenic.
+    example: Fossil
+    type: taxonomy
+    taxonomy: carbon-type
+    cardinality: at most one
+    phase: mvp
+  - id: time-horizon
+    name: Time horizon
+    description: The span of years the warming is measured over.
+    example: 100 years
+    type: taxonomy
+    taxonomy: gwp-time-horizon
+    cardinality: one
+    phase: mvp
+  - id: value
+    name: Value
+    description: Tonnes of CO2e per tonne of the gas.
+    example: '29.8'
+    key: true
+    type: number
+    cardinality: one
+    phase: mvp

@@ -1,0 +1,4 @@
+id,value,meaning
+scope-1,Scope 1,From sources inside the boundary
+scope-2,Scope 2,From grid-supplied energy used inside the boundary
+scope-3,Scope 3,"Outside the boundary, caused by activities inside it"

@@ -1,0 +1,6 @@
+id,value,meaning
+city-data,City data,Made when a city replaced a value with its own data.
+import,Import,Made when an uploaded file replaced the record's data.
+load,Load,Made when a new dataset release replaced loaded values in the record.
+recalculation,Recalculation,Made when the record was recalculated with a new method version or new data.
+handover,Handover,Made when the record was marked Ready to Report and offered to Report. The version is locked.

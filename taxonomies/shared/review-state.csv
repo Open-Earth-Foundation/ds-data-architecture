@@ -1,0 +1,3 @@
+id,value,meaning
+suggested,Suggested,"A value loaded from a dataset, or read from an uploaded file, that the city has not accepted yet."
+accepted,Accepted,"A value the city entered itself, or has accepted."

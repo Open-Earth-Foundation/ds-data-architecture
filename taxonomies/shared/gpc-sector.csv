@@ -1,0 +1,7 @@
+id,value,meaning
+stationary-energy,Stationary energy,Sector I
+transportation,Transportation,Sector II
+waste,Waste,Sector III
+industrial-processes-and-product-use,Industrial processes and product use,"IPPU, sector IV"
+agriculture-forestry-and-other-land-use,"Agriculture, forestry and other land use","AFOLU, sector V"
+other-scope-3,Other scope 3,Sector VI

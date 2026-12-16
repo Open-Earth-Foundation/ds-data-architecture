@@ -1,0 +1,39 @@
+id,value,meaning
+g,g,Gram
+kg,kg,Kilogram
+t,t,Tonne
+kt,kt,"Kilotonne, also called gigagram or Gg"
+mt,Mt,Megatonne
+kg-co2e,kg CO2e,Kilogram of CO2 equivalent
+t-co2e,t CO2e,Tonne of CO2 equivalent
+kt-co2e,kt CO2e,Kilotonne of CO2 equivalent
+mt-co2e,Mt CO2e,Megatonne of CO2 equivalent
+l,L,Litre
+m3,m3,Cubic metre
+thousand-m3,thousand m3,Thousand cubic metres
+million-m3,million m3,Million cubic metres
+us-gal,US gal,US gallon
+bbl,bbl,Barrel of oil
+mj,MJ,Megajoule
+gj,GJ,Gigajoule
+tj,TJ,Terajoule
+kwh,kWh,Kilowatt-hour
+mwh,MWh,Megawatt-hour
+gwh,GWh,Gigawatt-hour
+therm,therm,Therm
+mmbtu,MMBtu,Million British thermal units
+toe,toe,Tonne of oil equivalent
+km,km,Kilometre
+mi,mi,Mile
+vehicle-km,vehicle-km,Vehicle-kilometre
+passenger-km,passenger-km,Passenger-kilometre
+tonne-km,tonne-km,Tonne-kilometre
+vehicle,vehicle,Vehicle
+head,head,Head of livestock
+person,person,Person
+household,household,Household
+m2,m2,Square metre
+ha,ha,Hectare
+km2,km2,Square kilometre
+fraction,fraction,Fraction
+,%,Percent
