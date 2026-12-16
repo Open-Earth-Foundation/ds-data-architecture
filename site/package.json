@@ -17,5 +17,11 @@
   "devDependencies": {
     "@liam-hq/cli": "0.7.24",
     "likec4": "1.61.1"
+  },
+  "overrides": {
+    "@liam-hq/cli": {
+      "glob": "14.0.6",
+      "valibot": "1.4.2"
+    }
   }
 }

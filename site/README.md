@@ -130,3 +130,14 @@ Run `npm run preview` from this folder. It builds the site and serves `dist/` at
 http://localhost:8000, with the schema diagram at http://localhost:8000/erd/ and the audit
 blueprint at http://localhost:8000/erd/audit/. Add `?showMode=ALL_FIELDS` to see every column. The schema
 diagram needs the server: it won't open as a file. Stop it with Ctrl+C.
+
+## Dependency security overrides
+
+`package.json` temporarily overrides Liam CLI 0.7.24's `glob` and `valibot`
+dependencies to 14.0.6 and 1.4.2. The lockfile also resolves `minimatch` to
+11.0.13 through glob. These address the dependency alerts without downgrading Liam.
+
+Glob changes major version, so after changing these overrides run `npm ci`,
+`npm audit`, and `npm run build`, and check that all three schema diagrams contain
+their expected tables. Remove the overrides when a Liam release includes patched
+dependencies and passes the same checks.
