@@ -1,0 +1,6 @@
+id,value,meaning
+organisation,Organisation,One organisation and the cities it works with
+system-project,System project,One cohort of city records
+city-record,City record,One city's record
+application,Application,"One app, for one city"
+draft,Draft,One draft in one app

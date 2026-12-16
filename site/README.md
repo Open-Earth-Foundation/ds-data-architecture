@@ -100,9 +100,9 @@ To learn the format, see [likec4.dev](https://likec4.dev/).
 ## Building
 
 Run `npm run build` from this folder. This validates the model, writes the map to
-`dist/index.html` as a self-contained page, and writes two schema diagrams: the schema,
+`dist/index.html` as a self-contained page, and writes the schema diagrams: the schema,
 from `../schema/audit-sourcing.sql` and `reference.sql`, to `dist/erd/`, and the audit blueprint,
-from `audit-sourcing.sql` and `audit-versioning.sql`, to `dist/erd/audit/`, and GHGI, from `audit-sourcing.sql` and `ghgi.sql`, to `dist/erd/ghgi/`. Relative asset paths and hash navigation
+from `audit-sourcing.sql` and `audit-versioning.sql`, to `dist/erd/audit/`, GHGI, from `audit-sourcing.sql` and `ghgi.sql`, to `dist/erd/ghgi/`, and System and identity, from `system.sql`, to `dist/erd/system/`. Relative asset paths and hash navigation
 let the map work under the repository's GitHub Pages path and keep view links usable
 on refresh. Generated output is ignored by git.
 

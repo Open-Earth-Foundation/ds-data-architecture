@@ -1,0 +1,14 @@
+id,value,meaning
+view-app,View app,Open an app
+view-progress,View progress,"See that work has started and what stage it is at, without its data. For a Support Group Manager, only once the City Manager has added them to the city (Michael, 15 Dec)"
+view-draft,View draft,Read the data of a draft
+download,Download,"Save a product as a file with its stage and date on it. The City Manager, and City Users with access to the app, can do it at any stage (Michael, 15 Dec; C40 to confirm)"
+edit-draft,Edit draft,"Change the data of a draft, including imports and AI drafting where an app has them"
+comment-on-draft,Comment on draft,"Add feedback to a draft. Not at MVP: comments come after MVP (MVP proposal, v2, 9 Dec)"
+submit,Submit,"Move work to the next stage: mark it Ready to Report, or submit the report"
+make-public,Make public,Show submitted work to the public
+restore-version,Restore version,Bring back an earlier version of a city's work
+invite-user,Invite user,Send an invitation with an intended role and scope
+manage-users,Manage users,"Give, change and remove roles and app access within a scope, update profile data such as email, and close an account. Each change is logged"
+verify-city,Verify city,Check that a person represents a city
+approve-report,Approve report,"Approve or return a submitted report, for network staff whose scope covers the city"
