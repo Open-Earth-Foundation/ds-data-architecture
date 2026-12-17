@@ -144,15 +144,15 @@ CREATE TABLE ghgi.inventory_version (
   version_number integer NOT NULL,
   version_reason text NOT NULL,
   is_locked boolean NOT NULL DEFAULT false,
-  made_at timestamptz NOT NULL DEFAULT now(),
-  made_by uuid,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  created_by uuid,
   UNIQUE (inventory_id, version_number)
 );
 
 COMMENT ON TABLE ghgi.inventory_version IS 'Versioned. Concept: Version (Audit), for an inventory, in the shape of audit-versioning.sql. Every edit makes a version. Marking the inventory Ready to Report makes a locked version, which Report pulls. A recalculation for a new method or new data is a new version, and earlier ones are kept.';
 COMMENT ON COLUMN ghgi.inventory_version.version_reason IS 'Taxonomy: Version reason. Values: City data, Import, Load, Recalculation, Handover.';
 COMMENT ON COLUMN ghgi.inventory_version.is_locked IS 'A locked version never changes. OPEN: stored, or worked out from the reason Handover (open-7).';
-COMMENT ON COLUMN ghgi.inventory_version.made_by IS 'The user account that made it, when a person did. No foreign key: owned by core-identity.';
+COMMENT ON COLUMN ghgi.inventory_version.created_by IS 'The user account that made it, when a person did. No foreign key: owned by core-identity.';
 
 CREATE TABLE ghgi.inventory_parameter (
   id uuid PRIMARY KEY,

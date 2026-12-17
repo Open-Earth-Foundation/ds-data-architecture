@@ -213,8 +213,8 @@ concepts:
     type: yes/no
     cardinality: one
     phase: mvp
-  - id: made-on
-    name: Made on
+  - id: created-at
+    name: Created at
     description: When the version was saved.
     example: 2026-11-03
     type: date
@@ -260,8 +260,8 @@ concepts:
     type: text
     cardinality: at most one
     phase: mvp
-  - id: made-on
-    name: Made on
+  - id: created-at
+    name: Created at
     description: When the edit was made.
     example: 2026-11-03
     type: date

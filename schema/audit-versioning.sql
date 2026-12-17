@@ -18,8 +18,8 @@ CREATE TABLE audit_template.version (
   version_number integer NOT NULL,
   version_reason text NOT NULL,
   is_locked boolean NOT NULL DEFAULT false,
-  made_at timestamptz NOT NULL DEFAULT now(),
-  made_by uuid,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  created_by uuid,
   UNIQUE (record_id, version_number)
 );
 
@@ -27,7 +27,7 @@ COMMENT ON TABLE audit_template.version IS 'Versioned. Concept: Version (Audit).
 COMMENT ON COLUMN audit_template.version.record_id IS 'The record this is a version of, such as an inventory.';
 COMMENT ON COLUMN audit_template.version.version_reason IS 'Taxonomy: Version reason. Values: City data, Import, Load, Recalculation, Handover.';
 COMMENT ON COLUMN audit_template.version.is_locked IS 'A locked version never changes, such as one made with the reason Handover, which Report pulls. OPEN: stored, or worked out from the reason.';
-COMMENT ON COLUMN audit_template.version.made_by IS 'The user account that made it, when a person did. No foreign key: owned by core-identity.';
+COMMENT ON COLUMN audit_template.version.created_by IS 'The user account that made it, when a person did. No foreign key: owned by core-identity.';
 
 CREATE TABLE audit_template.versioned_row (
   id uuid PRIMARY KEY,
@@ -61,8 +61,8 @@ CREATE TABLE audit_template.view_change (
   column_name text NOT NULL,
   previous_value jsonb,
   new_value jsonb,
-  made_at timestamptz NOT NULL,
-  made_by uuid
+  created_at timestamptz NOT NULL,
+  created_by uuid
 );
 
 COMMENT ON TABLE audit_template.view_change IS 'View, not stored. Concept: Change (Audit). Each value that differs between a version and the one before it, with who made the version and when. Worked out by comparing the two versions (decision, 15 Dec).';

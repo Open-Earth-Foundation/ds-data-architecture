@@ -350,8 +350,7 @@ model {
     }
     role = taxonomy 'Role' {
       summary 'City Manager · City User · Support Group Manager · Organisation Admin · OEF Admin'
-      description 'A named responsibility, given to a person in a scope. Each role belongs to a user type and lists every permission it allows. From the MVP proposal (v2, 9 Dec); the role matrix is not validated yet. Values in taxonomies/system/role.csv.'
-      link ./erd/system/?active=role&showMode=ALL_FIELDS 'Schema: role'
+      description 'A named responsibility, given to a person in a scope. Each role belongs to a user type. What it allows is written in the code, not stored (system-35); these lists document it. From the MVP proposal (v2, 9 Dec); the role matrix is not validated yet. Values in taxonomies/system/role.csv.'
       link https://github.com/Open-Earth-Foundation/ds-data-architecture/blob/main/taxonomies/system/role.csv 'Taxonomy: role.csv'
     }
     userType = taxonomy 'User type' {
@@ -483,6 +482,7 @@ views {
     description 'The core of System and identity: a city record and a user account, joined by a role assignment in an access scope. App access narrows a City User\'s role app by app; draft access opens one product to someone outside the city team. A network membership belongs to the city and gives no access on its own. The lists say what a role is: it belongs to a user type and allows permission actions, each at a scope level; app access and draft access name an application and their actions. The other concepts, such as invitations, sign-in and consent, are in concepts/system.yaml and the schema diagram. Colour shows the audit type; the notation panel explains each colour and line.'
     include systemConcepts.cityRecord, systemConcepts.organisation, systemConcepts.networkMembership, systemConcepts.userAccount, systemConcepts.roleAssignment, systemConcepts.accessScope, systemConcepts.appAccess, systemConcepts.draftAccess, referenceConcepts.location
     include systemConcepts.role, systemConcepts.userType, systemConcepts.permissionAction, systemConcepts.scopeLevel, systemConcepts.application
+    include systemConcepts, referenceConcepts
     autoLayout LeftRight
   }
 
