@@ -74,8 +74,9 @@ The minimum behind a sourced value:
 A city's own source fills only the first column, plus a version label or link if it has one.
 
 - Every versioned row carries its link to a version, `origin`, `release_id` (where it came from, a release we curate or a source the city named) and `review_state`, as drawn in `audit_template.versioned_row`. Each app has one version table per thing it versions, in the shape of `schema/audit-versioning.sql`, named after it, such as `inventory_version`. Where each version is a single value, such as a city's population, the row is the version: it carries the version columns itself, with no separate version table. Every edit makes a version; changes are worked out by comparing versions.
-- Audit columns come last in every table, after the table's own columns, so they read the same everywhere: the version columns, then `origin`, `release_id`, `review_state`, `loaded_at`, `created_at` and `updated_at`.
+- Audit columns come last in every table, after the table's own columns, so they read the same everywhere: the version columns, then `origin`, `release_id`, `review_state`, `loaded_at`, `created_at`, `created_by` and `updated_at`.
 - A name starting `view_` is a view: worked out from other tables, not stored. It is written as a table only so the schema diagram can draw it.
+- A column that means the same thing in every table has the same name everywhere, so the apps can read it the same way. A table's own id is `id`, and only foreign keys carry a prefix, such as `inventory_id`. When a row was added and who added it are `created_at` and `created_by`, also on versions, where they say when and by whom the version was made: not `made_at`, `sent_by` or `given_by`. When it last changed is `updated_at`. A date that says when something happened in the world, such as `joined_on` or `checked_on`, keeps its own name (Milan, 16 Dec).
 
 ## Contracts
 

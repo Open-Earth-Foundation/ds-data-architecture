@@ -63,8 +63,8 @@ CREATE TABLE reference.city_boundary (
   land_area_unit text,
   version_number integer NOT NULL,
   version_reason text NOT NULL,
-  made_at timestamptz NOT NULL,
-  made_by uuid,
+  created_at timestamptz NOT NULL,
+  created_by uuid,
   origin text NOT NULL,
   release_id uuid REFERENCES reference.dataset_release (id),
   review_state text NOT NULL,
@@ -75,7 +75,7 @@ CREATE TABLE reference.city_boundary (
 COMMENT ON TABLE reference.city_boundary IS 'Versioned. Concept: City boundary. The outline a city uses, shared by every app. Each row is one version: a change adds a row, and the highest version number is current. A row either points to a sourced outline or holds the one the city gave. One value per version, so the row is the version, with no separate version table (decision, 15 Dec). Apps pin to a row id, so a later version does not change what an inventory used. Never deleted.';
 COMMENT ON COLUMN reference.city_boundary.city_record_id IS 'Concept: City record (System). No foreign key: owned by core-identity.';
 COMMENT ON COLUMN reference.city_boundary.version_reason IS 'Taxonomy: Version reason, such as Load or City data. A boundary is one chosen value, never calculated or handed over, so only three reasons apply. Values: City data, Import, Load.';
-COMMENT ON COLUMN reference.city_boundary.made_by IS 'The user account that made the version, when a person did. No foreign key: owned by core-identity.';
+COMMENT ON COLUMN reference.city_boundary.created_by IS 'The user account that made the version, when a person did. No foreign key: owned by core-identity.';
 COMMENT ON COLUMN reference.city_boundary.location_boundary_id IS 'The sourced outline chosen, when the city uses one.';
 COMMENT ON COLUMN reference.city_boundary.geometry IS 'The outline the city gave, when it gives its own. Stored as PostGIS geometry; text here so the diagram tool can read it.';
 COMMENT ON COLUMN reference.city_boundary.land_area IS 'The land area of the city''s own outline. Empty when the row points to a sourced outline, which has its own.';
@@ -129,8 +129,8 @@ CREATE TABLE reference.city_indicator (
   unit text,
   version_number integer NOT NULL,
   version_reason text NOT NULL,
-  made_at timestamptz NOT NULL,
-  made_by uuid,
+  created_at timestamptz NOT NULL,
+  created_by uuid,
   origin text NOT NULL,
   release_id uuid REFERENCES reference.dataset_release (id),
   review_state text NOT NULL,
@@ -142,7 +142,7 @@ COMMENT ON TABLE reference.city_indicator IS 'Versioned. Concept: City indicator
 COMMENT ON COLUMN reference.city_indicator.city_record_id IS 'Concept: City record (System). No foreign key: owned by core-identity.';
 COMMENT ON COLUMN reference.city_indicator.indicator IS 'The indicator the value is for.';
 COMMENT ON COLUMN reference.city_indicator.version_reason IS 'Taxonomy: Version reason, such as Load or City data. An indicator is one chosen value, never calculated or handed over, so only three reasons apply. Values: City data, Import, Load.';
-COMMENT ON COLUMN reference.city_indicator.made_by IS 'The user account that made the version, when a person did. No foreign key: owned by core-identity.';
+COMMENT ON COLUMN reference.city_indicator.created_by IS 'The user account that made the version, when a person did. No foreign key: owned by core-identity.';
 COMMENT ON COLUMN reference.city_indicator.indicator_value_id IS 'The sourced value chosen, when the city uses one.';
 COMMENT ON COLUMN reference.city_indicator.value IS 'The city''s own figure, when it gives one. Its source, if the city names one, is a release in release_id.';
 COMMENT ON COLUMN reference.city_indicator.origin IS 'Taxonomy: Origin. Loaded when the row points to a sourced value, Entered when the city gave its own. Values: Loaded, Entered.';
