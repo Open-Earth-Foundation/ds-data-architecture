@@ -258,7 +258,7 @@ COMMENT ON TABLE ghgi.activity_data_notation_key IS 'Versioned, with the invento
 COMMENT ON COLUMN ghgi.activity_data_notation_key.notation_key IS 'Taxonomy: GPC notation key. Values: NO (not occurring), IE (included elsewhere), NE (not estimated), C (confidential).';
 COMMENT ON COLUMN ghgi.activity_data_notation_key.reason IS 'Why there is no figure. Required.';
 COMMENT ON COLUMN ghgi.activity_data_notation_key.release_id IS 'Where the reason comes from: a release, one we curate or one the city added, such as its energy balance. Optional.';
-COMMENT ON COLUMN ghgi.activity_data_notation_key.counted_in_line_id IS 'For IE: the line where the emissions are counted. Required for IE, empty otherwise. IE is only allowed on the row for the whole line, the activity with no dimension values, because it says a whole GPC line is counted in another; NO, NE and C can also sit on one activity, such as coal NO in residential buildings (decision, 16 Dec).';
+COMMENT ON COLUMN ghgi.activity_data_notation_key.counted_in_line_id IS 'For IE: the line where the emissions are counted. Required for IE, empty otherwise. IE is only allowed on the row for the whole line, the activity with no dimension values, because it says a whole GPC line is counted in another; NO, NE and C can also sit on one activity, such as coal NO in residential buildings (decision, 16 Dec). Stays required for IE (Amanda, 18 Dec): the GPC asks an IE to say where the emissions are counted. An IE entered in Report has no GHGI line, so its reason names the category instead.';
 
 -- ── Emissions ────────────────────────────────────────────
 
