@@ -86,8 +86,8 @@ allowed_values:
 
   # How the concept's records are audited. Each type brings its own fields, written once in
   # schema/audit-versioning.sql (drawn at /erd/audit/): don't list them as attributes or relationships.
-  # Leave it empty for a list we keep ourselves, such as locations: it only carries when each row
-  # was added and last changed.
+  # Leave it empty for current state, such as locations: changed in place with no history, it only
+  # carries when each row was added and last changed.
   audit:
   - value: sourced
     meaning: Every value from every release, kept side by side. Brings the release it came from, and so its dataset and publisher.

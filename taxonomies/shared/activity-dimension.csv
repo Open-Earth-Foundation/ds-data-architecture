@@ -21,3 +21,4 @@ crop,Crop,The crop grown,GHGI; Actions,V.3,Land review,to build,,
 nitrogen-source,Nitrogen source,"Where the nitrogen applied to soils comes from, such as urea or manure",GHGI; Actions,V.3,Land review,to build,,
 animal-type,Animal type,The kind of livestock,GHGI; Actions,V.1,Land review,to build,,
 manure-route,Manure route,"How manure is handled, such as solid storage or a digester",GHGI; Actions,V.1,Land review,to build,,
+fleet-type,Fleet type,The kind of fleet a vehicle belongs to,GHGI,II.1; II.2,Esin's GHGI Data Form Proposal (16 Dec),to build,,Only if C40 and GCoM require it: the questionnaire does not ask for it yet. Ayinawu has asked Esin whether it is required and with which values; her data form has municipal, public transport, private and commercial (18 Dec)

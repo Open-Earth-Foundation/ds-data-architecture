@@ -3,3 +3,4 @@ electricity-only-generation,Electricity-only generation,Generation of grid-suppl
 chp-generation,CHP generation,Generation of grid-supplied energy: combined heat and power plants
 heat-cold-generation,Heat/cold generation,Generation of grid-supplied energy: plants that make heat or cold
 local-renewable-generation,Local renewable generation,Generation of grid-supplied energy: local renewable generation
+other,Other,"Not in this list. What the city typed is kept with the activity, in activity_data_dimension.specified_text. Has no CRF category yet"

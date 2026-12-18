@@ -1,0 +1,101 @@
+# GHGI to Report: the values Report takes from a city's inventory, and the query for each one.
+# Format: template.yaml in this folder.
+
+provider: ghgi
+consumer: report
+status: draft
+source: https://docs.google.com/spreadsheets/d/1LKKzRUHJe8_bVWKOrnwXi9vsfA7AtuMFn8lCJ0mJc9Y
+notes: >-
+  Each query reads one inventory, :inventory_id, in its locked Ready to Report version. Amounts are t CO2e,
+  with the inventory's GWP set. CO2 means fossil CO2; biogenic CO2 is its own value, outside every total.
+  Seven data points so far; the rest come in once the source sheet is validated.
+
+values:
+
+- id: GHG-104
+  description: The latest year the inventory covers.
+  rule: The year the inventory period ends.
+  query: |
+    SELECT CAST(EXTRACT(YEAR FROM i.period_end) AS integer)
+    FROM ghgi.inventory i
+    WHERE i.id = :inventory_id
+
+- id: GHG-107
+  description: The greenhouse gases the inventory has figures for.
+  rule: Every gas that has at least one emission figure in the inventory.
+  query: |
+    SELECT STRING_AGG(DISTINCT e.greenhouse_gas, '; ' ORDER BY e.greenhouse_gas)
+    FROM ghgi.emission e
+    JOIN ghgi.activity_data a ON a.id = e.activity_data_id
+    JOIN ghgi.inventory_line l ON l.id = a.inventory_line_id
+    WHERE l.inventory_id = :inventory_id
+      AND e.greenhouse_gas IS NOT NULL
+
+- id: GHG-212
+  description: Scope 1 CO2 from commercial buildings and facilities (CRF), from GPC line I.2.1.
+  rule: Fossil CO2 on I.2.1 from activities with building type commercial, or commercial and institutional combined, or not split by building type, as in taxonomies/ghgi/gpc-to-crf.csv.
+  query: |
+    SELECT SUM(e.co2e_amount)
+    FROM ghgi.emission e
+    JOIN ghgi.activity_data a ON a.id = e.activity_data_id
+    JOIN ghgi.inventory_line l ON l.id = a.inventory_line_id
+    LEFT JOIN ghgi.activity_data_dimension d
+      ON d.activity_data_id = a.id AND d.dimension = 'building-type'
+    WHERE l.inventory_id = :inventory_id
+      AND l.gpc_reference_number = 'I.2.1'
+      AND e.greenhouse_gas = 'co2' AND e.carbon_type = 'fossil' AND e.ghg_direction = 'emission'
+      AND (d.value IS NULL
+           OR d.value IN ('commercial-buildings', 'commercial-and-institutional-buildings-combined'))
+
+- id: GHG-223
+  description: Scope 1 CO2 from institutional buildings and facilities (CRF), from GPC line I.2.1.
+  rule: Fossil CO2 on I.2.1 from activities with building type institutional, municipal public or non-municipal public. Whether street lighting counts here is open in the source sheet.
+  status: open
+  query: |
+    SELECT SUM(e.co2e_amount)
+    FROM ghgi.emission e
+    JOIN ghgi.activity_data a ON a.id = e.activity_data_id
+    JOIN ghgi.inventory_line l ON l.id = a.inventory_line_id
+    JOIN ghgi.activity_data_dimension d
+      ON d.activity_data_id = a.id AND d.dimension = 'building-type'
+    WHERE l.inventory_id = :inventory_id
+      AND l.gpc_reference_number = 'I.2.1'
+      AND e.greenhouse_gas = 'co2' AND e.carbon_type = 'fossil' AND e.ghg_direction = 'emission'
+      AND d.value IN ('institutional-buildings', 'municipal-public-buildings', 'non-municipal-public-buildings')
+
+- id: GHG-2268
+  description: Scope 1 CO2 from electricity-only generation of grid-supplied energy (CRF), from GPC line I.4.4.
+  rule: Fossil CO2 on I.4.4 from activities with generation type electricity-only generation.
+  query: |
+    SELECT SUM(e.co2e_amount)
+    FROM ghgi.emission e
+    JOIN ghgi.activity_data a ON a.id = e.activity_data_id
+    JOIN ghgi.inventory_line l ON l.id = a.inventory_line_id
+    JOIN ghgi.activity_data_dimension d
+      ON d.activity_data_id = a.id AND d.dimension = 'generation-type'
+    WHERE l.inventory_id = :inventory_id
+      AND l.gpc_reference_number = 'I.4.4'
+      AND e.greenhouse_gas = 'co2' AND e.carbon_type = 'fossil' AND e.ghg_direction = 'emission'
+      AND d.value = 'electricity-only-generation'
+
+- id: GHG-2314
+  description: Biogenic CO2 across the whole inventory, kept out of every total.
+  rule: Biogenic CO2 on every line of the inventory.
+  query: |
+    SELECT SUM(e.co2e_amount)
+    FROM ghgi.emission e
+    JOIN ghgi.activity_data a ON a.id = e.activity_data_id
+    JOIN ghgi.inventory_line l ON l.id = a.inventory_line_id
+    WHERE l.inventory_id = :inventory_id
+      AND e.greenhouse_gas = 'co2' AND e.carbon_type = 'biogenic' AND e.ghg_direction = 'emission'
+
+- id: GHG-2304
+  description: Why lines have no figure, from their notation keys.
+  rule: 'Each line''s notation key and its reason, joined into one text, such as "I.2.3 NE: not estimated, no data".'
+  query: |
+    SELECT STRING_AGG(l.gpc_reference_number || ' ' || UPPER(k.notation_key) || ': ' || k.reason, '; '
+                      ORDER BY l.gpc_reference_number)
+    FROM ghgi.activity_data_notation_key k
+    JOIN ghgi.activity_data a ON a.id = k.activity_data_id
+    JOIN ghgi.inventory_line l ON l.id = a.inventory_line_id
+    WHERE l.inventory_id = :inventory_id

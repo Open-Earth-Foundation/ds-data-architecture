@@ -11,7 +11,7 @@
     "validate": "likec4 validate .",
     "build": "npm run validate && npm run build:map && npm run build:erd",
     "build:map": "likec4 build . -o dist --output-single-file --use-hash-history --base ./ --title \"GCoM DS data architecture\" --theme light",
-    "build:erd": "liam erd build --input '../schema/{audit-sourcing,reference}.sql' --format postgres --output-dir dist/erd && liam erd build --input '../schema/audit-*.sql' --format postgres --output-dir dist/erd/audit && liam erd build --input '../schema/{audit-sourcing,ghgi}.sql' --format postgres --output-dir dist/erd/ghgi && liam erd build --input ../schema/system.sql --format postgres --output-dir dist/erd/system",
+    "build:erd": "node erd-names.mjs && liam erd build --input 'dist/sql/{audit-sourcing,reference}.sql' --format postgres --output-dir dist/erd && liam erd build --input 'dist/sql/audit-*.sql' --format postgres --output-dir dist/erd/audit && liam erd build --input 'dist/sql/{audit-sourcing,ghgi}.sql' --format postgres --output-dir dist/erd/ghgi && liam erd build --input dist/sql/system.sql --format postgres --output-dir dist/erd/system",
     "preview": "npm run build && python3 -m http.server 8000 --directory dist"
   },
   "devDependencies": {

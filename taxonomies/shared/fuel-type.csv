@@ -59,3 +59,4 @@ electricity,Electricity,Electricity from the grid,supplied
 district-heating,District heating,Heat bought from a district heating network,supplied
 district-cooling,District cooling,Cooling bought from a district cooling network,supplied
 solar-and-other-renewables-made-on-site,Solar and other renewables made on site,"Energy made where it is used, such as rooftop solar or solar water heating",made on site
+other,Other,"Not in this list. What the city typed is kept with the activity, in activity_data_dimension.specified_text",

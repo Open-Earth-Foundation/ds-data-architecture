@@ -67,7 +67,7 @@ CREATE TABLE ghgi.global_warming_potential (
 );
 
 COMMENT ON TABLE ghgi.global_warming_potential IS 'Sourced. Concept: Global warming potential. How much one tonne of a gas warms the atmosphere compared with one tonne of CO2, as an IPCC assessment report publishes it. Held by the global API. Its own table, not a parameter: a parameter is matched to activities, while an inventory picks one GWP set and it applies to every emission in it (decision, 16 Dec).';
-COMMENT ON COLUMN ghgi.global_warming_potential.gwp_set IS 'Taxonomy: GWP set, the assessment report it comes from. The inventory picks one in inventory.gwp_set. Values: AR4, AR5, AR6.';
+COMMENT ON COLUMN ghgi.global_warming_potential.gwp_set IS 'Taxonomy: GWP set, the assessment report it comes from. The inventory picks one in inventory.gwp_set. Values: SAR, TAR, AR4, AR5, AR6.';
 COMMENT ON COLUMN ghgi.global_warming_potential.greenhouse_gas IS 'Taxonomy: Greenhouse gas. Values: CO2, CH4, N2O, HFCs, PFCs, SF6, NF3.';
 COMMENT ON COLUMN ghgi.global_warming_potential.carbon_type IS 'Taxonomy: Carbon type. Only where the report gives fossil and biogenic apart, such as CH4 in AR6. Values: Fossil, Biogenic.';
 COMMENT ON COLUMN ghgi.global_warming_potential.time_horizon IS 'Taxonomy: GWP time horizon. Values: 20 years, 100 years.';
@@ -127,9 +127,9 @@ CREATE TABLE ghgi.inventory (
 COMMENT ON TABLE ghgi.inventory IS 'Versioned. Concept: Inventory. A city''s account of the greenhouse gases emitted by activities in or linked to its boundary, for one period, following the GPC. Its versions are in inventory_version. A city has one inventory for each reporting period: its inventories ordered by period are its series, and the previous inventory is the latest earlier one, so it is not stored (decision, 15 Dec).';
 COMMENT ON COLUMN ghgi.inventory.city_record_id IS 'Concept: City record (System). No foreign key: owned by core-identity.';
 COMMENT ON COLUMN ghgi.inventory.period_start IS 'The span the inventory covers, usually one calendar year. A period is start and end dates on the record, not its own table.';
-COMMENT ON COLUMN ghgi.inventory.gwp_set IS 'Taxonomy: GWP set. One set for all the inventory''s emissions, picked when it is made; every emission takes its GWP from it (ghgi.global_warming_potential). Values: AR4, AR5, AR6.';
+COMMENT ON COLUMN ghgi.inventory.gwp_set IS 'Taxonomy: GWP set. One set for all the inventory''s emissions, picked when it is made; every emission takes its GWP from it (ghgi.global_warming_potential). Values: SAR, TAR, AR4, AR5, AR6.';
 COMMENT ON COLUMN ghgi.inventory.gpc_reporting_level IS 'Taxonomy: GPC reporting level. Empty for a city reporting only to GCoM. Values: BASIC, BASIC+.';
-COMMENT ON COLUMN ghgi.inventory.crf_reporting_level IS 'Taxonomy: CRF reporting level. Chosen by the city. Values: Simplified, Complete.';
+COMMENT ON COLUMN ghgi.inventory.crf_reporting_level IS 'Taxonomy: CRF reporting level. Optional, and stays on the inventory for now. OPEN: C40 and GCoM have not decided that a city picks a CRF route at all; the current direction is that setup asks only the GPC level and the system shows which CRF level the inventory meets, worked out from what is filled in (Ayinawu, 18 Dec). Values: Simplified, Complete.';
 COMMENT ON COLUMN ghgi.inventory.city_indicator_id IS 'The population the inventory uses: one version of the city''s population in reference.city_indicator, pinned so a later version does not change it (decision, 15 Dec). No foreign key: owned by Reference data.';
 COMMENT ON COLUMN ghgi.inventory.city_boundary_id IS 'The boundary the inventory covers: one version of the city''s boundary in reference.city_boundary, pinned. Its land area comes with it. No foreign key: owned by Reference data.';
 COMMENT ON COLUMN ghgi.inventory.boundary_against_jurisdiction IS 'Taxonomy: Boundary against jurisdiction. Values: Same, Smaller, Larger, Partial.';
@@ -236,12 +236,14 @@ CREATE TABLE ghgi.activity_data_dimension (
   activity_data_id uuid NOT NULL REFERENCES ghgi.activity_data (id),
   dimension text NOT NULL,
   value text NOT NULL,
+  specified_text text,
   PRIMARY KEY (activity_data_id, dimension)
 );
 
 COMMENT ON TABLE ghgi.activity_data_dimension IS 'Versioned, with the inventory. Activity data Has Activity dimension: one value for each dimension the activity is split by, such as fuel type: diesel oil. A dimension with no row means the activity is not split by it (decision, 15 Dec). Within a line, a dimension is split on every activity or on none. Replaces CityCatalyst''s activityData JSON.';
 COMMENT ON COLUMN ghgi.activity_data_dimension.dimension IS 'The dimension, one of the taxonomies in taxonomies/dimensions.csv, such as fuel-type, building-type or generation-type.';
 COMMENT ON COLUMN ghgi.activity_data_dimension.value IS 'A value id from that dimension''s taxonomy, such as diesel-oil.';
+COMMENT ON COLUMN ghgi.activity_data_dimension.specified_text IS 'What the city typed for "Other, please specify", such as a fuel the list does not have. The value is then other. Empty otherwise (decision, 17 Dec).';
 
 CREATE TABLE ghgi.activity_data_notation_key (
   activity_data_id uuid PRIMARY KEY REFERENCES ghgi.activity_data (id),

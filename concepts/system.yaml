@@ -3,7 +3,7 @@
 # of 16 Dec 2026. Stored as in schema/system.sql.
 # Role, user type, permission action, scope level and application are lists, in
 # taxonomies/system/. A role's permissions are written in the code, not stored (system-35).
-# Every concept here is a list we keep: none is sourced or versioned.
+# Every concept here is current state: none is sourced or versioned.
 
 groups:
 - id: cities
