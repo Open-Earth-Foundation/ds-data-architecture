@@ -58,7 +58,7 @@ Views are grouped into folders. Open them from the menu at the top left of the m
 | 1. System | 1. Overview | The three sources of data and the DS, one box each |
 | 1. System | 2. End to end | The whole journey, left to right: data sources; historical extracts and city uploads landing in S3, processed, and loaded through each Plan app's API; Shared services (Reference data and core-identity), which every app uses; each Plan app with its own database and API, Report with its Records API and reporting database, then Monitor with its own database and API |
 | 1. System | 3. Third-party data | How global and country datasets are landed, modelled and served, including restricted and confidential data |
-| 2. Data concepts | 1. Reference data | The Reference data concepts and how they relate. Colour shows the audit type: blue for a list we keep, green for sourced, amber for versioned. Dataset release, from Audit, shows where sourced values come from |
+| 2. Data concepts | 1. Reference data | The Reference data concepts and how they relate. Colour shows the audit type: blue for current state, green for sourced, amber for versioned. Dataset release, from Audit, shows where sourced values come from |
 | 2. Data concepts | 2. Audit | How every value is stamped: how a city's work changed (record, version, change log) and where a value came from (publisher, dataset, release), with the taxonomies each picks from. The inputs a value comes by are on the system map, not here |
 | 2. Data concepts | 3. GHGI | The inventory, from lines to activities to notation keys and emissions, with the parameters it uses, and the standards of published parameters and global warming potentials. Colour shows the audit type, as on every concept view. Concepts from Reference data and Audit sit in their own domain's frame. A dashed line is a calculation input |
 
@@ -102,7 +102,7 @@ To learn the format, see [likec4.dev](https://likec4.dev/).
 Run `npm run build` from this folder. This validates the model, writes the map to
 `dist/index.html` as a self-contained page, and writes the schema diagrams: the schema,
 from `../schema/audit-sourcing.sql` and `reference.sql`, to `dist/erd/`, and the audit blueprint,
-from `audit-sourcing.sql` and `audit-versioning.sql`, to `dist/erd/audit/`, GHGI, from `audit-sourcing.sql` and `ghgi.sql`, to `dist/erd/ghgi/`, and System and identity, from `system.sql`, to `dist/erd/system/`. Relative asset paths and hash navigation
+from `audit-sourcing.sql` and `audit-versioning.sql`, to `dist/erd/audit/`, GHGI, from `audit-sourcing.sql` and `ghgi.sql`, to `dist/erd/ghgi/`, System and identity, from `system.sql`, to `dist/erd/system/`. Before that, `erd-names.mjs` copies the schema files into `dist/sql`, writing each table as `"schema.table"`, such as `"ghgi.emission"`, so the diagrams show which schema a table belongs to: Liam drops schema names otherwise. The SQL files in `schema/` stay as they are. Relative asset paths and hash navigation
 let the map work under the repository's GitHub Pages path and keep view links usable
 on refresh. Generated output is ignored by git.
 

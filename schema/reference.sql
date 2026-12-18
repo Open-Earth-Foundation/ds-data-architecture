@@ -2,8 +2,8 @@
 -- The places, and the facts about them, that every app describes its data against. Built from the Reference Data and Audit concept model sheets (14 Dec)
 -- and the decisions of 15 Dec. Comments name the concept each table comes from. OPEN marks what is not decided.
 --
--- Each table follows one of the audit types in audit-versioning.sql, sourced or versioned, or is a list we keep
--- ourselves, with only created_at and updated_at.
+-- Each table follows one of the audit types in audit-versioning.sql, sourced or versioned, or is current state
+-- (changed in place, no history), with only created_at and updated_at.
 
 CREATE SCHEMA IF NOT EXISTS reference;
 
@@ -20,7 +20,7 @@ CREATE TABLE reference.location (
   updated_at timestamptz NOT NULL DEFAULT now()
 );
 
-COMMENT ON TABLE reference.location IS 'Concept: Location. A list we keep ourselves: the DS''s own list of places, one id per place, at a level such as a city, a country or a grid cell (decision, 15 Dec).  Its shape is in location_boundary and what each source calls it in location_identifier. Which networks a city belongs to is in System and identity, not here (decision, 16 Dec). A new source adds identifiers, not locations. A city is a location with spatial granularity city: there is no separate city table.';
+COMMENT ON TABLE reference.location IS 'Concept: Location. Current state: the DS''s own list of places, one id per place, at a level such as a city, a country or a grid cell (decision, 15 Dec).  Its shape is in location_boundary and what each source calls it in location_identifier. Which networks a city belongs to is in System and identity, not here (decision, 16 Dec). A new source adds identifiers, not locations. A city is a location with spatial granularity city: there is no separate city table.';
 COMMENT ON COLUMN reference.location.spatial_granularity IS 'Taxonomy: Spatial granularity. Values: City, Subnational, Country, World region, Global, Custom boundary, Point, Grid cell.';
 COMMENT ON COLUMN reference.location.parent_location_id IS 'The location at the next administrative level up.';
 COMMENT ON COLUMN reference.location.coordinate IS 'Latitude and longitude, for a point or a grid cell.';

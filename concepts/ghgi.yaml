@@ -57,7 +57,7 @@ concepts:
     phase: mvp
   - id: crf-reporting-level
     name: CRF reporting level
-    description: The CRF level the city reports at.
+    description: The CRF level the city reports at. Optional: whether a city picks it, or it is worked out from what is filled in, is not decided (Ayinawu, 18 Dec).
     example: Complete
     type: taxonomy
     taxonomy: crf-reporting-level
@@ -206,6 +206,13 @@ concepts:
     example: 'Fuel type: natural gas'
     type: taxonomy
     taxonomy: activity-dimension
+    cardinality: many
+    phase: mvp
+  - id: specified-text
+    name: Specified text
+    description: What the city typed when it picked Other for a dimension.
+    example: 'Fuel type: Other, specified as waste cooking oil'
+    type: text
     cardinality: many
     phase: mvp
   - id: data-quality

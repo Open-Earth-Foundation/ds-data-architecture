@@ -32,7 +32,7 @@ npm run dev       # the map, updating as you save
 npm run preview   # the whole site, schema diagram included, at http://localhost:8000
 ```
 
-The build validates the map and writes the site to `site/dist/`: the map at `index.html`, the schema diagrams at `erd/` (Reference data), `erd/audit/` (the audit blueprint), `erd/ghgi/` (GHGI) and `erd/system/` (System and identity). See [site setup](site/README.md#publishing) for the one-time GitHub Pages configuration.
+The build validates the map and writes the site to `site/dist/`: the map at `index.html`, the schema diagrams at `erd/` (Reference data), `erd/audit/` (the audit blueprint), `erd/ghgi/` (GHGI), and `erd/system/` (System and identity). See [site setup](site/README.md#publishing) for the one-time GitHub Pages configuration.
 
 ## Workflow
 

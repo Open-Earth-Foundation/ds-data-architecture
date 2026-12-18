@@ -1,4 +1,6 @@
 id,value,meaning
+sar,SAR,"IPCC Second Assessment Report, 100-year values. For historic inventories reported with it"
+tar,TAR,"IPCC Third Assessment Report, 100-year values. For historic inventories reported with it"
 ar4,AR4,"IPCC Fourth Assessment Report, 100-year values"
 ar5,AR5,"IPCC Fifth Assessment Report, 100-year values"
 ar6,AR6,"IPCC Sixth Assessment Report, 100-year values"

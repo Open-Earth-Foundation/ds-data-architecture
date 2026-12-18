@@ -55,11 +55,12 @@ Ids are stable. Once something has an id, it keeps it: an id is never renumbered
 
 - The schema is the logical model (see `schema/README.md`). Every table's comment names its concept and its behaviour. Every column's comment names what it holds.
 - A table for something that only exists as part of another thing takes its owner's name first: `location_boundary`, `location_identifier`. A table for something that stands on its own keeps its own name: `indicator_value`. Concepts keep their plain names, such as Boundary; the prefix is only for tables.
+- Every activity dimension list has an Other value. An activity that picks it keeps what the city typed in `activity_data_dimension.specified_text` (decision, 17 Dec).
 - A column named after a taxonomy holds a value id from that taxonomy in `taxonomies/`. Its comment lists the allowed values, so they show in the schema diagram. A taxonomy whose values carry properties other tables need, such as an indicator's unit, also gets its own table in the schema; its values stay in `taxonomies/`.
 - An id that points to another app (city record, location, user account) has no foreign key, because each app owns its own data.
 - A period is a start date and an end date on the record that needs it, not its own table.
 - Where a city can choose or override shared data, such as population or its boundary, there are two tables: a sourced one holding every value from every release, and a versioned one per city holding the value it uses. Each version either points to a sourced value or holds the city's own.
-- Each table says its audit type in its comment: sourced (where a value came from: every release kept side by side, insert only, each row has a `release_id`) or versioned (how a city's work changed: one current version, a new version for every change, older versions kept, a locked version never changes). Lists we keep ourselves, such as locations and taxonomies, have no audit type and only carry `created_at` and `updated_at`.
+- Each table says its audit type in its comment: sourced (where a value came from: every release kept side by side, insert only, each row has a `release_id`) or versioned (how a city's work changed: one current version, a new version for every change, older versions kept, a locked version never changes). Current-state tables, such as locations and the taxonomy tables, are changed in place with no history: they have no audit type and only carry `created_at` and `updated_at`.
 - Every sourced row carries `release_id` (the release it came from, part of the row's unique key) and `loaded_at`, as drawn in `audit_template.sourced_row`.
 
 The minimum behind a sourced value:

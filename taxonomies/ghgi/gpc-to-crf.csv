@@ -6,22 +6,22 @@ I.2.1,commercial-buildings-and-facilities,building-type,commercial-buildings,,dr
 I.2.1,institutional-buildings-and-facilities,building-type,institutional-buildings,,draft
 I.2.1,institutional-buildings-and-facilities,building-type,municipal-public-buildings,"Public-sector, closest to Institutional. Esin, Hono to confirm.",open
 I.2.1,institutional-buildings-and-facilities,building-type,non-municipal-public-buildings,"Public-sector, closest to Institutional. Esin, Hono to confirm.",open
-I.2.1,institutional-buildings-and-facilities,building-type,street-lighting,"The CRF has no lighting row. Weakest of the seven. Esin, Hono to confirm.",open
-I.2.1,commercial-buildings-and-facilities,building-type,commercial-and-institutional-buildings-combined,"Institutional marked IE, naming Commercial. Esin to confirm for the Complete level.",open
+I.2.1,institutional-buildings-and-facilities,building-type,street-lighting,"From Esin's mapping, waiting for her confirmation (Ayinawu, 18 Dec). The CRF has no lighting row.",open
+I.2.1,commercial-buildings-and-facilities,building-type,commercial-and-institutional-buildings-combined,"From Esin's mapping, waiting for her confirmation (Ayinawu, 18 Dec). Institutional marked IE with a reason, and the line it is counted in (Commercial) held in GHGI. Esin's GHGI Data Form Proposal (16 Dec) has Commercial and Institutional as separate blocks, each with a notation key row and a reason, which fits this.",open
 I.2.1,commercial-buildings-and-facilities,,,"Not split: no building type on the activity. Institutional marked IE, naming Commercial. Handled like combined.",open
 I.2.2,commercial-buildings-and-facilities,building-type,commercial-buildings,,draft
 I.2.2,institutional-buildings-and-facilities,building-type,institutional-buildings,,draft
 I.2.2,institutional-buildings-and-facilities,building-type,municipal-public-buildings,"Public-sector, closest to Institutional. Esin, Hono to confirm.",open
 I.2.2,institutional-buildings-and-facilities,building-type,non-municipal-public-buildings,"Public-sector, closest to Institutional. Esin, Hono to confirm.",open
-I.2.2,institutional-buildings-and-facilities,building-type,street-lighting,"The CRF has no lighting row. Weakest of the seven. Esin, Hono to confirm.",open
-I.2.2,commercial-buildings-and-facilities,building-type,commercial-and-institutional-buildings-combined,"Institutional marked IE, naming Commercial. Esin to confirm for the Complete level.",open
+I.2.2,institutional-buildings-and-facilities,building-type,street-lighting,"From Esin's mapping, waiting for her confirmation (Ayinawu, 18 Dec). The CRF has no lighting row.",open
+I.2.2,commercial-buildings-and-facilities,building-type,commercial-and-institutional-buildings-combined,"From Esin's mapping, waiting for her confirmation (Ayinawu, 18 Dec). Institutional marked IE with a reason, and the line it is counted in (Commercial) held in GHGI. Esin's GHGI Data Form Proposal (16 Dec) has Commercial and Institutional as separate blocks, each with a notation key row and a reason, which fits this.",open
 I.2.2,commercial-buildings-and-facilities,,,"Not split: no building type on the activity. Institutional marked IE, naming Commercial. Handled like combined.",open
 I.2.3,commercial-buildings-and-facilities,building-type,commercial-buildings,,draft
 I.2.3,institutional-buildings-and-facilities,building-type,institutional-buildings,,draft
 I.2.3,institutional-buildings-and-facilities,building-type,municipal-public-buildings,"Public-sector, closest to Institutional. Esin, Hono to confirm.",open
 I.2.3,institutional-buildings-and-facilities,building-type,non-municipal-public-buildings,"Public-sector, closest to Institutional. Esin, Hono to confirm.",open
-I.2.3,institutional-buildings-and-facilities,building-type,street-lighting,"The CRF has no lighting row. Weakest of the seven. Esin, Hono to confirm.",open
-I.2.3,commercial-buildings-and-facilities,building-type,commercial-and-institutional-buildings-combined,"Institutional marked IE, naming Commercial. Esin to confirm for the Complete level.",open
+I.2.3,institutional-buildings-and-facilities,building-type,street-lighting,"From Esin's mapping, waiting for her confirmation (Ayinawu, 18 Dec). The CRF has no lighting row.",open
+I.2.3,commercial-buildings-and-facilities,building-type,commercial-and-institutional-buildings-combined,"From Esin's mapping, waiting for her confirmation (Ayinawu, 18 Dec). Institutional marked IE with a reason, and the line it is counted in (Commercial) held in GHGI. Esin's GHGI Data Form Proposal (16 Dec) has Commercial and Institutional as separate blocks, each with a notation key row and a reason, which fits this.",open
 I.2.3,commercial-buildings-and-facilities,,,"Not split: no building type on the activity. Institutional marked IE, naming Commercial. Handled like combined.",open
 I.3.1,industrial-buildings-and-facilities,,,"ETS coverage (GHG-2309) is a Yes/No data point on this row. Esin to confirm the rule (Report model, Contract rules GR-09).",draft
 I.3.2,industrial-buildings-and-facilities,,,,draft
@@ -29,10 +29,10 @@ I.3.3,industrial-buildings-and-facilities,,,,draft
 I.4.1,energy-industries,,,"Auxiliary use in energy industries, not generation supplied to the grid (I.4.4).",draft
 I.4.2,energy-industries,,,"Auxiliary use in energy industries, not generation supplied to the grid (I.4.4).",draft
 I.4.3,energy-industries,,,"Auxiliary use in energy industries, not generation supplied to the grid (I.4.4).",draft
-I.4.4,electricity-only-generation,generation-type,electricity-only-generation,"The line's figure is the sum of its generation types. Generation type is an activity dimension, not a breakdown row (decision, 15 Dec).",open
-I.4.4,chp-generation,generation-type,chp-generation,"The line's figure is the sum of its generation types. Generation type is an activity dimension, not a breakdown row (decision, 15 Dec).",open
-I.4.4,heat-cold-generation,generation-type,heat-cold-generation,"The line's figure is the sum of its generation types. Generation type is an activity dimension, not a breakdown row (decision, 15 Dec).",open
-I.4.4,local-renewable-generation,generation-type,local-renewable-generation,"The line's figure is the sum of its generation types. Generation type is an activity dimension, not a breakdown row (decision, 15 Dec). The CityCatalyst export gives this row no GPC number.",open
+I.4.4,electricity-only-generation,generation-type,electricity-only-generation,"The line's figure is the sum of its generation types. The generation types are tracked in Open questions: Generation types in CRF. Esin's GHGI Data Form Proposal (16 Dec) has one block for each generation type with Scope 1 only, and a total block that adds them up. It also adds a row for plants the city owns outside the boundary, which has no GPC line and no data point yet. Generation type is an activity dimension, not a breakdown row (decision, 15 Dec).",open
+I.4.4,chp-generation,generation-type,chp-generation,"The line's figure is the sum of its generation types. The generation types are tracked in Open questions: Generation types in CRF. Esin's GHGI Data Form Proposal (16 Dec) has one block for each generation type with Scope 1 only, and a total block that adds them up. It also adds a row for plants the city owns outside the boundary, which has no GPC line and no data point yet. Generation type is an activity dimension, not a breakdown row (decision, 15 Dec).",open
+I.4.4,heat-cold-generation,generation-type,heat-cold-generation,"The line's figure is the sum of its generation types. The generation types are tracked in Open questions: Generation types in CRF. Esin's GHGI Data Form Proposal (16 Dec) has one block for each generation type with Scope 1 only, and a total block that adds them up. It also adds a row for plants the city owns outside the boundary, which has no GPC line and no data point yet. Generation type is an activity dimension, not a breakdown row (decision, 15 Dec).",open
+I.4.4,local-renewable-generation,generation-type,local-renewable-generation,"The line's figure is the sum of its generation types. The generation types are tracked in Open questions: Generation types in CRF. Esin's GHGI Data Form Proposal (16 Dec) has one block for each generation type with Scope 1 only, and a total block that adds them up. It also adds a row for plants the city owns outside the boundary, which has no GPC line and no data point yet. The CityCatalyst export gives this row no GPC number. Generation type is an activity dimension, not a breakdown row (decision, 15 Dec).",open
 I.4.4,,,,"Not split: a figure with no generation type has no CRF row of its own. Esin to confirm whether the CRF takes it, or the type is required at some levels.",open
 I.5.1,agriculture,,,,draft
 I.5.2,agriculture,,,,draft
@@ -40,14 +40,14 @@ I.5.3,agriculture,,,,draft
 I.6.1,non-specified-sources,,,,draft
 I.6.2,non-specified-sources,,,,draft
 I.6.3,non-specified-sources,,,,draft
-I.7.1,fugitive-emissions-coal,,,Coal. The DS questionnaire splits coal from oil and gas; the CityCatalyst export has one Fugitive row. Esin to confirm.,draft
-I.8.1,fugitive-emissions-oil-and-gas,,,Oil and gas. Same as I.7.1.,draft
-II.1.1,on-road,,,,draft
-II.1.2,on-road,,,,draft
-II.1.3,on-road,,,,draft
-II.2.1,rail,,,,draft
-II.2.2,rail,,,,draft
-II.2.3,rail,,,,draft
+I.7.1,fugitive-emissions-coal,,,"Coal. The DS questionnaire splits coal from oil and gas; the CityCatalyst export has one Fugitive row. Esin to confirm. Esin's GHGI Data Form Proposal (16 Dec) keeps coal and oil and gas as separate blocks, so both categories stand.",draft
+I.8.1,fugitive-emissions-oil-and-gas,,,"Oil and gas. Same as I.7.1. The form keeps the N2O cell for it (GHG-258), which the questionnaire leaves out.",draft
+II.1.1,on-road,,,"Esin's GHGI Data Form Proposal (16 Dec) has cells for emissions by fleet type for On-road, with no data point. The questionnaire does not ask for it (Open questions: Fleet type).",draft
+II.1.2,on-road,,,"Esin's GHGI Data Form Proposal (16 Dec) has cells for emissions by fleet type for On-road, with no data point. The questionnaire does not ask for it (Open questions: Fleet type).",draft
+II.1.3,on-road,,,"Esin's GHGI Data Form Proposal (16 Dec) has cells for emissions by fleet type for On-road, with no data point. The questionnaire does not ask for it (Open questions: Fleet type).",draft
+II.2.1,rail,,,"Esin's GHGI Data Form Proposal (16 Dec) has cells for emissions by fleet type for Rail, with no data point. The questionnaire does not ask for it (Open questions: Fleet type).",draft
+II.2.2,rail,,,"Esin's GHGI Data Form Proposal (16 Dec) has cells for emissions by fleet type for Rail, with no data point. The questionnaire does not ask for it (Open questions: Fleet type).",draft
+II.2.3,rail,,,"Esin's GHGI Data Form Proposal (16 Dec) has cells for emissions by fleet type for Rail, with no data point. The questionnaire does not ask for it (Open questions: Fleet type).",draft
 II.3.1,waterborne-navigation,,,,draft
 II.3.2,waterborne-navigation,,,,draft
 II.3.3,waterborne-navigation,,,,draft
