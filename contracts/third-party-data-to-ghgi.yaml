@@ -1,0 +1,26 @@
+# Third-party data to GHGI: what GHGI can rely on from Data Products.
+# Format: template.yaml in this folder, with one difference: the provider is Data Products, whose tables
+# are not in schema/. Each value is served by an API model in data-products, and that model's spec
+# (columns, units, tests, version) is the detailed contract. This file lists the values and points there,
+# so the detail lives in one place.
+
+provider: third-party-data
+consumer: ghgi
+status: draft
+source: data-products, models/api (not built yet)
+notes: >-
+  Data Products serves third-party data through a read-only API. Every value carries the release it came
+  from (reference.dataset_release). The two sides share meaning, not table layout: the same taxonomy ids,
+  dataset ids and release rules. API models are versioned: adding a column is allowed, any other change
+  is a new version, served side by side until the old one's deprecation date.
+
+values:
+- id: activity-data
+  description: Activity data for a city, by GPC line and activity dimensions, such as fuel burned by vehicle class.
+  rule: Read from the Data Products API model for activity data, one release at a time.
+  status: open
+
+- id: emission-factor
+  description: Emission factors and other parameters a method uses, for a place and a period.
+  rule: Read from the Data Products API model for parameters, one release at a time.
+  status: open

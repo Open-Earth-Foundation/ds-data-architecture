@@ -69,7 +69,7 @@ To keep End to end readable, historical data and third-party data each send one 
 ## Data flows
 
 - **City uploads** land in S3 and go through core-ingest: one pipeline for every file, structured or PDF. Each Plan app has its own adapter, which writes through the app's API. Only the GHGI adapter works today: CRVA's stops at a review draft, and Actions has none yet. PDF extraction happens inside the adapters.
-- **Third-party data** has its own platform: S3 landing, a raw and modelled database, and the global API. The Plan apps read the API directly. It does not go through core-ingest.
+- **Third-party data** is provided by Data Products, OEF's own platform: S3 landing, a pipeline that models the releases into its own database, and the Data Products API. The Plan apps read the API directly, under a contract kept in data-products. It does not go through core-ingest.
   - Country datasets are classed public, restricted or confidential. Public and restricted land in the same S3, with the tag following the dataset; restricted data is served only to DS apps.
   - Confidential data would land and be processed in the host country, with only aggregates flowing on. We would rather avoid this case by asking for data at a coarser resolution.
 - **Each Plan app** (GHGI, CRVA, Actions) has its own API and database. A city's working data stays there. The API serves two things: working data, drafts included, to other Plan apps (Actions plans against GHGI and CRVA drafts), and only the frozen Ready to Report version to Report.
@@ -85,7 +85,7 @@ To keep End to end readable, historical data and third-party data each send one 
 | Path | Domains | Status |
 | :-- | :-- | :-- |
 | City uploads (core-ingest) | GHGI, CRVA, Actions (MVP) | GHGI works. CRVA stops at review. No Actions adapter yet |
-| Third-party data (global API) | GHGI, Actions. CRVA to confirm | GHGI and Actions known |
+| Third-party data (Data Products API) | GHGI, Actions. CRVA to confirm | GHGI and Actions known |
 | Historical: inventory files (core-ingest bulk) | GHGI | Being tested with CDP-ICLEI files |
 | Historical: questionnaire answers (extract and remap) | GHGI, CRVA, Actions, Report responses, maybe Monitor | Proposal. One extract and one remap, each value routed to its domain |
 

@@ -6,7 +6,7 @@
 
 This folder describes the data as one picture, across all the systems that hold it: tables, their key columns and the links between them. It is what the systems are built from, and what reviewers look at.
 
-It is not the physical model. The physical model is the actual tables in each system, with indexes, constraints and migrations, and it lives with that system's code: the global API's in its repository, each app's in its own. It can split, merge or rename what is here, as long as it keeps the same meaning. Which system holds each table, such as the global API, Reference data or an app, is decided with the physical design.
+It is not the physical model. The physical model is the actual tables in each system, with indexes, constraints and migrations, and it lives with that system's code: Data Products' in data-products, each app's in its own repository. It can split, merge or rename what is here, as long as it keeps the same meaning. Which system holds each table, such as Data Products, Reference data or an app, is decided with the physical design.
 
 The files are written as PostgreSQL, because it is precise and the schema diagrams can read it. They are not meant to be run as they are.
 

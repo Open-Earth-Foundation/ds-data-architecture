@@ -10,6 +10,7 @@ Contracts use our own small YAML format. It holds the same content as the [Open 
 |---|---|
 | `template.yaml` | How to write a contract: the fields we use, in order |
 | `ghgi-to-report.yaml` | GHGI to Report: a first set of seven data points, from Stefania's mapping (draft) |
+| `third-party-data-to-ghgi.yaml` | Third-party data to GHGI: what GHGI can rely on from Data Products. Lists the values and points to the API models in data-products, where the detail lives (draft) |
 
 The conventions every contract follows are in `conventions.md`, under Contracts.
 

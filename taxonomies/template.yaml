@@ -13,11 +13,11 @@ dimension:
   publisher:    # who publishes the list: IPCC 2006 Guidelines. OEF for a list we made
   version:      # the publisher's version, such as v1.1 for the GPC. For a list we made, a number
                 # that goes up by one whenever a value is added or a meaning changes: 1
-  file:         # its values file, in the folder of the apps that use it: shared/fuel-type.csv.
+  file:         # its values file, in the folder of the apps that use it: shared/fuel_type.csv.
                 # shared/ when more than one app uses it, otherwise the app's own folder, such as ghgi/
 
 # ---------------------------------------------------------------------------
-# A row of a values file, such as fuel-type.csv
+# A row of a values file, such as fuel_type.csv
 # ---------------------------------------------------------------------------
 value:
   id:           # the value in lowercase, words joined by hyphens: crude-oil. Where the publisher already
@@ -25,11 +25,11 @@ value:
   value:        # the value as its source writes it: Crude oil
   meaning:      # optional. What it means, where the source says: Unrefined petroleum
   # A taxonomy whose values carry properties adds a column for each, after meaning.
-  # ghgi-method.csv adds kind (methodology, or direct-measure when the city enters the emissions itself)
+  # ghgi_method.csv adds kind (methodology, or direct-measure when the city enters the emissions itself)
   # and gpc_reference_number (the GPC lines the method applies to, as taxonomy ids, separated by "; ").
 
 # ---------------------------------------------------------------------------
-# A row of a mapping, such as gpc-to-crf.csv
+# A row of a mapping, such as gpc_to_crf.csv
 # A mapping links the values of two taxonomies. It is named <from>-to-<to>.csv, and is not listed in dimensions.csv.
 # ---------------------------------------------------------------------------
 mapping:
@@ -43,5 +43,5 @@ mapping:
   status:       # draft, or open where the mapping is not settled
 
 # Values come from the Values tab of the concept model sheets, or from the taxonomy's publisher.
-# The taxonomies are served by the global API. They are not drawn in the schema: a column named after
+# The taxonomies are served by the Data Products API. They are not drawn in the schema: a column named after
 # a taxonomy holds one of its value ids.
