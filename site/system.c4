@@ -93,8 +93,8 @@ model {
 
   // ── Third-party data: its own platform, outside the DS ──
 
-  thirdParty = platform 'Third-party data platform' {
-    description 'Curated datasets OEF provides to any city, served through the global API'
+  thirdParty = platform 'Third-party data' {
+    description 'Datasets from outside the city and OEF, curated for any city and provided by Data Products: OEF\'s platform that lands, models and serves them'
 
     worldwide = source 'Global datasets' {
       description 'Available for any city, such as Climate TRACE'
@@ -106,16 +106,16 @@ model {
       description 'Dataset files as received. Each release is tagged public or restricted, and the tag follows the dataset'
     }
     inCountry = files 'In-country landing and processing (confidential only)' {
-      description 'Proposal. Confidential data lands and is processed in the host country; only aggregates flow on to the global database. Avoid if the data can be received at a coarser resolution'
+      description 'Proposal. Confidential data lands and is processed in the host country; only aggregates flow on to the Data Products database. Avoid if the data can be received at a coarser resolution'
       style {
         border dashed
       }
     }
-    tpDatabase = store 'Global database' {
-      description 'Raw, then modelled'
+    tpDatabase = store 'Data Products database' {
+      description 'Built by the Data Products pipeline from the landed releases, raw then modelled. Its own database, separate from the apps\''
     }
-    globalApi = api 'Global API' {
-      description 'Structured data, built to be read by the apps. Public data is open; restricted data is served only to DS apps (to confirm)'
+    productsApi = api 'Data Products API' {
+      description 'Read-only, built to be read by the apps. What each app can rely on is its contract, kept in data-products. Public data is open; restricted data is served only to DS apps (to confirm)'
     }
   }
 
@@ -294,13 +294,13 @@ model {
   thirdParty.country -[toConfirm]-> thirdParty.inCountry 'confidential only'
   thirdParty.inCountry -[toConfirm]-> thirdParty.tpDatabase 'aggregates only'
   thirdParty.tpLanding -[known]-> thirdParty.tpDatabase 'loads and models'
-  thirdParty.tpDatabase -[known]-> thirdParty.globalApi 'serves'
-  thirdParty.globalApi -[known]-> ds.plan.ghgi 'GHGI: activity data and emission factors'
-  thirdParty.globalApi -[toConfirm]-> ds.plan.crva 'CRVA: risk data (to confirm)'
-  thirdParty.globalApi -[known]-> ds.plan.actions 'Actions: action inputs'
+  thirdParty.tpDatabase -[known]-> thirdParty.productsApi 'serves'
+  thirdParty.productsApi -[known]-> ds.plan.ghgi 'GHGI: activity data and emission factors'
+  thirdParty.productsApi -[toConfirm]-> ds.plan.crva 'CRVA: risk data (to confirm)'
+  thirdParty.productsApi -[known]-> ds.plan.actions 'Actions: action inputs'
 
   // Summary arrows: one per source into Plan, used only in the End to end view
-  thirdParty.globalApi -[known]-> ds.plan 'GHGI and Actions (CRVA to confirm)' {
+  thirdParty.productsApi -[known]-> ds.plan 'GHGI and Actions (CRVA to confirm)' {
     #rollup
   }
   ds.history.remap -[toConfirm]-> ds.plan 'GHGI, CRVA and Actions' {
@@ -343,7 +343,7 @@ views {
     title '1. System / 2. End to end'
     description 'The whole journey: data sources on the left; historical extracts and city uploads landing in S3, processed, and loaded through each Plan app\'s API; Shared services (Reference data and core-identity), which every app uses; each Plan app with its own database and API, and Report with its Records API and reporting database, through to Monitor with its own database and API. Click a box for its detail view.'
     group 'Data sources' {
-      include cityData, historical, thirdParty, thirdParty.globalApi
+      include cityData, historical, thirdParty, thirdParty.productsApi
     }
     include
       ds,
@@ -354,14 +354,14 @@ views {
       ds.report, ds.report.*,
       ds.monitor, ds.monitor.*
     exclude
-      thirdParty.globalApi -> ds.plan.*,
+      thirdParty.productsApi -> ds.plan.*,
       ds.history.remap -> ds.plan.**
     autoLayout LeftRight
   }
 
   view thirdparty of thirdParty {
     title '1. System / 3. Third-party data'
-    description 'Global and country datasets land in S3, load into the global database and are served by the global API. Country data is classed public, restricted or confidential. Confidential data would land and be processed in-country, with only aggregates flowing on (proposal); asking for a coarser resolution avoids that case.'
+    description 'Global and country datasets land in S3, are modelled by the Data Products pipeline into its own database and are served by the Data Products API. Country data is classed public, restricted or confidential. Confidential data would land and be processed in-country, with only aggregates flowing on (proposal); asking for a coarser resolution avoids that case.'
     include *, ds.plan, ds.plan.ghgi, ds.plan.crva, ds.plan.actions
     exclude * -> * where tag is #rollup
     autoLayout LeftRight

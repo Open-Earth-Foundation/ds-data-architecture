@@ -3,7 +3,7 @@
 -- and the decisions of 15 Dec. Comments name the concept each table comes from. OPEN marks what is not decided.
 --
 -- This file has the standards the calculations use (parameters, emission factors and global warming potentials, sourced
--- from the global API, and the methods), the
+-- from third-party data through Data Products, and the methods), the
 -- inventory and what it holds (inventory, the parameters it uses, line, activity data, notation key and emission).
 -- Methods are a taxonomy with their own table. Completeness and totals are views at the end.
 --
@@ -33,7 +33,7 @@ CREATE TABLE ghgi.parameter (
   loaded_at timestamptz NOT NULL DEFAULT now()
 );
 
-COMMENT ON TABLE ghgi.parameter IS 'Sourced. Concept: Parameter. A published value a method uses, such as a net calorific value or an emission factor, for a place and a period, from one release. Held by the global API: every release is kept side by side and never overwritten, so an inventory that used a value can always find it. An emission factor is a parameter of type Emission factor, with its gas filled. Emission factors share this table rather than a subtype table of their own, as every parameter has the same shape (decision, 16 Dec; the GHGI sheet has Emission factor as a subtype of Parameter).';
+COMMENT ON TABLE ghgi.parameter IS 'Sourced. Concept: Parameter. A published value a method uses, such as a net calorific value or an emission factor, for a place and a period, from one release. Held by Data Products: every release is kept side by side and never overwritten, so an inventory that used a value can always find it. An emission factor is a parameter of type Emission factor, with its gas filled. Emission factors share this table rather than a subtype table of their own, as every parameter has the same shape (decision, 16 Dec; the GHGI sheet has Emission factor as a subtype of Parameter).';
 COMMENT ON COLUMN ghgi.parameter.parameter_type IS 'Taxonomy: Parameter type, such as Emission factor or Net calorific value. Values: OPEN, from the GHGI sheet''s Parameter type list.';
 COMMENT ON COLUMN ghgi.parameter.unit IS 'Taxonomy: Unit, such as kg CO2 per TJ.';
 COMMENT ON COLUMN ghgi.parameter.gpc_reference_number IS 'Taxonomy: GPC reference number. The line the value is for, such as II.1.1 for a diesel methane factor in road transport. A value for several lines is one row per line, since each line can have its own value (decision, 16 Dec). Empty when it applies to any line, such as a fuel''s net calorific value.';
@@ -66,7 +66,7 @@ CREATE TABLE ghgi.global_warming_potential (
   UNIQUE NULLS NOT DISTINCT (gwp_set, greenhouse_gas, carbon_type, time_horizon, release_id)
 );
 
-COMMENT ON TABLE ghgi.global_warming_potential IS 'Sourced. Concept: Global warming potential. How much one tonne of a gas warms the atmosphere compared with one tonne of CO2, as an IPCC assessment report publishes it. Held by the global API. Its own table, not a parameter: a parameter is matched to activities, while an inventory picks one GWP set and it applies to every emission in it (decision, 16 Dec).';
+COMMENT ON TABLE ghgi.global_warming_potential IS 'Sourced. Concept: Global warming potential. How much one tonne of a gas warms the atmosphere compared with one tonne of CO2, as an IPCC assessment report publishes it. Held by Data Products. Its own table, not a parameter: a parameter is matched to activities, while an inventory picks one GWP set and it applies to every emission in it (decision, 16 Dec).';
 COMMENT ON COLUMN ghgi.global_warming_potential.gwp_set IS 'Taxonomy: GWP set, the assessment report it comes from. The inventory picks one in inventory.gwp_set. Values: SAR, TAR, AR4, AR5, AR6.';
 COMMENT ON COLUMN ghgi.global_warming_potential.greenhouse_gas IS 'Taxonomy: Greenhouse gas. Values: CO2, CH4, N2O, HFCs, PFCs, SF6, NF3.';
 COMMENT ON COLUMN ghgi.global_warming_potential.carbon_type IS 'Taxonomy: Carbon type. Only where the report gives fossil and biogenic apart, such as CH4 in AR6. Values: Fossil, Biogenic.';

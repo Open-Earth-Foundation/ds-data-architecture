@@ -9,7 +9,7 @@ groups:
   description: 'A city''s own work: its inventory and everything in it. Versioned with the inventory.'
 - id: standards
   name: Standards
-  description: Published values the calculations use, the same for every city. Sourced from the global API.
+  description: Published values the calculations use, the same for every city. Sourced from third-party data (provided by Data Products).
 
 concepts:
 - id: inventory

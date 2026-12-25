@@ -33,7 +33,7 @@ values:
 
 - id: GHG-212
   description: Scope 1 CO2 from commercial buildings and facilities (CRF), from GPC line I.2.1.
-  rule: Fossil CO2 on I.2.1 from activities with building type commercial, or commercial and institutional combined, or not split by building type, as in taxonomies/ghgi/gpc-to-crf.csv.
+  rule: Fossil CO2 on I.2.1 from activities with building type commercial, or commercial and institutional combined, or not split by building type, as in taxonomies/ghgi/gpc_to_crf.csv.
   query: |
     SELECT SUM(e.co2e_amount)
     FROM ghgi.emission e

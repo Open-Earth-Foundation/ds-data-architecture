@@ -127,9 +127,9 @@ model {
     }
     indicator = taxonomy 'Reference indicator' {
       summary 'Unit · Measured as'
-      description 'The indicators that more than one app uses: population, GDP and households. Values in taxonomies/shared/reference-indicator.csv.'
+      description 'The indicators that more than one app uses: population, GDP and households. Values in taxonomies/shared/reference_indicator.csv.'
       link ./erd/?active=reference.indicator&showMode=ALL_FIELDS 'Schema: indicator'
-      link https://github.com/Open-Earth-Foundation/ds-data-architecture/blob/main/taxonomies/shared/reference-indicator.csv 'Taxonomy: reference-indicator.csv'
+      link https://github.com/Open-Earth-Foundation/ds-data-architecture/blob/main/taxonomies/shared/reference_indicator.csv 'Taxonomy: reference_indicator.csv'
     }
   }
 
@@ -148,7 +148,7 @@ model {
     }
     datasetRelease = concept 'Dataset release' {
       summary 'Version label · Link · Retrieved on · Source type'
-      description 'One edition of a dataset, never changed once added. Ours from the global API, or a source a city names. Every value points to one the same way. The minimum for any source: a release with its dataset, publisher and data classification, and on each value its release and when it was loaded. A release OEF curates also fills the version label, link and curation details.'
+      description 'One edition of a dataset, never changed once added. Ours from third-party data (provided by Data Products), or a source a city names. Every value points to one the same way. The minimum for any source: a release with its dataset, publisher and data classification, and on each value its release and when it was loaded. A release OEF curates also fills the version label, link and curation details.'
       link ./erd/audit/?active=reference.dataset_release&showMode=ALL_FIELDS 'Schema: dataset_release'
     }
     licence = concept 'Licence' {
@@ -177,7 +177,7 @@ model {
     dataClassification = taxonomy 'Data classification' {
       summary 'Public · Restricted · Private · Confidential'
       description 'Who may see a release values, and how far they may be shared. Set by the publisher, or by the city for its own source.'
-      link https://github.com/Open-Earth-Foundation/ds-data-architecture/blob/main/taxonomies/shared/data-classification.csv 'Taxonomy: data-classification.csv'
+      link https://github.com/Open-Earth-Foundation/ds-data-architecture/blob/main/taxonomies/shared/data_classification.csv 'Taxonomy: data_classification.csv'
     }
     origin = taxonomy 'Origin' {
       summary 'Entered · Loaded · Extracted · Calculated · Copied'
@@ -187,17 +187,17 @@ model {
     reviewState = taxonomy 'Review state' {
       summary 'Suggested · Accepted'
       description 'Whether the city has accepted a value it did not enter itself.'
-      link https://github.com/Open-Earth-Foundation/ds-data-architecture/blob/main/taxonomies/shared/review-state.csv 'Taxonomy: review-state.csv'
+      link https://github.com/Open-Earth-Foundation/ds-data-architecture/blob/main/taxonomies/shared/review_state.csv 'Taxonomy: review_state.csv'
     }
     versionReason = taxonomy 'Version reason' {
       summary 'City data · Import · Load · Recalculation · Handover'
       description 'Why a version was made. Handover locks it.'
-      link https://github.com/Open-Earth-Foundation/ds-data-architecture/blob/main/taxonomies/shared/version-reason.csv 'Taxonomy: version-reason.csv'
+      link https://github.com/Open-Earth-Foundation/ds-data-architecture/blob/main/taxonomies/shared/version_reason.csv 'Taxonomy: version_reason.csv'
     }
     lifecycleState = taxonomy 'Lifecycle state' {
       summary 'Draft · Ready to Report'
       description 'Where a record stands: being worked on, or ready to report.'
-      link https://github.com/Open-Earth-Foundation/ds-data-architecture/blob/main/taxonomies/shared/lifecycle-state.csv 'Taxonomy: lifecycle-state.csv'
+      link https://github.com/Open-Earth-Foundation/ds-data-architecture/blob/main/taxonomies/shared/lifecycle_state.csv 'Taxonomy: lifecycle_state.csv'
     }
   }
 
@@ -271,8 +271,8 @@ model {
     }
     activityDimension = taxonomy 'Activity dimensions' {
       summary 'Fuel type · Building type · Generation type …'
-      description 'The shared lists an activity, a parameter or a shift is described by. A dimension with no value on an activity means not split by it. Which dimensions exist, and which lists are built, is in taxonomies/shared/activity-dimension.csv.'
-      link https://github.com/Open-Earth-Foundation/ds-data-architecture/blob/main/taxonomies/shared/activity-dimension.csv 'Taxonomy: activity-dimension.csv'
+      description 'The shared lists an activity, a parameter or a shift is described by. A dimension with no value on an activity means not split by it. Which dimensions exist, and which lists are built, is in taxonomies/shared/activity_dimension.csv.'
+      link https://github.com/Open-Earth-Foundation/ds-data-architecture/blob/main/taxonomies/shared/activity_dimension.csv 'Taxonomy: activity_dimension.csv'
     }
   }
 
@@ -370,18 +370,18 @@ model {
     }
     userType = taxonomy 'User type' {
       summary 'City team · City supporter · Network and programme staff · OEF staff · Public'
-      description 'The broad kind of user a role belongs to. The rules about who can see, change and publish are written against user types, so they hold when the roles change. Values in taxonomies/system/user-type.csv.'
-      link https://github.com/Open-Earth-Foundation/ds-data-architecture/blob/main/taxonomies/system/user-type.csv 'Taxonomy: user-type.csv'
+      description 'The broad kind of user a role belongs to. The rules about who can see, change and publish are written against user types, so they hold when the roles change. Values in taxonomies/system/user_type.csv.'
+      link https://github.com/Open-Earth-Foundation/ds-data-architecture/blob/main/taxonomies/system/user_type.csv 'Taxonomy: user_type.csv'
     }
     permissionAction = taxonomy 'Permission action' {
       summary 'View draft · Edit draft · Download · Submit · Make public …'
-      description 'The actions a role, an app access or a draft access can allow. Values in taxonomies/system/permission-action.csv.'
-      link https://github.com/Open-Earth-Foundation/ds-data-architecture/blob/main/taxonomies/system/permission-action.csv 'Taxonomy: permission-action.csv'
+      description 'The actions a role, an app access or a draft access can allow. Values in taxonomies/system/permission_action.csv.'
+      link https://github.com/Open-Earth-Foundation/ds-data-architecture/blob/main/taxonomies/system/permission_action.csv 'Taxonomy: permission_action.csv'
     }
     scopeLevel = taxonomy 'Scope level' {
       summary 'Organisation · System project · City record · Application · Draft'
-      description 'The kind of thing a permission is about: a role allows each action at one scope level. Values in taxonomies/system/scope-level.csv.'
-      link https://github.com/Open-Earth-Foundation/ds-data-architecture/blob/main/taxonomies/system/scope-level.csv 'Taxonomy: scope-level.csv'
+      description 'The kind of thing a permission is about: a role allows each action at one scope level. Values in taxonomies/system/scope_level.csv.'
+      link https://github.com/Open-Earth-Foundation/ds-data-architecture/blob/main/taxonomies/system/scope_level.csv 'Taxonomy: scope_level.csv'
     }
     application = taxonomy 'Application' {
       summary 'GHGI · CRVA · CAP · Report'
@@ -640,7 +640,7 @@ views {
 
   view audit of auditConcepts {
     title '2. Data concepts / 2. Audit'
-    description 'How every value is stamped. Left: how a city\'s work changed (record, version, change log). Right: where a value came from (publisher, dataset, release). Every value in an app carries an origin, a review state, the release it came from and the version it belongs to; every value the global API serves carries its release and when it was loaded. Origin says which input a value came by, such as a city entry, an upload, core-ingest or the global API: the inputs themselves are on the system map. Colour shows the audit type; the notation panel explains each colour and line.'
+    description 'How every value is stamped. Left: how a city\'s work changed (record, version, change log). Right: where a value came from (publisher, dataset, release). Every value in an app carries an origin, a review state, the release it came from and the version it belongs to; every value Data Products serves carries its release and when it was loaded. Origin says which input a value came by, such as a city entry, an upload, core-ingest or third-party data: the inputs themselves are on the system map. Colour shows the audit type; the notation panel explains each colour and line.'
     include *
     exclude referenceConcepts, ghgiConcepts, systemConcepts, crvaConcepts, actionsConcepts, reportConcepts
     autoLayout LeftRight

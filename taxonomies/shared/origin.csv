@@ -1,6 +1,6 @@
 id,value,meaning
 entered,Entered,Typed in or uploaded by a city or a user. Tracks: typed in (version reason City data) and a city upload (version reason Import).
-loaded,Loaded,Taken from a dataset release. Track: the global API (version reason Load). Starts as Suggested until the city accepts it.
+loaded,Loaded,Taken from a dataset release. Track: Data Products (version reason Load). Starts as Suggested until the city accepts it.
 extracted,Extracted,"Read from an uploaded file by the DS, such as by AI. It starts as Suggested until the city accepts it. Track: core-ingest (version reason Import)."
 calculated,Calculated,"Worked out from other values, such as an emission from activity data and an emission factor."
 copied,Copied,"Taken from another record or period, such as a previous inventory."

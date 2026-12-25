@@ -95,7 +95,7 @@ CREATE TABLE reference.indicator (
   updated_at timestamptz NOT NULL DEFAULT now()
 );
 
-COMMENT ON TABLE reference.indicator IS 'Taxonomy: Reference indicators. The indicators about a place that more than one app uses, such as population (decision, 15 Dec). A list we keep ourselves, with its own table because each indicator carries properties the values need. Its values, and the apps that use each one, are in taxonomies/shared/reference-indicator.csv. An indicator only one app uses stays in that app.';
+COMMENT ON TABLE reference.indicator IS 'Taxonomy: Reference indicators. The indicators about a place that more than one app uses, such as population (decision, 15 Dec). A list we keep ourselves, with its own table because each indicator carries properties the values need. Its values, and the apps that use each one, are in taxonomies/shared/reference_indicator.csv. An indicator only one app uses stays in that app.';
 COMMENT ON COLUMN reference.indicator.id IS 'The indicator in lowercase, words joined by hyphens, such as population.';
 COMMENT ON COLUMN reference.indicator.unit IS 'The unit its values are in, such as people. OPEN: the currency for GDP.';
 COMMENT ON COLUMN reference.indicator.measured_as IS 'How to read the period on its values: at a point in time, such as population, or over a period, such as GDP. Values: At a point in time, Over a period.';
