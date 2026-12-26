@@ -1,0 +1,886 @@
+# CRVA: how a city's climate risks are assessed, from a document, a national system or the city's own answers.
+# Source: Maureen's CRVA drawing, crva-concepts.yaml and risk-approaches.yaml in crva-discovery, and the review of
+# 26-27 Dec 2026. Draft, not yet reviewed by Maureen. It matches the CRVA view in site/concepts.c4: every concept is a box
+# there, a frame (CRVA and Risk indicator), or a colour when it is a general concept with nothing stored.
+# Hazards, receptors and risk pathways are lists, in taxonomies/shared/. City records come from
+# System and identity, locations from Reference data, and sources from Audit.
+# The tables are in schema/crva.sql. An example with made-up numbers is in crva-example.yaml.
+# Lists named here with no file yet, because their values are not agreed: indicator (open-36),
+# risk-level (open-33) and population-group (open-30).
+# A total for a whole area, such as all its buildings, is an input to exposure and not exposure by itself. From Maureen's
+# taxonomy diagram, to confirm with her (open-29).
+# Reference data's Indicator value is for facts more than one app uses, such as population. Risk indicator is CRVA's own.
+
+groups:
+- id: general
+  name: General
+  description: The general concepts that the others are kinds of. Nothing is stored for them.
+- id: question
+  name: Risk to assess
+  description: What is being asked about, and under which conditions.
+- id: input
+  name: Inputs
+  description: The numbers both ways of assessing start from.
+- id: impact-estimate
+  name: Impact estimate
+  description: What would happen and how bad it would be, following one hazard case through to the harm.
+- id: comparative-index
+  name: Comparative index
+  description: Where it is worse and why, combining indicators for a set of places.
+- id: judged-rating
+  name: Judged rating
+  description: What people think, scoring the risk against written criteria.
+- id: conclusion
+  name: Conclusion
+  description: What the city concludes from the results it has.
+
+concepts:
+- id: exposure
+  name: Exposure
+  description: Exposure is who or what a hazard could reach.
+  purpose: Keeps being in the way apart from being harmed. A place can be exposed and not harmed.
+  example: Homes in an area that could flood
+  status: draft
+  phase:
+  audit:
+  group: general
+  stored_in: []
+  attributes: []
+  relationships: []
+
+- id: vulnerability
+  name: Vulnerability
+  description: Vulnerability is why some people or things are harmed more than others by the same hazard.
+  purpose: Explains why the same flood or heatwave does more harm in one place than another. It has three parts, sensitivity, coping capacity and adaptive capacity, and no unit of its own. A comparative index shows it through indicators. An impact estimate uses it to say how badly things are harmed, usually as a damage curve, and then it is inside the impact.
+  example: Older people are harmed more by the same heat
+  status: draft
+  phase:
+  audit:
+  group: general
+  stored_in: []
+  attributes: []
+  relationships:
+  - id: vulnerability-indicator
+    target: vulnerability-indicator
+    relationship: references
+    cardinality: many
+    description: The indicators that help choose the damage curve in an impact estimate, such as the age of buildings.
+
+- id: risk
+  name: Risk
+  description: Risk is how likely and how bad the harm could be.
+  purpose: Is what the assessment is for. There are three ways to reach it, and they are different things, so there are three kinds of it, which are never averaged.
+  example: The risk of coastal flood to buildings
+  status: draft
+  phase:
+  audit:
+  group: general
+  stored_in: []
+  attributes: []
+  relationships: []
+
+- id: crva
+  name: CRVA
+  description: A CRVA is a city's assessment of how climate hazards could harm it, and why.
+  purpose: Is what the city makes Ready to Report and what Report copies, like an inventory in GHGI. Everything else here is inside it, so on the map it is the frame and not a box.
+  example: Vancouver's 2015 assessment
+  status: draft
+  phase:
+  audit: versioned
+  group: question
+  stored_in: [crva.assessment]
+  attributes:
+  - id: title
+    name: Title
+    description: The name of the CRVA.
+    example: Vancouver coastal flood risk
+    type: text
+    cardinality: one
+  - id: period-start
+    name: Period start
+    description: The first day of the span the CRVA is for. A scenario has its own period, which can be much later.
+    example: '2025-01-01'
+    key: true
+    type: date
+    cardinality: one
+  - id: period-end
+    name: Period end
+    description: The last day of the span the CRVA is for.
+    example: '2030-12-31'
+    type: date
+    cardinality: one
+  - id: lifecycle-state
+    name: Lifecycle state
+    description: The state of the CRVA.
+    example: Draft
+    key: true
+    type: taxonomy
+    taxonomy: lifecycle-state
+    cardinality: one
+  relationships:
+  - id: city-record
+    target: city-record
+    relationship: references
+    cardinality: one
+    description: The city record the CRVA belongs to, from System and identity.
+  - id: population
+    target: city-indicator
+    relationship: references
+    cardinality: at most one
+    description: The version of the city's population it uses, from Reference data.
+  - id: boundary
+    target: city-boundary
+    relationship: references
+    cardinality: one
+    description: The version of the city's boundary it covers, from Reference data.
+
+- id: scenario
+  name: Scenario
+  description: A scenario is the situation a risk is assessed in, today or in a possible future.
+  purpose: Says what the climate and the city are like when the risk is assessed, so results can be compared. Comparing two scenarios shows what changes the risk. It also records whether the hazard, exposure and vulnerability are as today or projected, so a reader knows what was changed. An event happens within a scenario and is not part of it. It never assumes a new action.
+  example: 2100, with the sea 1 m higher and the city as it is today
+  status: draft
+  phase:
+  audit: versioned
+  group: question
+  stored_in: [crva.scenario]
+  attributes:
+  - id: name
+    name: Name
+    description: A short name for the scenario.
+    example: 2100, sea 1 m higher
+    key: true
+    type: text
+    cardinality: one
+  - id: period-start
+    name: Period start
+    description: The first day of the period.
+    example: '2100-01-01'
+    key: true
+    type: date
+    cardinality: one
+  - id: period-end
+    name: Period end
+    description: The last day of the period.
+    example: '2100-12-31'
+    type: date
+    cardinality: one
+  - id: hazard-state
+    name: Hazard state
+    description: Whether the hazard is as today or projected.
+    example: Projected
+    key: true
+    type: text
+    cardinality: one
+  - id: exposure-state
+    name: Exposure state
+    description: Whether the exposure is as today or projected.
+    example: Today
+    key: true
+    type: text
+    cardinality: one
+  - id: vulnerability-state
+    name: Vulnerability state
+    description: Whether the vulnerability is as today or projected.
+    example: Today
+    key: true
+    type: text
+    cardinality: one
+  - id: emissions-scenario
+    name: Emissions scenario
+    description: The reason the hazard changes, when one is given.
+    example: RCP 8.5
+    type: text
+    cardinality: at most one
+  relationships:
+  - id: crva
+    target: crva
+    relationship: part of
+    cardinality: one
+    description: The CRVA the scenario is in.
+
+- id: risk-to-assess
+  name: Risk to assess
+  description: A risk to assess is one hazard that could harm one receptor, under one scenario.
+  purpose: Makes results about the same thing. An impact estimate and an index of the same risk meet here. The place is on each result, because an index covers many places.
+  example: Coastal flood affecting buildings, in 2100 with the sea 1 m higher
+  status: draft
+  phase:
+  audit: versioned
+  group: question
+  stored_in: [crva.risk]
+  attributes:
+  - id: risk-pathway
+    name: Risk pathway
+    description: The hazard and the receptor it could harm.
+    example: Coastal Flood affecting Buildings and Housing
+    key: true
+    type: taxonomy
+    taxonomy: risk-pathway
+    cardinality: one
+  relationships:
+  - id: crva
+    target: crva
+    relationship: part of
+    cardinality: one
+    description: The CRVA the risk is in.
+  - id: scenario
+    target: scenario
+    relationship: references
+    cardinality: one
+    key: true
+    description: The scenario the risk is assessed under.
+
+- id: risk-indicator
+  name: Risk indicator
+  description: A risk indicator is one number for one indicator, in one place and period.
+  purpose: Gives both ways of assessing the same numbers to start from. Hazard, exposure and vulnerability indicators are kinds of it, with one shape and one table.
+  example: 12% of people in a district are over 70
+  status: draft
+  phase:
+  audit: sourced
+  group: input
+  stored_in: [crva.risk_indicator, crva.risk_indicator_risk]
+  attributes:
+  - id: indicator
+    name: Indicator
+    description: What is measured, and its unit, from the shared list.
+    example: People over 70
+    key: true
+    type: taxonomy
+    taxonomy: indicator
+    cardinality: one
+  - id: risk-component
+    name: Type
+    description: 'The part of a risk the indicator measures: hazard, exposure, or a part of vulnerability, such as sensitivity.'
+    example: Sensitivity
+    key: true
+    type: taxonomy
+    taxonomy: risk-component
+    cardinality: one
+  - id: value
+    name: Value
+    description: The number.
+    example: '12'
+    key: true
+    type: number
+    cardinality: one
+  - id: unit
+    name: Unit
+    description: The unit of the value.
+    example: '%'
+    type: text
+    cardinality: one
+  - id: period-start
+    name: Period start
+    description: The first day the value is for.
+    example: '2011-01-01'
+    type: date
+    cardinality: one
+  - id: period-end
+    name: Period end
+    description: The last day the value is for.
+    example: '2011-12-31'
+    type: date
+    cardinality: one
+  - id: projected
+    name: Projected
+    description: Whether the value is projected and not measured.
+    example: 'No'
+    key: true
+    type: yes/no
+    cardinality: one
+  - id: emissions-scenario
+    name: Emissions scenario
+    description: The emissions scenario behind a projected value, so two projections for one year are not mixed up.
+    example: SSP2-4.5
+    type: text
+    cardinality: at most one
+  relationships:
+  - id: location
+    target: location
+    relationship: references
+    cardinality: one
+    description: The place the value is for, from Reference data.
+  - id: hazard-case
+    target: hazard-case
+    relationship: references
+    cardinality: at most one
+    description: The hazard case it is about, such as one flood. Empty for a value that does not depend on one, such as the age of buildings.
+  - id: risk-to-assess
+    target: risk-to-assess
+    relationship: references
+    cardinality: many
+    description: The risks the number is about, at least one, so every indicator has a hazard, a receptor and a scenario. If the source does not say, the number stays in processing.
+
+- id: hazard-indicator
+  name: Hazard indicator
+  description: A hazard indicator is a risk indicator that measures the hazard.
+  purpose: Describes a hazard case, and is one of the three parts of a comparative index.
+  example: Flood depth of 1.5 metres
+  status: draft
+  phase:
+  audit: sourced
+  group: input
+  stored_in: [crva.risk_indicator]
+  attributes: []
+  relationships:
+  - id: risk-indicator
+    target: risk-indicator
+    relationship: subtype of
+    cardinality: one
+    description: The general concept it is a kind of. Its type is hazard.
+
+- id: exposure-indicator
+  name: Exposure indicator
+  description: An exposure indicator is a risk indicator that measures who or what the hazard could reach.
+  purpose: Counts what a hazard case reaches, and is one of the three parts of a comparative index.
+  example: 8% of a district's homes are in the flood area
+  status: draft
+  phase:
+  audit: sourced
+  group: input
+  stored_in: [crva.risk_indicator]
+  attributes: []
+  relationships:
+  - id: risk-indicator
+    target: risk-indicator
+    relationship: subtype of
+    cardinality: one
+    description: The general concept it is a kind of. Its type is exposure.
+
+- id: vulnerability-indicator
+  name: Vulnerability indicator
+  description: A vulnerability indicator is a risk indicator that measures why some are harmed more.
+  purpose: Is one of the three parts of a comparative index. It has three parts of its own, sensitivity, coping capacity and adaptive capacity, and the type says which. In an impact estimate it helps choose the damage curve, such as one for older buildings. It does not say how much is damaged by itself.
+  example: 12% of people in a district are over 70
+  status: draft
+  phase:
+  audit: sourced
+  group: input
+  stored_in: [crva.risk_indicator]
+  attributes: []
+  relationships:
+  - id: risk-indicator
+    target: risk-indicator
+    relationship: subtype of
+    cardinality: one
+    description: The general concept it is a kind of. Its type is vulnerability.
+
+- id: hazard-case
+  name: Hazard case
+  description: A hazard case is the one occurrence of a hazard, or the one lasting change, that an estimate is run for.
+  purpose: Is where an impact estimate starts. It gives two things, an intensity, which goes into the impact, and a probability, which goes into the estimated risk. Both are hazard indicators that point to it. Its probability is given the scenario it happens in, so one scenario can have several events.
+  example: A coastal flood with a 0.2% chance per year
+  status: draft
+  phase:
+  audit: sourced
+  group: impact-estimate
+  stored_in: [crva.hazard_case]
+  attributes:
+  - id: name
+    name: Name
+    description: A short name for it.
+    example: 0.2% coastal flood
+    key: true
+    type: text
+    cardinality: one
+  - id: kind
+    name: Kind
+    description: Whether it is an event, with a start and an end, or a sustained condition.
+    example: Event
+    key: true
+    type: text
+    cardinality: one
+  - id: hazard
+    name: Hazard
+    description: The hazard it is an occurrence of.
+    example: Coastal Flood
+    key: true
+    type: taxonomy
+    taxonomy: hazard
+    cardinality: one
+  relationships:
+  - id: hazard-indicator
+    target: hazard-indicator
+    relationship: references
+    cardinality: many
+    description: The indicators that describe it, such as its depth and yearly chance.
+
+- id: exposed-amount
+  name: Exposed amount
+  description: An exposed amount is an exposure indicator that counts what one hazard case reaches.
+  purpose: Says who or what is in the way, as an absolute number that can be checked and added up. It is stored once, as the indicator, so an impact estimate and an index can use the same number.
+  example: 1,790 buildings in Auckland reached by a 100 year sea level flood
+  status: draft
+  phase:
+  audit: sourced
+  group: impact-estimate
+  stored_in: [crva.risk_indicator]
+  attributes: []
+  relationships:
+  - id: exposure
+    target: exposure
+    relationship: subtype of
+    cardinality: one
+    description: The general concept it is a kind of.
+  - id: exposure-indicator
+    target: exposure-indicator
+    relationship: subtype of
+    cardinality: one
+    description: The indicator it is a kind of. The hazard case is always filled in.
+
+- id: impact
+  name: Impact
+  description: An impact is the harm that one hazard case does to what it reaches, in real units.
+  purpose: Says how bad it would be, in units people understand. It is a function of three things, the intensity of the hazard, what it reaches and the potential for damage, so none is counted again. The probability is not in it.
+  example: 1,700 households displaced by a coastal flood in Vancouver
+  status: draft
+  phase:
+  audit: versioned
+  group: impact-estimate
+  stored_in: [crva.impact]
+  attributes:
+  - id: harm
+    name: Harm
+    description: The kind of harm.
+    example: Displaced households
+    key: true
+    type: text
+    cardinality: one
+  - id: value
+    name: Value
+    description: The number.
+    example: '1700'
+    key: true
+    type: number
+    cardinality: one
+  - id: unit
+    name: Unit
+    description: The unit of the value.
+    example: households
+    type: text
+    cardinality: one
+  - id: vulnerability-basis
+    name: Vulnerability basis
+    description: What says how badly things are harmed, such as a damage curve, or a reason in words when there is none.
+    example: A damage curve for wooden houses
+    key: true
+    type: text
+    cardinality: at most one
+  - id: recorded
+    name: Recorded
+    description: Whether the harm really happened, or is estimated. Empty when the source does not say.
+    example: 'No'
+    type: yes/no
+    cardinality: at most one
+  relationships:
+  - id: risk-to-assess
+    target: risk-to-assess
+    relationship: references
+    cardinality: one
+    description: The risk it is a result for.
+  - id: hazard-case
+    target: hazard-case
+    relationship: calculation input
+    cardinality: one
+    description: The hazard case that does the harm, and how strong it is.
+  - id: exposed-amount
+    target: exposed-amount
+    relationship: calculation input
+    cardinality: at most one
+    description: What is reached and could be harmed. Points to the exposure indicator.
+  - id: vulnerability
+    target: vulnerability
+    relationship: calculation input
+    cardinality: at most one
+    description: The potential for damage of what is reached. Named on the impact, not stored as a number.
+  - id: location
+    target: location
+    relationship: references
+    cardinality: one
+    description: The place it is for, from Reference data.
+
+- id: estimated-risk
+  name: Estimated risk
+  description: An estimated risk is the risk given by an impact and the probability of its hazard case.
+  purpose: Says how much harm to expect and how likely it is. It means the same whatever happens in other places.
+  example: 1,700 households displaced, with a 0.2% chance per year
+  status: draft
+  phase:
+  audit:
+  group: impact-estimate
+  derived: true
+  stored_in: [crva.view_estimated_risk]
+  attributes: []
+  relationships:
+  - id: risk
+    target: risk
+    relationship: subtype of
+    cardinality: one
+    description: The general concept it is a kind of.
+  - id: impact
+    target: impact
+    relationship: calculation input
+    cardinality: one
+    description: The harm.
+  - id: hazard-case
+    target: hazard-case
+    relationship: calculation input
+    cardinality: one
+    description: The hazard case whose probability is used.
+
+- id: index-score
+  name: Index score
+  description: An index score is a number that compares one place with others.
+  purpose: Keeps every score of an index in one shape and one table, with a type. The DS stores the finished scores and does not calculate them. On the map it is the Comparative index frame.
+  example: Recife, 0.94 for exposure to floods, on a scale of 0 to 1
+  status: draft
+  phase:
+  audit: versioned
+  group: comparative-index
+  stored_in: [crva.index_score]
+  attributes:
+  - id: risk-component
+    name: Type
+    description: 'What the score is for: hazard, exposure, vulnerability or risk.'
+    example: Vulnerability
+    key: true
+    type: taxonomy
+    taxonomy: risk-component
+    cardinality: one
+  - id: score
+    name: Score
+    description: The number.
+    example: '1.76'
+    key: true
+    type: number
+    cardinality: one
+  - id: scale
+    name: Scale
+    description: What the lowest and highest scores mean.
+    example: 1 is the least vulnerable district, 2 the most
+    key: true
+    type: text
+    cardinality: one
+  - id: compared-with
+    name: Compared with
+    description: The places the score is compared with.
+    example: The other districts of Madrid
+    key: true
+    type: text
+    cardinality: one
+  relationships:
+  - id: risk-to-assess
+    target: risk-to-assess
+    relationship: references
+    cardinality: one
+    description: The risk it is a result for.
+  - id: location
+    target: location
+    relationship: references
+    cardinality: one
+    description: The place it is for, from Reference data.
+
+- id: hazard-index
+  name: Hazard index
+  description: A hazard index is one score that combines the hazard indicators.
+  purpose: Shows how much this part explains why a place scores high. Empty when the index publishes only its final score.
+  example: Recife, 0.82 for floods, on a scale of 0 to 1
+  status: draft
+  phase:
+  audit: versioned
+  group: comparative-index
+  stored_in: [crva.index_score]
+  attributes: []
+  relationships:
+  - id: index-score
+    target: index-score
+    relationship: subtype of
+    cardinality: one
+    description: The general concept it is a kind of.
+  - id: hazard-indicator
+    target: hazard-indicator
+    relationship: calculation input
+    cardinality: many
+    description: The hazard values that are combined.
+
+- id: exposure-index
+  name: Exposure index
+  description: An exposure index is one score that combines the exposure indicators.
+  purpose: Shows how much this part explains why a place scores high. Empty when the index publishes only its final score.
+  example: Recife, 0.94 for floods, on a scale of 0 to 1
+  status: draft
+  phase:
+  audit: versioned
+  group: comparative-index
+  stored_in: [crva.index_score]
+  attributes: []
+  relationships:
+  - id: index-score
+    target: index-score
+    relationship: subtype of
+    cardinality: one
+    description: The general concept it is a kind of.
+  - id: exposure-indicator
+    target: exposure-indicator
+    relationship: calculation input
+    cardinality: many
+    description: The exposure values that are combined.
+
+- id: vulnerability-index
+  name: Vulnerability index
+  description: A vulnerability index is one score that combines the vulnerability indicators.
+  purpose: Shows how much this part explains why a place scores high. Empty when the index publishes only its final score.
+  example: Recife, 0.08 for floods, on a scale of 0 to 1
+  status: draft
+  phase:
+  audit: versioned
+  group: comparative-index
+  stored_in: [crva.index_score]
+  attributes: []
+  relationships:
+  - id: index-score
+    target: index-score
+    relationship: subtype of
+    cardinality: one
+    description: The general concept it is a kind of.
+  - id: vulnerability-indicator
+    target: vulnerability-indicator
+    relationship: calculation input
+    cardinality: many
+    description: The vulnerability values that are combined.
+
+- id: comparative-risk
+  name: Comparative risk
+  description: A comparative risk is the risk given by a score that compares one place with others.
+  purpose: Says where the conditions for harm are stronger. The score only means something next to the other places in the same index. It is not an amount of harm and not a probability.
+  example: The Retiro district in Madrid, 1.76 for heat on a scale of 1 to 2
+  status: draft
+  phase:
+  audit: versioned
+  group: comparative-index
+  stored_in: [crva.index_score]
+  attributes: []
+  relationships:
+  - id: risk
+    target: risk
+    relationship: subtype of
+    cardinality: one
+    description: The general concept it is a kind of.
+  - id: index-score
+    target: index-score
+    relationship: subtype of
+    cardinality: one
+    description: The general concept it is a kind of.
+  - id: hazard-index
+    target: hazard-index
+    relationship: calculation input
+    cardinality: at most one
+    description: The hazard index, when the index publishes it.
+  - id: exposure-index
+    target: exposure-index
+    relationship: calculation input
+    cardinality: at most one
+    description: The exposure index, when the index publishes it.
+  - id: vulnerability-index
+    target: vulnerability-index
+    relationship: calculation input
+    cardinality: at most one
+    description: The vulnerability index, when the index publishes it.
+
+- id: rating
+  name: Rating
+  description: A rating is a level people choose for one part of a risk, using written criteria.
+  purpose: Keeps what people judged apart from what was calculated. It has no hazard case and no indicators. On the map it is the Judged rating frame.
+  example: Auckland, 3 out of 5 for exposure
+  status: draft
+  phase:
+  audit: versioned
+  group: judged-rating
+  stored_in: [crva.rating]
+  attributes:
+  - id: rated-part
+    name: Rated part
+    description: What is rated, which is probability, exposure, impact or risk.
+    example: Exposure
+    key: true
+    type: text
+    cardinality: one
+  - id: level
+    name: Level
+    description: The level chosen, as the source writes it.
+    example: '3'
+    key: true
+    type: text
+    cardinality: one
+  - id: scale
+    name: Scale
+    description: What the lowest and highest levels mean.
+    example: 1 is insignificant, 5 is extreme
+    key: true
+    type: text
+    cardinality: one
+  - id: reason
+    name: Reason
+    description: Why the level was chosen, when it is given.
+    example: Most roads near the coast could be flooded
+    key: true
+    type: text
+    cardinality: at most one
+  relationships:
+  - id: risk-to-assess
+    target: risk-to-assess
+    relationship: references
+    cardinality: one
+    description: The risk it is a result for.
+  - id: location
+    target: location
+    relationship: references
+    cardinality: one
+    description: The place it is for, from Reference data.
+
+- id: probability-rating
+  name: Probability rating
+  description: A probability rating is a rating of how likely the hazard is.
+  purpose: Is one half of most risk matrices. Often called likelihood.
+  example: 4 out of 5
+  status: draft
+  phase:
+  audit: versioned
+  group: judged-rating
+  stored_in: [crva.rating]
+  attributes: []
+  relationships:
+  - id: rating
+    target: rating
+    relationship: subtype of
+    cardinality: one
+    description: The general concept it is a kind of.
+
+- id: exposure-rating
+  name: Exposure rating
+  description: An exposure rating is a rating of how much is reached.
+  purpose: Is used in place of probability by some methods, such as Auckland.
+  example: 3 out of 5
+  status: draft
+  phase:
+  audit: versioned
+  group: judged-rating
+  stored_in: [crva.rating]
+  attributes: []
+  relationships:
+  - id: rating
+    target: rating
+    relationship: subtype of
+    cardinality: one
+    description: The general concept it is a kind of.
+
+- id: impact-rating
+  name: Impact rating
+  description: An impact rating is a rating of how bad the harm would be.
+  purpose: Is the other half of most risk matrices. Often called consequence. Vulnerability is part of the judgement and not rated by itself.
+  example: 4 out of 5
+  status: draft
+  phase:
+  audit: versioned
+  group: judged-rating
+  stored_in: [crva.rating]
+  attributes: []
+  relationships:
+  - id: rating
+    target: rating
+    relationship: subtype of
+    cardinality: one
+    description: The general concept it is a kind of.
+
+- id: judged-risk
+  name: Judged risk
+  description: A judged risk is the risk given by combining ratings.
+  purpose: Gives a level when there is no estimate and no index, or next to them. It is an opinion against written criteria. What each level means is up to each source.
+  example: Moderate, from exposure 3 and impact 4
+  status: draft
+  phase:
+  audit: versioned
+  group: judged-rating
+  stored_in: [crva.rating]
+  attributes: []
+  relationships:
+  - id: risk
+    target: risk
+    relationship: subtype of
+    cardinality: one
+    description: The general concept it is a kind of.
+  - id: rating
+    target: rating
+    relationship: subtype of
+    cardinality: one
+    description: The general concept it is a kind of.
+  - id: probability-rating
+    target: probability-rating
+    relationship: calculation input
+    cardinality: at most one
+    description: The probability rating, when there is one.
+  - id: exposure-rating
+    target: exposure-rating
+    relationship: calculation input
+    cardinality: at most one
+    description: The exposure rating, when there is one.
+  - id: impact-rating
+    target: impact-rating
+    relationship: calculation input
+    cardinality: at most one
+    description: The impact rating, when there is one.
+
+- id: risk-level
+  name: Risk level
+  description: A risk level is the level a city gives a risk in one place, with a reason.
+  purpose: Gives every city the same kind of answer, whichever way it assessed. The place is usually the whole city, and can be a smaller one, such as a district.
+  example: High, because of the flood estimate
+  status: draft
+  phase:
+  audit: versioned
+  group: conclusion
+  stored_in: [crva.risk_level]
+  attributes:
+  - id: level
+    name: Level
+    description: The level.
+    example: High
+    key: true
+    type: taxonomy
+    taxonomy: risk-level
+    cardinality: one
+  - id: reason
+    name: Reason
+    description: Why the city chose the level.
+    example: Many buildings would be damaged by a rare flood
+    key: true
+    type: text
+    cardinality: one
+  relationships:
+  - id: risk-to-assess
+    target: risk-to-assess
+    relationship: references
+    cardinality: one
+    description: The risk the level is for.
+  - id: location
+    target: location
+    relationship: references
+    cardinality: one
+    description: The place it is for, from Reference data. Usually the whole city.
+  - id: impact
+    target: impact
+    relationship: references
+    cardinality: many
+    description: The impacts the level is based on.
+  - id: comparative-risk
+    target: comparative-risk
+    relationship: references
+    cardinality: many
+    description: The comparative risks the level is based on.
+  - id: judged-risk
+    target: judged-risk
+    relationship: references
+    cardinality: many
+    description: The judged risks the level is based on.

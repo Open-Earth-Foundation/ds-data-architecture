@@ -18,9 +18,20 @@ The files are written as PostgreSQL, because it is precise and the schema diagra
 | `reference.sql` | Reference data: locations, their identifiers and boundaries, indicator values, and the values a city uses |
 | `audit-versioning.sql` | How a city's work changed: the version table every app copies for what it versions, and the change log, which is a view |
 | `ghgi.sql` | GHGI: the inventory, its lines, activity data and dimensions, notation keys and emissions, and the standards: published parameters and global warming potentials |
+| `crva.sql` | CRVA (draft): four lists (hazard, receptor, risk pathway, indicator); the assessment, its scenarios and risks; the hazard cases and risk indicators; a table for each way of assessing (impact, index score, rating); and the risk level a city sets |
 | `system.sql` | System and identity: organisations, city records, network memberships, user accounts, roles and who can see and change a city's work |
 
 Each domain adds its own file as it is reviewed, such as `ghgi.sql`.
+
+## What makes a table
+
+Something is a table only when all of these are true. If not, it is a column or a list.
+
+1. One row can be said in one sentence, and the table's comment says it.
+2. It stands on its own: it has its own facts, or it links two things that do.
+3. It answers a question someone needs answered.
+4. It holds clean values only. What was read from a source and is not clean yet belongs to the step that loads it.
+5. Each fact in it is kept nowhere else.
 
 ## Reading a table
 
@@ -30,4 +41,4 @@ Each domain adds its own file as it is reviewed, such as `ghgi.sql`.
 
 ## Viewing
 
-The schema diagrams are built with the site: `/erd/` for the schema, `/erd/audit/` for the audit blueprint `/erd/ghgi/` for GHGI and `/erd/system/` for System and identity. See `site/README.md`.
+The schema diagrams are built with the site: `/erd/` for the schema, `/erd/audit/` for the audit blueprint `/erd/ghgi/` for GHGI, `/erd/crva/` for CRVA and `/erd/system/` for System and identity. See `site/README.md`.

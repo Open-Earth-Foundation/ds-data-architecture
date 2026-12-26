@@ -1,0 +1,114 @@
+# A worked example of the CRVA concepts: one risk, coastal flood affecting buildings today, assessed in all three ways.
+# The numbers are made up. They are for one district, Harbour, of a made-up city with three districts.
+# Each value names the concept in crva.yaml it is an example of. The examples on the CRVA map, in
+# site/concepts.c4, are taken from this file.
+
+groups:
+- id: question
+  values:
+  - concept: scenario
+    value: Today
+    says: The city and its climate as they are in 2025
+    note: The situation the risk is assessed in. Nothing is projected.
+  - taxonomy: receptor
+    value: Buildings and Housing
+    says: Who or what could be harmed
+    note: From the receptor list.
+  - taxonomy: hazard
+    value: Coastal Flood
+    says: What could harm
+    note: From the hazard list.
+  - taxonomy: risk-pathway
+    value: Coastal Flood affecting Buildings and Housing
+    says: 'One hazard, one receptor'
+    note: From the risk pathway list.
+  - concept: risk-to-assess
+    value: 'Coastal flood affecting buildings, today'
+    says: The one question all three paths answer
+    note: One row in the risk table. All three results point to it.
+- id: input
+  values:
+  - concept: hazard-indicator
+    value: 'Flood depth: 1 m'
+    used_by: [impact-estimate, comparative-index]
+    note: 'Stored once and used by both. Riverside 0.5 m, Hilltop 0 m.'
+  - concept: hazard-indicator
+    value: 'Flood yearly chance: 1%'
+    used_by: [impact-estimate]
+    note: The chance of this flood in any one year. An index does not use it.
+  - concept: exposure-indicator
+    value: 'Buildings in the flood area: 1,000'
+    used_by: [impact-estimate, comparative-index]
+    note: 'Stored once. The estimate uses the count. The index compares it as a share of all buildings: 1,000 of 4,000 is 25%.'
+  - concept: vulnerability-indicator
+    value: 'Buildings from before 1980: 35%'
+    used_by: [impact-estimate, comparative-index]
+    note: 'The estimate uses it to choose the damage curve. In the index, higher is worse. Riverside 55%, Hilltop 15%.'
+  - concept: vulnerability-indicator
+    value: 'Homes with flood warnings: 50%'
+    used_by: [comparative-index]
+    note: 'Lower is worse, so the scale is turned round. Riverside 90%, Hilltop 60%.'
+- id: impact-estimate
+  values:
+  - concept: hazard-case
+    value: 'A flood 1 m deep, 1% chance a year'
+    says: Takes its depth and chance from two indicators
+    note: 'One event. A 5% flood would be a second hazard case in the same scenario.'
+  - concept: exposed-amount
+    value: '1,000 buildings reached'
+    says: 'The exposure indicator, for this flood'
+    note: 'Not stored again: it is the indicator, used for this hazard case.'
+  - concept: vulnerability
+    value: 'At 1 m deep, 40% are damaged'
+    says: 'A damage curve, not an indicator'
+    note: The potential for damage. It turns buildings reached into buildings damaged.
+  - concept: impact
+    value: '400 damaged buildings'
+    says: '1,000 reached x 40% damaged at 1 m'
+    note: A function of all three.
+  - concept: estimated-risk
+    value: '400 damaged buildings, 1% chance a year'
+    says: Stands on its own
+    note: It means the same whatever happens in other districts.
+- id: comparative-index
+  values:
+  - concept: hazard-index
+    value: 'Hazard index: 1.00'
+    says: Harbour 1.00 · Riverside 0.50 · Hilltop 0.00
+    note: 'Flood depth, put on a scale from 0 (lowest district) to 1 (highest).'
+  - concept: exposure-index
+    value: 'Exposure index: 1.00'
+    says: Harbour 1.00 · Riverside 0.40 · Hilltop 0.00
+    note: 'Buildings in the flood area as a share of all buildings (Harbour 25%, Riverside 10%, Hilltop 0%), on the same kind of scale.'
+  - concept: vulnerability-index
+    value: 'Vulnerability index: 0.75'
+    says: Harbour 0.75 · Riverside 0.50 · Hilltop 0.38
+    note: The average of older buildings (0.50 for Harbour) and flood warnings (1.00 for Harbour).
+  - concept: comparative-risk
+    value: '0.92 out of 1, the highest of three'
+    says: Harbour 0.92 · Riverside 0.47 · Hilltop 0.13
+    note: 'The average of the three indexes. It says Harbour is worst, not how many buildings are damaged.'
+- id: judged-rating
+  values:
+  - concept: probability-rating
+    value: 'Probability: 2 out of 5'
+    says: 'Unlikely, but could happen'
+    note: Chosen by people in a workshop.
+  - concept: exposure-rating
+    value: 'Exposure: not rated'
+    says: This workshop used the other two
+    note: Auckland rates exposure in place of probability.
+  - concept: impact-rating
+    value: 'Impact: 4 out of 5'
+    says: Major damage to homes
+    note: Chosen by people in a workshop.
+  - concept: judged-risk
+    value: Medium
+    says: '2 x 4 = 8. Low is 1 to 5, medium 6 to 12, high 13 to 25'
+    note: The bands are made up for this example.
+- id: conclusion
+  values:
+  - concept: risk-level
+    value: High
+    says: 'Set by the city: 400 damaged buildings, and Harbour is the worst district'
+    note: 'For Harbour. The city weighs all three. They are not averaged, and the workshop said medium. A level can also be for the whole city.'

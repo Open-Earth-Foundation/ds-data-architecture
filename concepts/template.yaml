@@ -5,7 +5,7 @@
 # ---------------------------------------------------------------------------
 # Concept, attribute or derived attribute
 # ---------------------------------------------------------------------------
-# A concept is a thing the domain records. An attribute is one value that describes a concept.
+# A concept is a thing the domain records, or needs in order to explain what it records. An attribute is one value that describes a concept.
 # A derived attribute is worked out from other values whenever it is needed, and not stored.
 #
 # Make something a concept if any of these is true:
@@ -46,7 +46,7 @@ concepts:
   audit:         # see audit below. Brings the audit fields, so the concept does not list them
   group:         # the id of its group, from groups above
   derived:       # optional. true when the concept is worked out each time and not stored. Its table name starts with view_
-  stored_in:     # the tables or rule files it becomes: [ghgi.inventory]
+  stored_in:     # the tables or rule files it becomes: [ghgi.inventory]. Empty when nothing is stored for it, and audit is then empty too
   attributes:
   - id:          # lowercase, hyphens, singular: lifecycle-state
     name:        # a short singular noun: Lifecycle state
