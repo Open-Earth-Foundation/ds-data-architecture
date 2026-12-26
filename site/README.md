@@ -61,6 +61,7 @@ Views are grouped into folders. Open them from the menu at the top left of the m
 | 2. Data concepts | 1. Reference data | The Reference data concepts and how they relate. Colour shows the audit type: blue for current state, green for sourced, amber for versioned. Dataset release, from Audit, shows where sourced values come from |
 | 2. Data concepts | 2. Audit | How every value is stamped: how a city's work changed (record, version, change log) and where a value came from (publisher, dataset, release), with the taxonomies each picks from. The inputs a value comes by are on the system map, not here |
 | 2. Data concepts | 3. GHGI | The inventory, from lines to activities to notation keys and emissions, with the parameters it uses, and the standards of published parameters and global warming potentials. Colour shows the audit type, as on every concept view. Concepts from Reference data and Audit sit in their own domain's frame. A dashed line is a calculation input |
+| 2. Data concepts | 6. CRVA (draft) | The ideas in a climate risk assessment and how they are built, not the tables. A risk pathway (what) and a scenario (when) make the risk to assess. A city assesses it by an impact estimate, a comparative index or a judged rating, or more than one. The first two start from the same risk indicators. Blue arrows are steps that use a method. Colour shows the idea here, not the audit type. Each box has an example from `concepts/crva-example.yaml` |
 
 Start with System 1 and 2. Click a box to open its detail view.
 
@@ -102,7 +103,7 @@ To learn the format, see [likec4.dev](https://likec4.dev/).
 Run `npm run build` from this folder. This validates the model, writes the map to
 `dist/index.html` as a self-contained page, and writes the schema diagrams: the schema,
 from `../schema/audit-sourcing.sql` and `reference.sql`, to `dist/erd/`, and the audit blueprint,
-from `audit-sourcing.sql` and `audit-versioning.sql`, to `dist/erd/audit/`, GHGI, from `audit-sourcing.sql` and `ghgi.sql`, to `dist/erd/ghgi/`, System and identity, from `system.sql`, to `dist/erd/system/`. Before that, `erd-names.mjs` copies the schema files into `dist/sql`, writing each table as `"schema.table"`, such as `"ghgi.emission"`, so the diagrams show which schema a table belongs to: Liam drops schema names otherwise. The SQL files in `schema/` stay as they are. Relative asset paths and hash navigation
+from `audit-sourcing.sql` and `audit-versioning.sql`, to `dist/erd/audit/`, GHGI, from `audit-sourcing.sql` and `ghgi.sql`, to `dist/erd/ghgi/`, System and identity, from `system.sql`, to `dist/erd/system/`, and CRVA (draft), from `audit-sourcing.sql` and `crva.sql`, to `dist/erd/crva/`. Before that, `erd-names.mjs` copies the schema files into `dist/sql`, writing each table as `"schema.table"`, such as `"ghgi.emission"`, so the diagrams show which schema a table belongs to: Liam drops schema names otherwise. The SQL files in `schema/` stay as they are. Relative asset paths and hash navigation
 let the map work under the repository's GitHub Pages path and keep view links usable
 on refresh. Generated output is ignored by git.
 

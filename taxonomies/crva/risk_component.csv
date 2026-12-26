@@ -1,0 +1,9 @@
+id,value,meaning
+hazard,Hazard,A type of event or trend that could cause harm
+exposure,Exposure,The receptors that the hazard could reach
+sensitivity,Sensitivity,How easily people or things are harmed. Part of vulnerability
+coping-capacity,Coping capacity,What helps people or things get through a hazard when it happens. Part of vulnerability
+adaptive-capacity,Adaptive capacity,What helps people or things prepare and adjust over time. Part of vulnerability
+vulnerability,Vulnerability,Why some people or things are harmed more than others by the same hazard
+impact,Impact,"The harm done to what is exposed, in real units"
+risk,Risk,How likely and how bad the harm could be

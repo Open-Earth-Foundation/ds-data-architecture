@@ -22,7 +22,7 @@ dimension:
 value:
   id:           # the value in lowercase, words joined by hyphens: crude-oil. Where the publisher already
                 # gives a code that the database uses, the code is the id as written: I.1.1
-  value:        # the value as its source writes it: Crude oil
+  value:        # the value as its source writes it: Crude oil. In a list OEF makes, "and" in place of &, and no / or brackets
   meaning:      # optional. What it means, where the source says: Unrefined petroleum
   # A taxonomy whose values carry properties adds a column for each, after meaning.
   # ghgi_method.csv adds kind (methodology, or direct-measure when the city enters the emissions itself)

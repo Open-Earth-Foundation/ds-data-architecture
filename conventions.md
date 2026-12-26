@@ -35,6 +35,7 @@ Ids are stable. Once something has an id, it keeps it: an id is never renumbered
 
 - One CSV per taxonomy in `taxonomies/`, with the columns `id`, `value` and `meaning`. The file is named after the taxonomy's id with underscores for hyphens, such as `fuel_type.csv`, so dbt can load it as a table; ids and values keep their hyphens. Each one is listed in `taxonomies/dimensions.csv`. A list more than one app uses goes in `taxonomies/shared/`; a list one app uses goes in that app's folder, such as `taxonomies/ghgi/`. One level of folders only.
 - Each taxonomy has a version. A published list takes its publisher's version, such as v1.1 for the GPC. A list we made starts at 1 and goes up by one whenever a value is added or a meaning changes. Value ids never change between versions, so older data still matches.
+- In a list OEF makes, names use "and" in place of `&`, and no other special characters, such as `/` or brackets. A list from another publisher keeps its own wording.
 - Anything that describes an activity, such as fuel type or building type, is a taxonomy value, never free text or JSON.
 
 ## Values and units

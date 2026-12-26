@@ -1,0 +1,14 @@
+id,value,meaning
+heat,Heat,"Hazards whose defining mechanism is anomalously high temperature in the atmosphere or ocean, including acute heat extremes and marine thermal extremes."
+cold,Cold,Hazards whose defining mechanism is anomalously low air temperature or near-surface freezing/freezing–thaw conditions capable of directly affecting exposed receptors.
+precipitation,Precipitation,"Hazards associated with the intensity, amount, duration or persistence of rainfall. Distinct from flooding because rainfall can cause direct impacts without inundation."
+flooding,Flooding,"Temporary or persistent inundation of normally dry land caused by river overflow, surface runoff, groundwater emergence, coastal processes or related mechanisms."
+storms-and-wind,Storms and Wind,"Hazards associated with damaging winds and organized storm or convective systems, including severe wind, tornadoes, lightning and other storm phenomena."
+drought,Drought,"Sustained deficits in water availability affecting hydrological systems, soils, vegetation, agriculture or ecosystems."
+wildfire,Wildfire,"Unplanned and uncontrolled vegetation fires affecting ecosystems, settlements, infrastructure or other exposed values."
+mass-movement-and-ground-instability,Mass Movement and Ground Instability,"Downslope movement or destabilization of soil, rock, snow or ground, including landslides, avalanches and subsidence."
+coastal-and-ocean,Coastal and Ocean,"Hazards occurring in coastal and marine environments, including inundation, erosion, salinization and harmful changes in ocean temperature, chemistry or oxygen."
+air-quality,Air Quality,Hazardous atmospheric conditions characterized by harmful concentrations of pollutants or airborne particulates.
+atmospheric-and-visibility,Atmospheric and Visibility,"Atmospheric conditions whose primary direct mechanism is visibility impairment or another atmospheric optical/near-surface condition not already represented by precipitation, wind or air-pollution hazards."
+biological-and-health,Biological and Health,"Climate-sensitive biological hazards and disease processes affecting human health, animals, vegetation or ecosystems."
+snow-and-ice,Snow and Ice,"Hazards involving snowfall, freezing precipitation, hail, ice accumulation or other snow- and ice-related processes."

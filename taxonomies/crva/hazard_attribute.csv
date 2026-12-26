@@ -1,0 +1,6 @@
+id,value,meaning
+probability,Probability,How likely it is
+frequency,Frequency,How often it happens
+intensity,Intensity,How strong it is
+duration,Duration,How long it lasts
+scale,Scale,How much area it covers

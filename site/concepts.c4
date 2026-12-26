@@ -1,7 +1,8 @@
 // Data concepts: the concept views, drawn from the concept files in concepts/.
 // Reference data comes from concepts/reference.yaml, Audit from concepts/audit.yaml, GHGI from concepts/ghgi.yaml
 // and System and identity from concepts/system.yaml (drafts, 15-16 Dec 2026). Keep them in step.
-// CRVA and Actions hold only the concepts other apps use, for the end-to-end views (18 Dec 2026).
+// CRVA comes from concepts/crva.yaml (draft, 26 Dec 2026).
+// Actions holds only the concepts other apps use, for the end-to-end views (18 Dec 2026).
 // Report's core is mapped from its concept model sheet (v1.1), with no concept file yet (18 Dec 2026).
 
 specification {
@@ -44,6 +45,44 @@ specification {
     }
   }
 
+  // The ideas in a climate risk assessment, used on the CRVA view only. There, colour shows the idea, not the audit type
+  element hazardIdea {
+    notation 'Hazard: what could cause harm'
+    style {
+      color green
+    }
+  }
+  element exposureIdea {
+    notation 'Exposure: who or what the hazard could reach'
+    style {
+      color sky
+    }
+  }
+  element vulnerabilityIdea {
+    notation 'Vulnerability: why some are harmed more than others by the same hazard'
+    style {
+      color indigo
+    }
+  }
+  element impactIdea {
+    notation 'Impact: the harm done'
+    style {
+      color amber
+    }
+  }
+  element riskIdea {
+    notation 'Risk: how likely and how bad the harm could be'
+    style {
+      color red
+    }
+  }
+  element aroundIdea {
+    notation 'What a reader needs to know to understand any value'
+    style {
+      color gray
+    }
+  }
+
   // Drawn from the whole, with the diamond at the whole and no arrowhead at the part
   relationship partOf {
     notation 'Part of: the whole is at the diamond'
@@ -67,6 +106,24 @@ specification {
   relationship picks {
     notation 'Picks from a taxonomy'
     line dotted
+    color gray
+    head vee
+  }
+  relationship workedOutBy {
+    notation 'Worked out by a method: the label says which method or what goes in'
+    line solid
+    color primary
+    head vee
+  }
+  relationship alreadyInside {
+    notation 'Already inside the next step, so mentioned and not counted again'
+    line dashed
+    color gray
+    head vee
+  }
+  relationship goesInto {
+    notation 'Goes into the next step'
+    line solid
     color gray
     head vee
   }
@@ -465,41 +522,183 @@ model {
   systemConcepts.draftAccess -[picks]-> systemConcepts.permissionAction
 
 
-  // ── End to end: CRVA, Actions and Report hold only the concepts other apps use, for now.
-  // The CRVA and Actions reviews add the rest of each domain. Report is not reviewed yet.
+  // CRVA is drawn from concepts/crva.yaml. Actions and Report hold only the concepts other apps use, for now.
+  // The Actions review adds the rest of its domain. Report is not reviewed yet.
 
   crvaConcepts = domain 'CRVA' {
-    description 'A city\'s climate risk and vulnerability assessment, following the C40 CRVA Guideline v2. Only the concepts other apps use are drawn here for now. Source: GCoM DS Concept Model CRVA (draft, Release Later).'
+    description 'What a city knows about its climate risks, whichever source it comes from. Draft, not yet reviewed by Maureen. Source: concepts/crva.yaml (26 Dec 2026).'
 
     crva = versioned 'CRVA' {
       technology 'versioned'
-      summary 'Period · Assessment boundary · Status'
-      description 'One assessment for one city and boundary, from today to 2050. Ends at Ready to Report, which makes a locked version for Report. Pins the city\'s population and boundary, like an inventory.'
+      summary 'City record · Period · Lifecycle state'
+      description 'A city\'s assessment of how climate hazards could harm it, and why. It can combine several sources: the city\'s own study, a national system and its own answers. Pins the city\'s population and boundary, like an inventory. Ready to Report makes a locked version for Report.'
+      link ./erd/crva/?active=crva.assessment&showMode=ALL_FIELDS 'Schema: assessment'
     }
-    hazardAssessment = versioned 'Hazard assessment' {
-      technology 'versioned'
-      summary 'Hazard · Time frame · Scenario · Ratings'
-      description 'How one hazard rates for the city, today or in the future under a scenario: probability, frequency, intensity. Actions reads it for the hazard gate: where a hazard is absent, an adaptation shift has no effect.'
+
+    // The ideas, drawn on the CRVA view: what each one is and how it is built. The CRVA itself is the frame around them there.
+    // The box above is the record Report reads, like Inventory in GHGI. The tables are in schema/crva.sql
+    riskStructure = domain 'Risk structure: what is assessed' {
+      description 'The risk being asked about, before anyone assesses it.'
+      assumedScenario = aroundIdea 'Scenario' {
+        technology 'The situation being assessed'
+        summary 'Example: Today'
+        description 'The climate and the city in one period: today, or a possible future. An event happens within a scenario and is not part of it.'
+        link ./erd/crva/?active=crva.scenario&showMode=ALL_FIELDS 'Schema: scenario'
+      }
+      receptor = taxonomy 'Receptor' {
+        technology 'Who or what could be harmed'
+        summary 'Example: Buildings and Housing'
+        description '25 receptors, each in one of 9 families.'
+        link ./erd/crva/?active=crva.receptor&showMode=ALL_FIELDS 'Schema: receptor'
+        link https://github.com/Open-Earth-Foundation/ds-data-architecture/blob/main/taxonomies/shared/receptor.csv 'Taxonomy: receptor.csv'
+      }
+      hazard = taxonomy 'Hazard' {
+        technology 'What could harm'
+        summary 'Example: Coastal Flood'
+        description '36 hazards, each with a category and a temporal profile: episodic, progressive or sustained, or mixed.'
+        link ./erd/crva/?active=crva.hazard&showMode=ALL_FIELDS 'Schema: hazard'
+        link https://github.com/Open-Earth-Foundation/ds-data-architecture/blob/main/taxonomies/shared/hazard.csv 'Taxonomy: hazard.csv'
+      }
+      populationGroup = taxonomy 'Population group' {
+        technology 'Who may be affected differently'
+        summary 'Example: Older adults'
+        description 'Being in a group does not make someone exposed or vulnerable to every hazard. The list has no agreed values yet.'
+      }
+      riskPathway = taxonomy 'Risk pathway' {
+        technology 'One hazard, one receptor'
+        summary 'Example: Coastal Flood affecting Buildings and Housing'
+        description 'Says the harm is possible, not how likely or how bad.'
+        link ./erd/crva/?active=crva.risk_pathway&showMode=ALL_FIELDS 'Schema: risk_pathway'
+        link https://github.com/Open-Earth-Foundation/ds-data-architecture/blob/main/taxonomies/shared/risk_pathway.csv 'Taxonomy: risk_pathway.csv'
+      }
+      riskToAssess = riskIdea 'Risk to assess' {
+        technology 'One pathway, under one scenario'
+        summary 'Example: Coastal flood affecting buildings, today'
+        description 'The question every way of assessing answers. The place is on each result.'
+        link ./erd/crva/?active=crva.risk&showMode=ALL_FIELDS 'Schema: risk'
+      }
     }
-    impact = versioned 'Impact' {
-      technology 'versioned'
-      summary 'Hazard · Group or sector · Magnitude'
-      description 'The effect of one hazard on one vulnerable group or one key sector, with a magnitude rating. Key risks rest on impacts.'
+    riskIndicator = domain 'Risk indicator' {
+      description 'One number for one indicator, in one place and period. All three kinds are stored in one table, with a type.'
+      hazardIndicator = hazardIdea 'Hazard indicator' {
+        technology 'Measures the hazard'
+        summary 'Example: Flood depth 1 m · Flood yearly chance 1%'
+        description 'Describes a hazard case, and goes into the hazard index.'
+        link ./erd/crva/?active=crva.risk_indicator&showMode=ALL_FIELDS 'Schema: risk_indicator'
+      }
+      exposureIndicator = exposureIdea 'Exposure indicator' {
+        technology 'Measures what could be reached'
+        summary 'Example: 1,000 buildings in the flood area'
+        description 'Stored once. The impact estimate uses the count, and the index compares it with other places.'
+        link ./erd/crva/?active=crva.risk_indicator&showMode=ALL_FIELDS 'Schema: risk_indicator'
+      }
+      vulnerabilityIndicator = vulnerabilityIdea 'Vulnerability indicator' {
+        technology 'Measures why some are harmed more'
+        summary 'Example: 35% of buildings from before 1980'
+        description 'Sensitivity, coping capacity or adaptive capacity. Used by the index only.'
+        link ./erd/crva/?active=crva.risk_indicator&showMode=ALL_FIELDS 'Schema: risk_indicator'
+      }
+      indicator = taxonomy 'Indicator' {
+        technology 'What is measured, and its unit'
+        summary 'Example: Flood depth, in metres'
+        description 'Each indicator is defined once, the same for every city. There is no agreed list yet.'
+        link ./erd/crva/?active=crva.indicator&showMode=ALL_FIELDS 'Schema: indicator'
+      }
     }
-    keyRisk = versioned 'Key risk' {
-      technology 'versioned'
-      summary 'One hazard · Sectors or groups · Risk level now and future'
-      description 'A risk from one hazard to key sectors or vulnerable groups, set by the city. Its hazard and receptor pair is where an adaptation shift meets the city.'
+    impactEstimate = domain 'Impact estimate: what would happen, and how bad' {
+      description 'Follows one hazard case through to the harm, in real units.'
+      describedHazard = hazardIdea 'Hazard case' {
+        technology 'The event or lasting change'
+        summary 'Example: A flood 1 m deep, 1% chance a year'
+        description 'Gives an intensity, which goes into the impact, and a probability, which goes into the estimated risk.'
+        link ./erd/crva/?active=crva.hazard_case&showMode=ALL_FIELDS 'Schema: hazard_case'
+      }
+      exposedAmount = exposureIdea 'Exposed amount' {
+        technology 'What it reaches'
+        summary 'Example: 1,000 buildings'
+        description 'The exposure indicator for this hazard case. It is not stored a second time.'
+        link ./erd/crva/?active=crva.risk_indicator&showMode=ALL_FIELDS 'Schema: risk_indicator'
+      }
+      susceptibility = vulnerabilityIdea 'Vulnerability' {
+        technology 'The potential for damage'
+        summary 'Example: 40% are damaged at 1 m deep'
+        description 'Usually a damage curve, or words when there is none. Named on the impact, not stored as a number.'
+        link ./erd/crva/?active=crva.impact&showMode=ALL_FIELDS 'Schema: impact'
+      }
+      impact = impactIdea 'Impact' {
+        technology 'The harm, in real units'
+        summary 'Example: 400 damaged buildings'
+        description 'A function of intensity, exposed amount and vulnerability. The probability is not in it.'
+        link ./erd/crva/?active=crva.impact&showMode=ALL_FIELDS 'Schema: impact'
+      }
+      estimatedRisk = riskIdea 'Estimated risk' {
+        technology 'The impact and its probability'
+        summary 'Example: 400 damaged buildings, 1% chance a year'
+        description 'Stands on its own: it means the same whatever happens in other places.'
+        link ./erd/crva/?active=crva.view_estimated_risk&showMode=ALL_FIELDS 'Schema: view_estimated_risk'
+      }
     }
-    priorityRisk = versioned 'Priority risk' {
-      technology 'versioned'
-      summary 'Rank · Rationale'
-      description 'A key risk the city chose and ranked, at least five. The CRVA\'s hand-off to actions.'
+    comparativeIndex = domain 'Comparative index: where it is worse, and why' {
+      description 'Combines indicators into scores that compare places.'
+      hazardIndex = hazardIdea 'Hazard index' {
+        technology 'Hazard, compared with other places'
+        summary 'Example: 1.00, the highest of 3 districts'
+        description 'The hazard indicators combined into one score. Kept when the source publishes it.'
+        link ./erd/crva/?active=crva.index_score&showMode=ALL_FIELDS 'Schema: index_score'
+      }
+      exposureIndex = exposureIdea 'Exposure index' {
+        technology 'Exposure, compared with other places'
+        summary 'Example: 1.00, the highest of 3 districts'
+        description 'The exposure indicators combined into one score. Kept when the source publishes it.'
+        link ./erd/crva/?active=crva.index_score&showMode=ALL_FIELDS 'Schema: index_score'
+      }
+      vulnerabilityIndex = vulnerabilityIdea 'Vulnerability index' {
+        technology 'Vulnerability, compared with other places'
+        summary 'Example: 0.75, the highest of 3 districts'
+        description 'The vulnerability indicators combined into one score. Kept when the source publishes it.'
+        link ./erd/crva/?active=crva.index_score&showMode=ALL_FIELDS 'Schema: index_score'
+      }
+      comparativeRisk = riskIdea 'Comparative risk' {
+        technology 'The indexes combined'
+        summary 'Example: 0.92 out of 1, the highest of 3 districts'
+        description 'Only means something next to the other places in the same index. It is not an amount of harm or a probability.'
+        link ./erd/crva/?active=crva.index_score&showMode=ALL_FIELDS 'Schema: index_score'
+      }
     }
-    riskPathway = taxonomy 'Risk pathway' {
-      summary 'Hazard × receptor'
-      description 'The registered hazard and receptor pairs of the Common CRVA Taxonomy (642 registered, 7 Dec). The list that links a key risk and an adaptation shift.'
+    judgedRating = domain 'Judged rating: what people think, using written criteria' {
+      description 'People score the risk against written criteria. Most methods rate two things.'
+      impactRating = impactIdea 'Impact rating' {
+        technology 'How bad, on a set scale'
+        summary 'Example: 4 out of 5'
+        description 'Often called consequence.'
+        link ./erd/crva/?active=crva.rating&showMode=ALL_FIELDS 'Schema: rating'
+      }
+      exposureRating = exposureIdea 'Exposure rating' {
+        technology 'How much is reached, on a set scale'
+        summary 'Example: Not rated here'
+        description 'Some methods, such as Auckland\'s, use it in place of probability.'
+        link ./erd/crva/?active=crva.rating&showMode=ALL_FIELDS 'Schema: rating'
+      }
+      probabilityRating = hazardIdea 'Probability rating' {
+        technology 'How likely, on a set scale'
+        summary 'Example: 2 out of 5'
+        description 'Often called likelihood.'
+        link ./erd/crva/?active=crva.rating&showMode=ALL_FIELDS 'Schema: rating'
+      }
+      judgedRisk = riskIdea 'Judged risk' {
+        technology 'The ratings combined, often in a matrix'
+        summary 'Example: Medium, from 2 x 4'
+        description 'An opinion against written criteria, so it is kept apart from calculated results.'
+        link ./erd/crva/?active=crva.rating&showMode=ALL_FIELDS 'Schema: rating'
+      }
     }
+    riskLevel = riskIdea 'Risk level' {
+      technology 'What the city concludes, with a reason'
+      summary 'Example: High, for one district'
+      description 'For one place, usually the whole city. The city weighs whatever results it has. The scale is not agreed yet.'
+      link ./erd/crva/?active=crva.risk_level&showMode=ALL_FIELDS 'Schema: risk_level'
+    }
+
   }
 
   actionsConcepts = domain 'Actions' {
@@ -528,7 +727,7 @@ model {
     effectOnCityRisk = versioned 'Effect on city risk' {
       technology 'versioned'
       summary 'Score 0 to 1 · Hazard gate'
-      description 'Adaptation: how far one shift can reduce one of the city\'s key risks, matched on the hazard and receptor pair. Pins the CRVA version it read. The adaptation counterpart of a potential.'
+      description 'Adaptation: how far one shift can reduce one of the city\'s assessed risks, matched on the hazard and receptor pair. Pins the CRVA version it read. The adaptation counterpart of a potential.'
     }
     actionRanking = versioned 'Action ranking' {
       technology 'versioned'
@@ -585,24 +784,59 @@ model {
   actionsConcepts.actionRanking -[references]-> systemConcepts.cityRecord 'for'
   crvaConcepts.crva -[references]-> referenceConcepts.cityIndicator 'population'
   crvaConcepts.crva -[references]-> referenceConcepts.cityBoundary 'assessment boundary'
-  crvaConcepts.crva -[partOf]-> crvaConcepts.hazardAssessment 'hazards'
-  crvaConcepts.crva -[partOf]-> crvaConcepts.impact 'impacts'
-  crvaConcepts.crva -[partOf]-> crvaConcepts.keyRisk 'risks'
-  crvaConcepts.keyRisk -[references]-> crvaConcepts.impact 'rests on'
-  crvaConcepts.priorityRisk -[references]-> crvaConcepts.keyRisk 'chosen from'
-  crvaConcepts.keyRisk -[picks]-> crvaConcepts.riskPathway 'hazard and receptor'
+  crvaConcepts.riskStructure.riskPathway -[picks]-> crvaConcepts.riskStructure.hazard
+  crvaConcepts.riskStructure.riskPathway -[picks]-> crvaConcepts.riskStructure.receptor
 
   actionsConcepts.shift -[partOf]-> actionsConcepts.shiftRiskLink 'adaptation'
-  actionsConcepts.shiftRiskLink -[picks]-> crvaConcepts.riskPathway 'acts on'
+// The ideas on the CRVA view, read left to right
+  crvaConcepts.riskStructure.riskPathway -[goesInto]-> crvaConcepts.riskStructure.riskToAssess 'what'
+  crvaConcepts.riskStructure.assumedScenario -[goesInto]-> crvaConcepts.riskStructure.riskToAssess 'when'
+  crvaConcepts.riskStructure.hazard -[goesInto]-> crvaConcepts.riskStructure.riskPathway 'what could harm'
+  crvaConcepts.riskStructure.receptor -[goesInto]-> crvaConcepts.riskStructure.riskPathway 'what could be harmed'
+  crvaConcepts.riskIndicator.indicator -[goesInto]-> crvaConcepts.riskIndicator.hazardIndicator
+  crvaConcepts.riskIndicator.indicator -[goesInto]-> crvaConcepts.riskIndicator.exposureIndicator
+  crvaConcepts.riskIndicator.indicator -[goesInto]-> crvaConcepts.riskIndicator.vulnerabilityIndicator
+  crvaConcepts.riskStructure.populationGroup -[goesInto]-> crvaConcepts.riskIndicator.indicator 'who it is about'
+  crvaConcepts.riskStructure.populationGroup -[goesInto]-> crvaConcepts.riskStructure.riskPathway 'may be affected'
+  crvaConcepts.impactEstimate.describedHazard -[workedOutBy]-> crvaConcepts.impactEstimate.exposedAmount
+  crvaConcepts.impactEstimate.exposedAmount -[workedOutBy]-> crvaConcepts.impactEstimate.impact 'exposure'
+  crvaConcepts.impactEstimate.susceptibility -[workedOutBy]-> crvaConcepts.impactEstimate.impact 'vulnerability'
+  crvaConcepts.impactEstimate.describedHazard -[goesInto]-> crvaConcepts.impactEstimate.estimatedRisk 'probability'
+  crvaConcepts.impactEstimate.describedHazard -[workedOutBy]-> crvaConcepts.impactEstimate.impact 'intensity'
+  crvaConcepts.impactEstimate.impact -[goesInto]-> crvaConcepts.impactEstimate.estimatedRisk
+  systemConcepts.cityRecord -[goesInto]-> crvaConcepts
+  referenceConcepts.location -[goesInto]-> crvaConcepts
+  auditConcepts.datasetRelease -[goesInto]-> crvaConcepts
+  crvaConcepts.riskStructure.riskToAssess -[goesInto]-> crvaConcepts.impactEstimate
+  crvaConcepts.riskStructure.riskToAssess -[goesInto]-> crvaConcepts.judgedRating
+  crvaConcepts.judgedRating.impactRating -[workedOutBy]-> crvaConcepts.judgedRating.judgedRisk
+  crvaConcepts.judgedRating.exposureRating -[workedOutBy]-> crvaConcepts.judgedRating.judgedRisk
+  crvaConcepts.judgedRating.probabilityRating -[workedOutBy]-> crvaConcepts.judgedRating.judgedRisk 'criteria scoring'
+  crvaConcepts.judgedRating.judgedRisk -[goesInto]-> crvaConcepts.riskLevel 'evidence for'
+  crvaConcepts.riskStructure.riskToAssess -[goesInto]-> crvaConcepts.comparativeIndex
+  crvaConcepts.riskStructure.riskToAssess -[goesInto]-> crvaConcepts.riskIndicator 'measured by'
+  crvaConcepts.riskIndicator.hazardIndicator -[goesInto]-> crvaConcepts.impactEstimate.describedHazard
+  crvaConcepts.riskIndicator.exposureIndicator -[goesInto]-> crvaConcepts.impactEstimate.exposedAmount
+  crvaConcepts.riskIndicator.vulnerabilityIndicator -[goesInto]-> crvaConcepts.impactEstimate.susceptibility
+  crvaConcepts.riskIndicator.hazardIndicator -[workedOutBy]-> crvaConcepts.comparativeIndex.hazardIndex 'indicator index'
+  crvaConcepts.riskIndicator.exposureIndicator -[workedOutBy]-> crvaConcepts.comparativeIndex.exposureIndex
+  crvaConcepts.riskIndicator.vulnerabilityIndicator -[workedOutBy]-> crvaConcepts.comparativeIndex.vulnerabilityIndex
+  crvaConcepts.comparativeIndex.hazardIndex -[goesInto]-> crvaConcepts.comparativeIndex.comparativeRisk
+  crvaConcepts.comparativeIndex.exposureIndex -[goesInto]-> crvaConcepts.comparativeIndex.comparativeRisk
+  crvaConcepts.comparativeIndex.vulnerabilityIndex -[goesInto]-> crvaConcepts.comparativeIndex.comparativeRisk
+  crvaConcepts.impactEstimate.estimatedRisk -[goesInto]-> crvaConcepts.riskLevel 'evidence for'
+  crvaConcepts.comparativeIndex.comparativeRisk -[goesInto]-> crvaConcepts.riskLevel 'evidence for'
+
+  actionsConcepts.shiftRiskLink -[picks]-> crvaConcepts.riskStructure.riskPathway 'acts on'
   actionsConcepts.potential -[references]-> actionsConcepts.shift 'of'
   actionsConcepts.potential -[partOf]-> actionsConcepts.potentialOnLine 'by line'
   actionsConcepts.effectOnCityRisk -[references]-> actionsConcepts.shift 'of'
-  actionsConcepts.effectOnCityRisk -[references]-> crvaConcepts.keyRisk 'matched on the pair, in the CRVA version used'
-  actionsConcepts.effectOnCityRisk -[toDecide]-> crvaConcepts.hazardAssessment 'hazard gate: what counts as absent'
-  actionsConcepts.effectOnCityRisk -[toDecide]-> crvaConcepts.impact 'which ratings it reads'
+  actionsConcepts.effectOnCityRisk -[references]-> crvaConcepts.riskStructure.riskPathway 'matched on the pair, in the CRVA version used'
+  actionsConcepts.effectOnCityRisk -[toDecide]-> crvaConcepts.riskLevel 'hazard gate: what counts as absent'
+  actionsConcepts.effectOnCityRisk -[toDecide]-> crvaConcepts.riskStructure.riskToAssess 'which results it reads'
   actionsConcepts.actionRanking -[calculationInput]-> actionsConcepts.potential 'mitigation impact'
   actionsConcepts.actionRanking -[calculationInput]-> actionsConcepts.effectOnCityRisk 'adaptation impact'
-  actionsConcepts.actionRanking -[toDecide]-> crvaConcepts.priorityRisk 'priority risks only, or all key risks'
+  actionsConcepts.actionRanking -[toDecide]-> crvaConcepts.riskLevel 'priority risks only, or all key risks'
 
   reportConcepts.submission -[references]-> crvaConcepts.crva 'locked version'
   reportConcepts.submission -[toDecide]-> actionsConcepts.actionRanking 'chosen actions, via the plan, to the CAP tables'
@@ -683,8 +917,33 @@ views {
       crvaConcepts.crva -> systemConcepts.cityRecord,
       actionsConcepts.actionRanking -> systemConcepts.cityRecord
     rank same { reportConcepts.report, reportConcepts.reportVersion }
+    exclude systemConcepts.cityRecord -> crvaConcepts
     autoLayout LeftRight
   }
 
-
+  // Values by location, on top of the definitions. The three frames are the three routes to a value.
+  view crva of crvaConcepts {
+    title '2. Data concepts / 6. CRVA (draft)'
+    description 'How a city assesses a climate risk. The risk structure says what is being assessed. A city can then use up to three ways to assess it, which are never averaged, and it sets the risk level from what they show. Each box has an example with made-up numbers: one coastal flood in one district. The full definitions are in concepts/crva.yaml.'
+    group 'From other areas' {
+      color muted
+      include systemConcepts.cityRecord, referenceConcepts.location, auditConcepts.datasetRelease
+    }
+    include crvaConcepts
+    include crvaConcepts.riskStructure, crvaConcepts.riskStructure.assumedScenario, crvaConcepts.riskStructure.receptor, crvaConcepts.riskStructure.hazard, crvaConcepts.riskStructure.populationGroup, crvaConcepts.riskStructure.riskPathway, crvaConcepts.riskStructure.riskToAssess
+    include crvaConcepts.riskIndicator, crvaConcepts.riskIndicator.hazardIndicator, crvaConcepts.riskIndicator.exposureIndicator, crvaConcepts.riskIndicator.vulnerabilityIndicator, crvaConcepts.riskIndicator.indicator
+    include crvaConcepts.impactEstimate, crvaConcepts.impactEstimate.describedHazard, crvaConcepts.impactEstimate.exposedAmount, crvaConcepts.impactEstimate.susceptibility, crvaConcepts.impactEstimate.impact, crvaConcepts.impactEstimate.estimatedRisk
+    include crvaConcepts.judgedRating, crvaConcepts.judgedRating.impactRating, crvaConcepts.judgedRating.exposureRating, crvaConcepts.judgedRating.probabilityRating, crvaConcepts.judgedRating.judgedRisk
+    include crvaConcepts.comparativeIndex, crvaConcepts.comparativeIndex.hazardIndex, crvaConcepts.comparativeIndex.exposureIndex, crvaConcepts.comparativeIndex.vulnerabilityIndex, crvaConcepts.comparativeIndex.comparativeRisk
+    include crvaConcepts.riskLevel
+    style referenceConcepts.location, auditConcepts.datasetRelease, systemConcepts.cityRecord {
+      color muted
+    }
+    exclude systemConcepts.cityRecord -> referenceConcepts.location
+    exclude crvaConcepts -[references]-> systemConcepts.cityRecord
+    exclude crvaConcepts.riskStructure.populationGroup -> crvaConcepts.riskIndicator.indicator
+    exclude crvaConcepts.impactEstimate.describedHazard -> crvaConcepts.impactEstimate.exposedAmount
+    exclude crvaConcepts.riskStructure.riskPathway -[picks]-> crvaConcepts.riskStructure.hazard, crvaConcepts.riskStructure.riskPathway -[picks]-> crvaConcepts.riskStructure.receptor
+    autoLayout LeftRight
+  }
 }
